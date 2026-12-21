@@ -1,0 +1,211 @@
+flowchart LR
+    subgraph Goal["Goal"]
+        goal_crypto_hsic_v2["Crypto-HSIC v2 (OpenFHE Full-Network PP-XAI)"]
+    end
+    subgraph Engine["Engine"]
+        engine_openfhe["OpenFHE v1.5.1 (CKKS-RNS + Bootstrapping)"]
+        engine_tenseal["TenSEAL v0.3.18 (Legacy Baseline)"]
+    end
+    subgraph Method["Method"]
+        method_linear_hsic["Linear Crypto-HSIC O(m)"]
+        method_poly2_hsic["Poly-2 Crypto-HSIC O(m)"]
+        method_chebyshev_act["Chebyshev Smooth Activations (SiLU/GELU)"]
+        method_ckks_bootstrap["CKKS Bootstrapping (FHECKKSRNS)"]
+        method_column_packing["SIMD Column Packing (m = 2^k)"]
+        method_qff_rbf_hsic["QFF-RBF Crypto-HSIC O(m) (Even-D Gauss-Hermite)"]
+        method_block_simd_bsgs["Block-SIMD BSGS Packing (1-Ct Upload & 1-Shot Cheb)"]
+        method_binary_coalition_hsic["Binary Coalition-Mask Exact RBF Theorem (2-Ct Upload)"]
+        method_1ct_server_expand["1-Ciphertext Client Upload + Server-Side Coalition Expansion (m up to 512)"]
+        method_fused_l1_expand["0-Depth Fused Layer-1 Coalition Expansion + Enforced Single-Point Masking"]
+    end
+    subgraph Standard["Standard"]
+        std_128bit["HEStd_128_classic + Full Crypto Logging"]
+        std_ind_cpad["IND-CPA^D Noise Flooding + Separate DP Defense"]
+    end
+    subgraph Pitfall["Pitfall"]
+        pitfall_slot_leak["SIMD Slot Pollution on EvalSum"]
+        pitfall_lwe_naming["Misnaming DP Noise as LWE Noise"]
+        pitfall_data_leakage["Pre-Split Scaler Fitting Leakage"]
+        pitfall_square_mlp["Shallow x^2 Activation Limitation"]
+        pitfall_smote_leakage["SMOTE Before Train/Test Split (Legacy MIMIC)"]
+    end
+    subgraph Dataset["Dataset"]
+        data_ecg["Leipzig ECG Tabular (20 features)"]
+        data_mimic["MIMIC-IV ICU Mortality (40 features, 12,671 rows)"]
+        data_adult["UCI Adult Census Income (OpenML 48K, 45.2K clean, 41 features)"]
+        data_heloc["FICO HELOC (NeurIPS XAI Challenge, 9.9K clean, 23 features)"]
+    end
+    subgraph Model["Model"]
+        model_full_bn_silu["Full Tabular MLP/ResNet (BN-Folded + SiLU/GELU)"]
+    end
+    subgraph Infra["Infra"]
+        infra_local_cpu["Local Devbox CPU (OpenFHE 1.5.1 + Python 3.12)"]
+        infra_kaggle_cpu["Kaggle CPU Node (homomorphic-cryptographic-engine-compilation)"]
+        infra_kaggle_gpu["Kaggle GPU Node (homomorphic-engine-gpu-compilation)"]
+    end
+    subgraph Experiment["Experiment"]
+        exp_000_smoke["EXP-000: OpenFHE 128-bit Local CPU Smoke Test"]
+        exp_001_mimic_search["EXP-001: MIMIC-IV 5-Arch x 5-Seed HE-Readiness Search"]
+        exp_002a_bounded["EXP-002A: HE-Aware Bounded Training (MIMIC-IV, 3 Seeds)"]
+        exp_002b_openfhe_block_simd["EXP-002B: OpenFHE 128-bit End-to-End Full-NN + QFF-RBF HSIC"]
+        exp_003_security_attacks["EXP-003: Adversarial Security Benchmark (Extraction, MIA, Inversion)"]
+        exp_004_faithfulness["EXP-004: XAI Faithfulness vs SHAP & LIME (30 MIMIC Patients, DP-SGD)"]
+        exp_005a_dpsgd["EXP-005A: Strictly No-BN DP-SGD Bounded Training (Exact RDP)"]
+        exp_005b_coalition_qff_openfhe["EXP-005B: Live OpenFHE 128-bit DP-SGD + Coalition Sym-QFF-RBF"]
+        exp_005c_indcpad_openfhe["EXP-005C: Live OpenFHE 128-bit TRUE IND-CPA^D (NOISE_FLOODING_DECRYPT)"]
+        exp_006a_multi_m["EXP-006A: Multi-m Scaling (m=32..512, 30 MIMIC Patients, DP-SGD)"]
+        exp_006b_1ct_openfhe["EXP-006B: Live OpenFHE 128-bit 1-Ct Upload (m=64 vs m=512)"]
+        exp_007a_ecg_dpsgd["EXP-007A: Leipzig ECG Leak-Free DP-SGD Training (3 Seeds, pos_weight=10)"]
+        exp_007b_ecg_eval["EXP-007B: ECG Faithfulness, Multi-m (32..512) & 3-Attack Audit"]
+        exp_007c_ecg_openfhe["EXP-007C: Live OpenFHE 128-bit ECG (N_BLK=32, m=64, m=512, IND-CPA^D)"]
+        exp_008_kaggle_benchmark["EXP-008: Kaggle 4-Core Multi-Patient (N=10/5), Multi-m (32..512) & RingDim=131072 IND-CPA^D"]
+        exp_009_kaggle_bootstrapping["EXP-009: Kaggle 4-Core True 2-Round OpenFHE Bootstrapping (Deep 4-Hidden-Layer DP-SGD)"]
+        exp_010_adult_complete["EXP-010A/B/C: UCI Adult Complete Pipeline (DP-SGD eps=3.86 + Faithfulness + 4-Layer Audit + Live OpenFHE)"]
+        exp_011_heloc_complete["EXP-011A/B/C: FICO HELOC Complete Pipeline (DP-SGD eps=5.22 + Faithfulness + 4-Layer Audit + Live OpenFHE)"]
+        exp_012_kaggle_all4_n10["EXP-012A/B: Kaggle 4-Core Live OpenFHE N=10 Benchmark (ECG, Adult, HELOC + Adult RingDim=131072)"]
+    end
+
+    goal_crypto_hsic_v2 -->|powered_by| engine_openfhe
+    goal_crypto_hsic_v2 -->|benchmarks_against| engine_tenseal
+    goal_crypto_hsic_v2 -->|includes| method_linear_hsic
+    goal_crypto_hsic_v2 -->|proposes| method_poly2_hsic
+    goal_crypto_hsic_v2 -->|proposes| method_qff_rbf_hsic
+    goal_crypto_hsic_v2 -->|proposes| method_block_simd_bsgs
+    goal_crypto_hsic_v2 -->|proposes| method_binary_coalition_hsic
+    goal_crypto_hsic_v2 -->|proposes| method_1ct_server_expand
+    goal_crypto_hsic_v2 -->|proposes| method_fused_l1_expand
+    goal_crypto_hsic_v2 -->|evaluates| model_full_bn_silu
+    goal_crypto_hsic_v2 -->|enforces| std_128bit
+    goal_crypto_hsic_v2 -->|enforces| std_ind_cpad
+    engine_openfhe -->|enables| method_chebyshev_act
+    engine_openfhe -->|enables| method_ckks_bootstrap
+    engine_openfhe -->|enables| method_qff_rbf_hsic
+    engine_openfhe -->|supports| std_ind_cpad
+    model_full_bn_silu -->|uses| method_chebyshev_act
+    model_full_bn_silu -->|scales_with| method_ckks_bootstrap
+    model_full_bn_silu -->|trained_on| data_ecg
+    model_full_bn_silu -->|trained_on| data_mimic
+    method_poly2_hsic -->|generalizes| method_linear_hsic
+    method_qff_rbf_hsic -->|outperforms| method_poly2_hsic
+    method_binary_coalition_hsic -->|accelerates_and_fixes_faithfulness| method_qff_rbf_hsic
+    method_1ct_server_expand -->|upgrades_to_1ct_upload| method_binary_coalition_hsic
+    method_fused_l1_expand -->|removes_expand_depth| method_1ct_server_expand
+    method_block_simd_bsgs -->|upgrades| method_column_packing
+    method_linear_hsic -->|uses| method_column_packing
+    method_poly2_hsic -->|uses| method_column_packing
+    method_qff_rbf_hsic -->|runs_on| method_block_simd_bsgs
+    method_column_packing -->|mitigates| pitfall_slot_leak
+    std_ind_cpad -->|mitigates| pitfall_lwe_naming
+    method_chebyshev_act -->|mitigates| pitfall_square_mlp
+    std_128bit -->|audits_alongside| pitfall_data_leakage
+    exp_001_mimic_search -->|eliminates| pitfall_smote_leakage
+    exp_001_mimic_search -->|evaluated_on| data_mimic
+    exp_001_mimic_search -->|selects_best| model_full_bn_silu
+    exp_001_mimic_search -->|validates_plaintext| method_qff_rbf_hsic
+    exp_001_mimic_search -->|ran_on| infra_local_cpu
+    exp_002a_bounded -->|optimizes_bounds_of| model_full_bn_silu
+    exp_002a_bounded -->|evaluated_on| data_mimic
+    exp_002b_openfhe_block_simd -->|uses_checkpoint_from| exp_002a_bounded
+    exp_002b_openfhe_block_simd -->|runs_on| engine_openfhe
+    exp_002b_openfhe_block_simd -->|verifies| method_block_simd_bsgs
+    exp_002b_openfhe_block_simd -->|verifies_encrypted| method_qff_rbf_hsic
+    exp_002b_openfhe_block_simd -->|complies_with| std_128bit
+    exp_002b_openfhe_block_simd -->|ran_on| infra_local_cpu
+    exp_003_security_attacks -->|attacks_checkpoint_from| exp_002a_bounded
+    exp_003_security_attacks -->|audits_privacy_of| method_qff_rbf_hsic
+    exp_003_security_attacks -->|validates_defense_with| std_ind_cpad
+    exp_005a_dpsgd -->|trains_dp_model_on| data_mimic
+    exp_004_faithfulness -->|evaluates_checkpoint_from| exp_005a_dpsgd
+    exp_004_faithfulness -->|validates_faithfulness| method_binary_coalition_hsic
+    exp_005b_coalition_qff_openfhe -->|runs_encrypted_on| exp_005a_dpsgd
+    exp_005b_coalition_qff_openfhe -->|verifies_encrypted| method_binary_coalition_hsic
+    exp_005b_coalition_qff_openfhe -->|complies_with| std_128bit
+    exp_005c_indcpad_openfhe -->|runs_encrypted_on| exp_005a_dpsgd
+    exp_005c_indcpad_openfhe -->|verifies_live_noise_flooding| std_ind_cpad
+    exp_005c_indcpad_openfhe -->|complies_with| std_128bit
+    exp_006a_multi_m -->|evaluates_scaling_on| exp_005a_dpsgd
+    exp_006a_multi_m -->|validates_multi_m| method_1ct_server_expand
+    exp_006b_1ct_openfhe -->|runs_encrypted_on| exp_005a_dpsgd
+    exp_006b_1ct_openfhe -->|verifies_live_1ct_m512| method_1ct_server_expand
+    exp_006b_1ct_openfhe -->|complies_with| std_128bit
+    exp_007a_ecg_dpsgd -->|trains_dp_model_on| data_ecg
+    exp_007b_ecg_eval -->|evaluates_and_audits| exp_007a_ecg_dpsgd
+    exp_007c_ecg_openfhe -->|runs_encrypted_on| exp_007a_ecg_dpsgd
+    exp_007c_ecg_openfhe -->|verifies_live_ecg| method_fused_l1_expand
+    exp_007c_ecg_openfhe -->|verifies_live_noise_flooding| std_ind_cpad
+    infra_kaggle_cpu -->|provides_wheel| engine_openfhe
+    infra_kaggle_gpu -->|provides_wheel| engine_openfhe
+    exp_000_smoke -->|verifies| engine_openfhe
+    exp_000_smoke -->|ran_on| infra_local_cpu
+    exp_000_smoke -->|complies_with| std_128bit
+    exp_008_kaggle_benchmark -->|ran_on| infra_kaggle_cpu
+    exp_008_kaggle_benchmark -->|evaluated_on| data_mimic
+    exp_008_kaggle_benchmark -->|verifies_ring131072_qff| std_ind_cpad
+    exp_008_kaggle_benchmark -->|proves_o1_multi_m| method_fused_l1_expand
+    exp_009_kaggle_bootstrapping -->|ran_on| infra_kaggle_cpu
+    exp_009_kaggle_bootstrapping -->|evaluated_on| data_mimic
+    exp_009_kaggle_bootstrapping -->|verifies_live_2round| method_ckks_bootstrap
+    exp_009_kaggle_bootstrapping -->|complies_with| std_128bit
+    model_full_bn_silu -->|trained_on| data_adult
+    model_full_bn_silu -->|trained_on| data_heloc
+    exp_010_adult_complete -->|evaluated_on| data_adult
+    exp_010_adult_complete -->|verifies_live_adult| method_fused_l1_expand
+    exp_010_adult_complete -->|verifies_live_noise_flooding| std_ind_cpad
+    exp_010_adult_complete -->|complies_with| std_128bit
+    exp_011_heloc_complete -->|evaluated_on| data_heloc
+    exp_011_heloc_complete -->|verifies_live_heloc| method_fused_l1_expand
+    exp_011_heloc_complete -->|verifies_live_noise_flooding| std_ind_cpad
+    exp_011_heloc_complete -->|complies_with| std_128bit
+    exp_012_kaggle_all4_n10 -->|ran_on| infra_kaggle_cpu
+    exp_012_kaggle_all4_n10 -->|evaluated_on| data_ecg
+    exp_012_kaggle_all4_n10 -->|evaluated_on| data_adult
+    exp_012_kaggle_all4_n10 -->|evaluated_on| data_heloc
+    exp_012_kaggle_all4_n10 -->|verifies_ring131072_and_n5| std_ind_cpad
+
+    style goal_crypto_hsic_v2 fill:#e3f2fd,stroke:#0d47a1,stroke-width:1.5px
+    style engine_openfhe fill:#f3e5f5,stroke:#4a148c,stroke-width:1.5px
+    style engine_tenseal fill:#f3e5f5,stroke:#4a148c,stroke-width:1.5px
+    style method_linear_hsic fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style method_poly2_hsic fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style method_chebyshev_act fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style method_ckks_bootstrap fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style method_column_packing fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style std_128bit fill:#fff3e0,stroke:#e65100,stroke-width:1.5px
+    style std_ind_cpad fill:#fff3e0,stroke:#e65100,stroke-width:1.5px
+    style pitfall_slot_leak fill:#ffebee,stroke:#b71c1c,stroke-width:1.5px
+    style pitfall_lwe_naming fill:#ffebee,stroke:#b71c1c,stroke-width:1.5px
+    style pitfall_data_leakage fill:#ffebee,stroke:#b71c1c,stroke-width:1.5px
+    style pitfall_square_mlp fill:#ffebee,stroke:#b71c1c,stroke-width:1.5px
+    style data_ecg fill:#e0f7fa,stroke:#006064,stroke-width:1.5px
+    style data_mimic fill:#e0f7fa,stroke:#006064,stroke-width:1.5px
+    style model_full_bn_silu fill:#ede7f6,stroke:#311b92,stroke-width:1.5px
+    style infra_local_cpu fill:#eceff1,stroke:#37474f,stroke-width:1.5px
+    style infra_kaggle_cpu fill:#eceff1,stroke:#37474f,stroke-width:1.5px
+    style infra_kaggle_gpu fill:#eceff1,stroke:#37474f,stroke-width:1.5px
+    style exp_000_smoke fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style method_qff_rbf_hsic fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style pitfall_smote_leakage fill:#ffebee,stroke:#b71c1c,stroke-width:1.5px
+    style exp_001_mimic_search fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style method_block_simd_bsgs fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style exp_002a_bounded fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_002b_openfhe_block_simd fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_003_security_attacks fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style method_binary_coalition_hsic fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style exp_004_faithfulness fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_005a_dpsgd fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_005b_coalition_qff_openfhe fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_005c_indcpad_openfhe fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style method_1ct_server_expand fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style exp_006a_multi_m fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_006b_1ct_openfhe fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style method_fused_l1_expand fill:#e8f5e9,stroke:#1b5e20,stroke-width:1.5px
+    style exp_007a_ecg_dpsgd fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_007b_ecg_eval fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_007c_ecg_openfhe fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_008_kaggle_benchmark fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_009_kaggle_bootstrapping fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style data_adult fill:#e0f7fa,stroke:#006064,stroke-width:1.5px
+    style data_heloc fill:#e0f7fa,stroke:#006064,stroke-width:1.5px
+    style exp_010_adult_complete fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_011_heloc_complete fill:#fffde7,stroke:#f57f17,stroke-width:1.5px
+    style exp_012_kaggle_all4_n10 fill:#fffde7,stroke:#f57f17,stroke-width:1.5px

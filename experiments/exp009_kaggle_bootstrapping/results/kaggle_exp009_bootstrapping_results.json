@@ -1,0 +1,56 @@
+{
+  "experiment": "EXP-009_kaggle_true_bootstrapping_deep4L",
+  "architecture": "40 -> 48 -> 32 -> 24 -> 16 -> 1 (4 hidden SiLU layers + Sigmoid + Sym-QFF-RBF D=4)",
+  "dp_sgd": {
+    "epsilon": 5.08,
+    "delta": 1e-05,
+    "test_auroc": 0.9492
+  },
+  "crypto_params": {
+    "security_level": "HEStd_128_classic",
+    "secret_key_dist": "SPARSE_TERNARY",
+    "ring_dim": 65536,
+    "scaling_mod_size": 46,
+    "first_mod_size": 54,
+    "batch_size": 4096,
+    "periodic_boot_slots": 64,
+    "level_budget": [
+      3,
+      3
+    ],
+    "bootstrap_depth": 16,
+    "physical_depth": 26,
+    "virtual_depth_executed": 38,
+    "n_bootstraps": 2
+  },
+  "bootstrapping_telemetry": {
+    "boot1_level_before": 24,
+    "boot1_level_after": 15,
+    "boot1_time_sec": 20.4,
+    "boot1_rmse_logit": 0.004692272460419708,
+    "boot2_level_before": 19,
+    "boot2_level_after": 15,
+    "boot2_time_sec": 20.3,
+    "boot2_rmse_prob": 0.0005440374719289984,
+    "final_hsic_level": 23
+  },
+  "fidelity": {
+    "final_prob_rmse": 0.012596904360532728,
+    "spearman_vs_exact_rbf": 0.9859434682964094,
+    "spearman_with_dp": 0.9343009931245224,
+    "kendall_vs_exact_rbf": 0.910873440285205,
+    "top5_overlap": 1.0,
+    "abs_scale_mae": 0.00015663896228970892
+  },
+  "timings_sec": {
+    "offline_setup_keygen": 24.74,
+    "online_encrypt_1ct": 0.34,
+    "online_deep4L_nn": 48.94,
+    "online_boot1_y": 20.4,
+    "online_sigmoid": 1.92,
+    "online_boot2_p": 20.3,
+    "online_qff_hsic": 10.88,
+    "online_total": 102.77
+  },
+  "total_script_sec": 162.2
+}

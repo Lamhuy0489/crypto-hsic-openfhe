@@ -1,0 +1,309 @@
+{
+  "hardware": {
+    "cpu_cores": 4,
+    "platform": "Kaggle CPU Node (30 GB RAM)"
+  },
+  "runs": [
+    {
+      "dataset": "adult",
+      "epsilon": 3.86,
+      "m": 64,
+      "n_samples": 1,
+      "ind_cpad": true,
+      "full_qff_indcpad_131k": true,
+      "ring_dim": 131072,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 65.02,
+      "download_mb": 4.2,
+      "offline_setup_sec": 32.47,
+      "offline_preencode_sec": 12.83,
+      "timings": {
+        "enc": {
+          "mean": 0.8146,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 6.8213,
+          "std": 0.0
+        },
+        "nn": {
+          "mean": 97.6594,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 26.4139,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.6488,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.7202,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 133.0782,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.005,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.995,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.963,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0003,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.9591,
+          "std": 0.0
+        },
+        "top5_dp": {
+          "mean": 1.0,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "dataset": "adult",
+      "epsilon": 3.86,
+      "m": 64,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "full_qff_indcpad_131k": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 17.4,
+      "offline_preencode_sec": 5.1,
+      "timings": {
+        "enc": {
+          "mean": 0.3083,
+          "std": 0.0025
+        },
+        "exp": {
+          "mean": 2.7296,
+          "std": 0.0384
+        },
+        "nn": {
+          "mean": 42.0348,
+          "std": 0.2069
+        },
+        "hsic": {
+          "mean": 8.8999,
+          "std": 0.0941
+        },
+        "pack": {
+          "mean": 0.2589,
+          "std": 0.0097
+        },
+        "dec": {
+          "mean": 0.1969,
+          "std": 0.0114
+        },
+        "total": {
+          "mean": 54.4284,
+          "std": 0.2517
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0043,
+          "std": 0.002
+        },
+        "rho_clean": {
+          "mean": 0.9896,
+          "std": 0.0144
+        },
+        "tau_clean": {
+          "mean": 0.9472,
+          "std": 0.0473
+        },
+        "top5_clean": {
+          "mean": 0.96,
+          "std": 0.08
+        },
+        "mae_clean": {
+          "mean": 0.0001,
+          "std": 0.0002
+        },
+        "rho_dp": {
+          "mean": 0.7405,
+          "std": 0.2713
+        },
+        "top5_dp": {
+          "mean": 0.76,
+          "std": 0.2939
+        }
+      }
+    },
+    {
+      "dataset": "adult",
+      "epsilon": 3.86,
+      "m": 512,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "full_qff_indcpad_131k": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 20.3,
+      "offline_preencode_sec": 11.55,
+      "timings": {
+        "enc": {
+          "mean": 0.3455,
+          "std": 0.0026
+        },
+        "exp": {
+          "mean": 4.112,
+          "std": 0.0477
+        },
+        "nn": {
+          "mean": 42.2891,
+          "std": 0.1688
+        },
+        "hsic": {
+          "mean": 10.603,
+          "std": 0.064
+        },
+        "pack": {
+          "mean": 0.2921,
+          "std": 0.0024
+        },
+        "dec": {
+          "mean": 0.2405,
+          "std": 0.0025
+        },
+        "total": {
+          "mean": 57.8823,
+          "std": 0.1714
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0041,
+          "std": 0.0017
+        },
+        "rho_clean": {
+          "mean": 0.9916,
+          "std": 0.0075
+        },
+        "tau_clean": {
+          "mean": 0.9519,
+          "std": 0.0323
+        },
+        "top5_clean": {
+          "mean": 0.98,
+          "std": 0.06
+        },
+        "mae_clean": {
+          "mean": 0.0001,
+          "std": 0.0002
+        },
+        "rho_dp": {
+          "mean": 0.5056,
+          "std": 0.2335
+        },
+        "top5_dp": {
+          "mean": 0.66,
+          "std": 0.3583
+        }
+      }
+    },
+    {
+      "dataset": "adult",
+      "epsilon": 3.86,
+      "m": 64,
+      "n_samples": 5,
+      "ind_cpad": true,
+      "full_qff_indcpad_131k": false,
+      "ring_dim": 65536,
+      "depth": 20,
+      "final_level": 18,
+      "upload_mb": 22.02,
+      "download_mb": 3.15,
+      "offline_setup_sec": 12.76,
+      "offline_preencode_sec": 3.7,
+      "timings": {
+        "enc": {
+          "mean": 0.2171,
+          "std": 0.0006
+        },
+        "exp": {
+          "mean": 1.9127,
+          "std": 0.0061
+        },
+        "nn": {
+          "mean": 23.8781,
+          "std": 0.076
+        },
+        "hsic": {
+          "mean": 1.0927,
+          "std": 0.0393
+        },
+        "pack": {
+          "mean": 0.1902,
+          "std": 0.0021
+        },
+        "dec": {
+          "mean": 0.3611,
+          "std": 0.0204
+        },
+        "total": {
+          "mean": 27.6519,
+          "std": 0.1165
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0958,
+          "std": 0.0341
+        },
+        "rho_clean": {
+          "mean": 0.7727,
+          "std": 0.0861
+        },
+        "tau_clean": {
+          "mean": 0.6114,
+          "std": 0.0899
+        },
+        "top5_clean": {
+          "mean": 0.84,
+          "std": 0.1497
+        },
+        "mae_clean": {
+          "mean": 0.001,
+          "std": 0.0009
+        },
+        "rho_dp": {
+          "mean": 0.7329,
+          "std": 0.0537
+        },
+        "top5_dp": {
+          "mean": 0.84,
+          "std": 0.1497
+        }
+      }
+    }
+  ],
+  "total_script_sec": 1513.6
+}

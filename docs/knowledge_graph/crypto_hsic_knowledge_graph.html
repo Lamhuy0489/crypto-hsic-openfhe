@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto-HSIC v2 — Đồ Thị Tri Thức Ôn Tập Tương Tác</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    /* Native HTML/CSS Math Typography (Zero raw LaTeX ASCII, CSP-safe) */
+    .math-box {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", serif;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .frac .num {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 0.28em 0.1em;
+    }
+    .frac .den {
+      padding: 0.1em 0.28em 0;
+    }
+    .sqrt {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+    }
+    .sqrt::before {
+      content: "√";
+      font-size: 1.08em;
+      margin-right: 0.05em;
+    }
+    .sqrt-body {
+      border-top: 1.4px solid currentColor;
+      padding: 0 0.18em;
+      line-height: 1.1;
+    }
+    .arrow {
+      font-style: normal;
+      font-weight: 700;
+      padding: 0 0.15em;
+    }
+
+    /* Accessible Focus Indicators */
+    :where(button, input, a, [role="button"]):focus-visible {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    /* Smooth SVG Graph Transitions */
+    .kg-node {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .kg-edge {
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    /* Visually hidden utility for screen readers */
+    .sr-only-live {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    /* Container-aware Inspector styling */
+    .inspector-wrap {
+      container-type: inline-size;
+    }
+    @container (max-width: 360px) {
+      .inspector-meta-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div id="live-announcer" class="sr-only-live" aria-live="polite" aria-atomic="true"></div>
+
+  <div class="max-w-[1440px] mx-auto px-3 sm:px-5 py-4 space-y-4">
+    <!-- HEADER -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--content)] border border-[var(--border)] text-[var(--primary)]">
+              Personal Living Knowledge Graph
+            </span>
+            <span class="text-xs text-[var(--muted-foreground)]">18 nút · 27 liên kết · 4 bộ dữ liệu · OpenFHE v1.5.1 (128-bit)</span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight text-[var(--foreground)]">
+            Đồ Thị Tri Thức Ôn Tập: Crypto-HSIC v2 (PP-XAI + DP-SGD + Bootstrapping)
+          </h1>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+            Bấm vào bất kỳ nút nào trên sơ đồ để xem cầu nối từ nền tảng bạn đã biết, công thức dễ đọc, số liệu thực chứng 4 bộ dữ liệu và câu hỏi tự kiểm tra.
+          </p>
+        </div>
+
+        <!-- Mastery Progress + View Switch -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-2 text-xs min-w-[175px]">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[var(--muted-foreground)] font-medium">Tiến độ ôn tập</span>
+              <span id="progress-label" class="font-bold text-[var(--foreground)] tabular-nums">4 / 18</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+              <div id="progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 22%; background: var(--chart-3);"></div>
+            </div>
+          </div>
+          <button id="toggle-qa-btn" type="button" aria-pressed="false"
+            class="min-h-[36px] px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition">
+            Nhật ký Q&amp;A (5)
+          </button>
+        </div>
+      </div>
+
+      <!-- Controls Row (Responsive) -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)]">
+        <nav aria-label="Lọc theo tầng kiến thức" class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-layer="all" aria-pressed="true" class="layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Tất cả (18)
+          </button>
+          <button type="button" data-layer="0" aria-pressed="false" class="layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: var(--chart-1);"></span>Tier 0 · Nền tảng
+          </button>
+          <button type="button" data-layer="1" aria-pressed="false" class="layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: var(--chart-2);"></span>Tier 1 · Cầu nối HE &amp; DP
+          </button>
+          <button type="button" data-layer="2" aria-pressed="false" class="layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: var(--chart-3);"></span>Tier 2 · Đột phá v2
+          </button>
+          <button type="button" data-layer="3" aria-pressed="false" class="layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]">
+            <span class="inline-block w-2 h-2 rounded-full mr-1" style="background: var(--chart-4);"></span>Tier 3 · Thực chứng &amp; Bẫy
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-2 w-full sm:w-auto">
+          <label for="search-input" class="text-xs font-medium text-[var(--muted-foreground)] shrink-0">Tìm nhanh:</label>
+          <input id="search-input" type="search" placeholder="VD: Bootstrapping, BSGS, Adult, MIA..."
+            class="w-full sm:w-60 min-h-[32px] px-2.5 py-1 rounded-lg text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)]" />
+          <button id="reset-btn" type="button" class="min-h-[32px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">
+            Đặt lại
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Step Learning Path Bar -->
+      <nav aria-label="Lộ trình ôn tập 6 bước" class="pt-2 border-t border-[var(--border)] space-y-2">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] shrink-0">Lộ trình 6 bước:</span>
+          <div id="path-buttons" class="flex items-center gap-1.5 shrink-0"></div>
+        </div>
+        <div id="path-banner" class="hidden rounded-lg px-3 py-2 text-xs bg-[var(--content)] border border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div id="path-banner-text" class="text-[var(--foreground)]"></div>
+          <button id="clear-path-btn" type="button" class="text-xs font-semibold text-[var(--primary)] underline">Hiện toàn bộ đồ thị</button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- MAIN 2-COLUMN EXPLORER -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- LEFT: INTERACTIVE SVG GRAPH (7 cols on desktop) -->
+      <section class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-3 h-0.5" style="background: var(--chart-2);"></span> Cần biết trước (vào)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-3 h-0.5" style="background: var(--chart-3);"></span> Mở khóa sang (ra)
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block w-2.5 h-2.5 rounded-full border-2" style="border-color: var(--success);"></span> Đã nắm vững
+            </span>
+          </div>
+          <span id="visible-count" class="font-medium tabular-nums">Đang hiển thị 18 / 18 nút</span>
+        </div>
+
+        <div class="w-full overflow-x-auto rounded-lg bg-[var(--content)] border border-[var(--border)] p-2">
+          <svg id="kg-svg" role="img" aria-label="Sơ đồ 4 tầng đồ thị tri thức Crypto-HSIC v2" viewBox="0 0 920 690" class="w-full min-w-[760px] h-auto block select-none">
+            <title>Đồ thị tri thức 4 tầng Crypto-HSIC v2 (OpenFHE 128-bit CKKS + DP-SGD + 4 bộ dữ liệu)</title>
+            <defs>
+              <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--muted-foreground)" fill-opacity="0.55" />
+              </marker>
+              <marker id="arrow-in" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-2)" />
+              </marker>
+              <marker id="arrow-out" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--chart-3)" />
+              </marker>
+            </defs>
+            <g id="svg-bands"></g>
+            <g id="svg-edges"></g>
+            <g id="svg-nodes"></g>
+          </svg>
+        </div>
+
+        <!-- Quick 4-Dataset Benchmark Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5">
+            <div class="font-bold text-[var(--foreground)]">MIMIC-IV (ICU)</div>
+            <div class="text-[var(--muted-foreground)]">ε=5.08 · N_BLK=64</div>
+            <div class="mt-1 font-semibold" style="color: var(--chart-3);">58.2s · ρ=0.985 · 2×Boot</div>
+          </div>
+          <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5">
+            <div class="font-bold text-[var(--foreground)]">Leipzig ECG</div>
+            <div class="text-[var(--muted-foreground)]">ε=5.25 · N_BLK=32</div>
+            <div class="mt-1 font-semibold" style="color: var(--chart-3);">53.1s · Inv 71%→0%</div>
+          </div>
+          <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5">
+            <div class="font-bold text-[var(--foreground)]">Adult Income 48K</div>
+            <div class="text-[var(--muted-foreground)]">ε=3.86 · N_BLK=64</div>
+            <div class="mt-1 font-semibold" style="color: var(--chart-3);">54.4s · T5=98% · 97%→0%</div>
+          </div>
+          <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5">
+            <div class="font-bold text-[var(--foreground)]">FICO HELOC 10K</div>
+            <div class="text-[var(--muted-foreground)]">ε=5.22 · N_BLK=32</div>
+            <div class="mt-1 font-semibold" style="color: var(--chart-3);">51.5s · ρ=0.996 · T5=98%</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: NODE INSPECTOR / QA LOG PANEL (5 cols on desktop) -->
+      <aside aria-label="Chi tiết khái niệm đang chọn" class="inspector-wrap lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+        <!-- Node Inspector View -->
+        <div id="inspector-panel" class="space-y-4"></div>
+
+        <!-- Living Q&A Log View (toggled by top button) -->
+        <div id="qa-panel" class="hidden space-y-3"></div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const GRAPH = {
+      layers: [
+        { id: 0, name: "Tier 0 — Nền tảng đã biết", color: "var(--chart-1)", y: 24, h: 132 },
+        { id: 1, name: "Tier 1 — Cầu nối OpenFHE & DP-SGD", color: "var(--chart-2)", y: 178, h: 138 },
+        { id: 2, name: "Tier 2 — Đột phá cốt lõi Crypto-HSIC v2", color: "var(--chart-3)", y: 338, h: 172 },
+        { id: 3, name: "Tier 3 — Thực chứng 4 bộ dữ liệu, Bảo mật & 6 Cạm bẫy", color: "var(--chart-4)", y: 532, h: 138 }
+      ],
+      nodes: [
+        // Tier 0 (4 nodes)
+        {
+          id: "F01", layer: 0, x: 120, y: 96, defaultMastery: "mastered",
+          label1: "MLP & XAI", label2: "SHAP / LIME",
+          title: "MLP & XAI Cổ Điển (SHAP / LIME)",
+          bridge: "Bạn đã quen với mạng MLP (Linear → Activation → Sigmoid) dự đoán xác suất p₀ và các công cụ giải thích như SHAP/LIME đo tầm quan trọng từng đặc trưng.",
+          core: "SHAP và LIME đánh giá đặc trưng bằng cách bật/tắt đặc trưng (coalition) rồi quan sát độ biến thiên xác suất. Nhược điểm: cần truy vấn hàng trăm–nghìn lần trên dữ liệu rõ (plaintext) và gần như bất khả thi để chạy trực tiếp trong bản mã CKKS.",
+          formulaHtml: "<em>p</em><sub>0</sub> = <em>σ</em>(<em>W</em><sub>3</sub> · SiLU(<em>W</em><sub>2</sub> · SiLU(<em>W</em><sub>1</sub><em>x</em><sub>0</sub> + <em>b</em><sub>1</sub>) + <em>b</em><sub>2</sub>) + <em>b</em><sub>3</sub>)",
+          formulaRead: "Đọc dễ hiểu: Hồ sơ bệnh nhân x₀ đi qua 2 tầng ẩn SiLU rồi qua hàm Sigmoid để trả về xác suất dự đoán p₀ nằm trong [0, 1].",
+          experiments: ["EXP-001 (So sánh 5 kiến trúc MLP)", "EXP-004 (So sánh Faithfulness với SHAP & LIME)"],
+          qaIds: [],
+          questions: [
+            "Vì sao SHAP và LIME khó triển khai trực tiếp trên mã hóa đồng cấu CKKS?",
+            "Comprehensiveness@5 và Sufficiency@5 đo ý nghĩa gì khi so sánh với SHAP/LIME?"
+          ]
+        },
+        {
+          id: "F02", layer: 0, x: 345, y: 96, defaultMastery: "mastered",
+          label1: "HSIC & RBF", label2: "Đo phụ thuộc",
+          title: "HSIC & Nhân RBF Phi Tuyến",
+          bridge: "Giống hệ số tương quan Pearson nhưng mạnh hơn hẳn: thay vì chỉ bắt quan hệ tuyến tính, HSIC dùng ma trận nhân (kernel) để phát hiện mọi quan hệ phi tuyến.",
+          core: "HSIC (Hilbert–Schmidt Independence Criterion) đo mức độ phụ thuộc giữa đặc trưng zₖ và đầu ra p bằng vết tích hai ma trận nhân đã trừ trung bình (ma trận tâm H). Với nhân RBF, HSIC = 0 khi và chỉ khi hai biến độc lập hoàn toàn.",
+          formulaHtml: "HSIC(<em>Z<sub>k</sub></em>, <em>P</em>) = <span class='frac'><span class='num'>1</span><span class='den'>(<em>m</em> − 1)<sup>2</sup></span></span> · Tr(<em>K<sub>k</sub> H L<sub>p</sub> H</em>), &nbsp; <em>H</em> = <em>I<sub>m</sub></em> − <span class='frac'><span class='num'>1</span><span class='den'><em>m</em></span></span><strong>1</strong><strong>1</strong><sup>T</sup>",
+          formulaRead: "Đọc dễ hiểu: Điểm HSIC đo độ khớp hình học giữa ma trận tương đồng đặc trưng Kₖ và ma trận tương đồng đầu ra Lₚ sau khi đã loại bỏ giá trị trung bình.",
+          experiments: ["EXP-001 (QFF-RBF vs Exact RBF)", "EXP-004 (Binary Coalition HSIC)"],
+          qaIds: ["Q001"],
+          questions: [
+            "Tại sao Linear HSIC (bản cũ) yếu hơn nhân RBF trên dữ liệu lâm sàng?",
+            "Vai trò của ma trận tâm H trong công thức HSIC là gì?"
+          ]
+        },
+        {
+          id: "F03", layer: 0, x: 575, y: 96, defaultMastery: "mastered",
+          label1: "CKKS 128-bit", label2: "OpenFHE v1.5.1",
+          title: "Mã Hóa Đồng Cấu CKKS (128-bit)",
+          bridge: "Hãy tưởng tượng chiếc hộp khóa kín: Client khóa hồ sơ vào bản mã (ciphertext), Server cộng/nhân ngay trên bản mã mà không nhìn thấy số gốc, rồi trả hộp kết quả về cho Client tự mở khóa.",
+          core: "CKKS hỗ trợ tính toán trên số thực xấp xỉ, bảo mật chuẩn 128-bit hậu lượng tử (HEStd_128_classic) dựa trên bài toán RLWE. Đặc biệt, 1 ciphertext gói song song N/2 = RingDim/2 khe số thực (SIMD slots).",
+          formulaHtml: "Dec<sub><em>sk</em></sub>(Enc(<em>a</em>) ⊕ Enc(<em>b</em>)) ≈ <em>a</em> + <em>b</em>, &nbsp;&nbsp; Dec<sub><em>sk</em></sub>(Enc(<em>a</em>) ⊗ Enc(<em>b</em>)) ≈ <em>a</em> · <em>b</em>",
+          formulaRead: "Đọc dễ hiểu: Cộng hoặc nhân hai bản mã rồi giải mã cho ra đúng tổng hoặc tích xấp xỉ của hai vector gốc trên từng khe song song.",
+          experiments: ["EXP-000 (OpenFHE 128-bit Smoke Test)", "EXP-002B (Live 128-bit Block-SIMD)"],
+          qaIds: ["Q002", "Q003"],
+          questions: [
+            "Tại sao chuyển từ TenSEAL sang OpenFHE v1.5.1 lại bắt buộc cho bài báo chuẩn học thuật?",
+            "Phép nhân Cipher×Plain nhẹ hơn Cipher×Cipher ở điểm nào?"
+          ]
+        },
+        {
+          id: "F04", layer: 0, x: 800, y: 96, defaultMastery: "mastered",
+          label1: "Differential", label2: "Privacy (ε, δ)",
+          title: "Differential Privacy (ε, δ)-DP",
+          bridge: "HE bảo vệ dữ liệu đang truyền và đang tính trên Server, nhưng KHÔNG thể ngăn Client suy ngược thông tin tập huấn luyện từ chính kết quả (p₀, HSIC) giải mã ra. Đó là lý do cần DP.",
+          core: "(ε, δ)-DP đảm bảo nếu thêm hoặc bớt bất kỳ 1 cá nhân nào khỏi tập huấn luyện, phân phối đầu ra thay đổi không quá hệ số e mũ ε. Trong dự án ta đạt ε ∈ [3.86, 5.25], δ = 10⁻⁵ — kéo tấn công MIA về ~0.50.",
+          formulaHtml: "Pr[<em>ℳ</em>(<em>D</em>) ∈ <em>S</em>] ≤ <em>e</em><sup><em>ε</em></sup> · Pr[<em>ℳ</em>(<em>D</em>′) ∈ <em>S</em>] + <em>δ</em>",
+          formulaRead: "Đọc dễ hiểu: Sự có mặt hay vắng mặt của bất kỳ 1 bệnh nhân nào trong tập huấn luyện hầu như không làm thay đổi phân phối kết quả của hệ thống.",
+          experiments: ["EXP-005A (MIMIC ε=5.08)", "EXP-010A (Adult ε=3.86)", "EXP-011A (HELOC ε=5.22)"],
+          qaIds: ["Q001"],
+          questions: [
+            "DP được đặt ở những vị trí nào trong Crypto-HSIC v2?",
+            "Tại sao tuyệt đối không được gọi nhiễu Output DP là 'nhiễu LWE'?"
+          ]
+        },
+
+        // Tier 1 (4 nodes)
+        {
+          id: "B01", layer: 1, x: 120, y: 254, defaultMastery: "studying",
+          label1: "Depth Budget", label2: "& RingDim",
+          title: "Ngân Sách Độ Sâu (Depth) & RingDim",
+          bridge: "Mỗi phép nhân đồng cấu trong CKKS tiêu tốn 1 'tầng' (level) trong chuỗi mô-đun RNS. Dùng cạn level thì không thể nhân tiếp trừ khi làm mới bằng Bootstrapping.",
+          core: "Ở chuẩn HEStd_128_classic (Scale/First = 38/48, NumLargeDigits = 3): RingDim = 65536 (32,768 slot) chịu trần Depth = 30 với IND-CPA chuẩn và Depth = 20 với IND-CPA^D. Vượt trần này OpenFHE tự nhảy lên RingDim = 131072 (nặng gấp ~2.5× RAM & độ trễ).",
+          formulaHtml: "Slots = <span class='frac'><span class='num'>RingDim</span><span class='den'>2</span></span> = 32,768 &nbsp; (RingDim = 2<sup>16</sup> = 65,536, Depth ≤ 30)",
+          formulaRead: "Đọc dễ hiểu: Tại RingDim = 65,536, mỗi bản mã chở tới 32,768 số thực song song và chạy được mạch nhân sâu tối đa 30 tầng.",
+          experiments: ["EXP-005C (Trần Depth=20 IND-CPA^D)", "EXP-008 & EXP-012B (RingDim=131072)"],
+          qaIds: ["Q003"],
+          questions: [
+            "Vì sao bật IND-CPA^D lại hạ trần Depth ở RingDim=65536 từ 30 xuống 20?",
+            "Chi phí level của EvalChebyshevFunction bậc 5, 11, 15 trong FLEXIBLEAUTO là bao nhiêu?"
+          ]
+        },
+        {
+          id: "B02", layer: 1, x: 345, y: 254, defaultMastery: "studying",
+          label1: "Block-SIMD", label2: "& BSGS O(√N)",
+          title: "Block-SIMD Packing & Nhân Ma Trận BSGS",
+          bridge: "Thay vì gửi 64 hoặc 512 bản mã riêng lẻ cho từng mẫu nhiễu, ta xếp trọn vẹn N_BLK đặc trưng × m mẫu vào DUY NHẤT 1 bản mã.",
+          core: "Mỗi đặc trưng j chiếm một khối m khe liên tiếp [j·m .. (j+1)·m − 1], với N_BLK = 64 (MIMIC, Adult) hoặc N_BLK = 32 (ECG, HELOC). Phép nhân ma trận dùng Baby-Step Giant-Step (BSGS 8×8 hoặc 4×8) chỉ cần 14 phép xoay (N_BLK=64) hoặc 10 phép xoay (N_BLK=32) cho cả m mẫu cùng lúc!",
+          formulaHtml: "Batch = <em>N</em><sub>BLK</sub> × <em>m</em> ≤ 32,768; &nbsp; Rot<sub>BSGS</sub> = (<em>B</em><sub>step</sub> − 1) + (<em>G</em><sub>step</sub> − 1) = <em>O</em>(<span class='sqrt'><span class='sqrt-body'><em>N</em><sub>BLK</sub></span></span>)",
+          formulaRead: "Đọc dễ hiểu: Tổng số khe SIMD bằng số khối nhân kích thước liên minh m; nhân ma trận BSGS chỉ tốn số phép xoay cỡ căn bậc hai của N_BLK.",
+          experiments: ["EXP-002B (BSGS 8×8)", "EXP-007C & EXP-011C (BSGS 4×8 chỉ 10 xoay/lớp)"],
+          qaIds: ["Q002", "Q005"],
+          questions: [
+            "Vì sao ECG và HELOC (N_BLK=32) chạy nhanh hơn MIMIC và Adult (N_BLK=64)?",
+            "Kỹ thuật trừ trung bình center_zero_depth hoạt động như thế nào để không tốn level?"
+          ]
+        },
+        {
+          id: "B03", layer: 1, x: 575, y: 254, defaultMastery: "studying",
+          label1: "Chebyshev", label2: "Bounded SiLU",
+          title: "Đa Thức Chebyshev & HE-Aware Bounded Training",
+          bridge: "CKKS không tính thẳng được hàm mũ e^(−x) của SiLU/Sigmoid. Bản TenSEAL cũ thay bằng f(x) = x² khiến logit nổ lên 68–201 và sai số cực nặng.",
+          core: "OpenFHE dùng EvalChebyshevFunction để xấp xỉ cực mịn SiLU, Sigmoid và cos/sin trên đoạn [a, b]. Khi huấn luyện ta thêm phạt điều chuẩn ép pre-activation trong [−12, 12] và logit trong [−15, 15], giúp Chebyshev bậc (15,15) đạt độ khớp nhãn 99.65% – 99.98% trên cả 4 bộ dữ liệu!",
+          formulaHtml: "<em>ℒ</em> = <em>ℒ</em><sub>BCE</sub> + 0.08 · ∑ ReLU(|<em>z<sub>ℓ</sub></em>| − 3.5)<sup>2</sup> + 0.03 · ReLU(|<em>y</em>| − 5.5)<sup>2</sup>",
+          formulaRead: "Đọc dễ hiểu: Phạt nhẹ mỗi khi giá trị ẩn vượt 3.5 hoặc logit vượt 5.5 để giữ toàn bộ tính toán nằm gọn trong đoạn xấp xỉ Chebyshev chính xác nhất.",
+          experiments: ["EXP-002A (Bounded Training)", "EXP-007A (ECG +0.020 AUROC vs x²)", "EXP-011A (HELOC vượt x²)"],
+          qaIds: [],
+          questions: [
+            "Chuyện gì xảy ra nếu 1 mẫu kiểm thử có pre-activation vọt ra ngoài [safe_a, safe_b]?",
+            "Tại sao mạng SiLU bị chặn miền giảm RMSE Chebyshev tới 33× so với mạng x² trên Adult?"
+          ]
+        },
+        {
+          id: "B04", layer: 1, x: 800, y: 254, defaultMastery: "studying",
+          label1: "No-BN DP-SGD", label2: "& Mironov RDP",
+          title: "Strictly No-BatchNorm DP-SGD & Mironov RDP",
+          bridge: "Muốn chứng minh mô hình không ghi nhớ bệnh nhân tập huấn luyện, ta phải dùng DP-SGD ngay khi train — nhưng BatchNorm và SMOTE lại âm thầm phá vỡ định nghĩa DP!",
+          core: "BatchNorm trộn thống kê giữa các cá nhân trong batch nên vi phạm cắt gradient độc lập từng mẫu. Ta dùng mạng thuần Linear → SiLU, cắt chuẩn L2 gradient từng cá nhân (torch.func.vmap, C=1.0), lấy mẫu Poisson, thêm nhiễu Gaussian và kế toán ε chặt theo Mironov (2019) RDP; với ECG mất cân bằng 3% dùng pos_weight=10 thay SMOTE.",
+          formulaHtml: "<em>g̃</em> = <span class='frac'><span class='num'>1</span><span class='den'><em>B</em></span></span> ( ∑<sub><em>i</em> ∈ ℬ</sub> clip<sub><em>C</em></sub>(∇<em>ℓ<sub>i</sub></em>) + <em>𝒩</em>(0, <em>z</em><sup>2</sup><em>C</em><sup>2</sup><em>I</em>) )",
+          formulaRead: "Đọc dễ hiểu: Gradient của từng người bị cắt độ dài tối đa C=1, cộng lại rồi pha nhiễu Gaussian tỷ lệ z·C trước khi cập nhật trọng số.",
+          experiments: ["EXP-005A (ε=5.08)", "EXP-007A (ε=5.25)", "EXP-010A (ε=3.86)", "EXP-011A (ε=5.22)"],
+          qaIds: ["Q001"],
+          questions: [
+            "Vì sao pos_weight giữ nguyên bảo chứng DP từng mẫu còn SMOTE thì phá vỡ nó?",
+            "Vì sao tính chất Post-Processing của DP giúp HSIC không tốn thêm ngân sách ε?"
+          ]
+        },
+
+        // Tier 2 (6 nodes in 2 staggered rows inside Tier 2 band for zero overlap!)
+        {
+          id: "C01", layer: 2, x: 145, y: 394, defaultMastery: "todo",
+          label1: "Binary Coalition", label2: "Exact RBF Thm",
+          title: "Binary Coalition HSIC & Định Lý Exact RBF",
+          bridge: "Bản cũ cộng nhiễu Gaussian đối xứng quanh x₀ nên chỉ đo độ dốc cục bộ, dẫn đến Faithfulness rất kém (Comp@5 = 0.133, Suff@5 = 0.374).",
+          core: "Ta đổi sang mặt nạ liên minh nhị phân B ∈ {0,1}^(m×d) (B[0]=1, cố định đặc trưng nhân khẩu học không can thiệp): Z = B ⊙ x₀ + (1−B) ⊙ baseline. Định lý Exact RBF: vì bₖ = 2Bₖ − 1 ∈ {−1, +1} chỉ có khoảng cách bình phương bằng 0 hoặc 4, ma trận nhân đặc trưng Kₖ tách CHÍNH XÁC TUYỆT ĐỐI thành c₀·11ᵀ + c₁·bₖbₖᵀ!",
+          formulaHtml: "<em>K<sub>k</sub></em> = <em>c</em><sub>0</sub><strong>1</strong><strong>1</strong><sup>T</sup> + <em>c</em><sub>1</sub><em>b<sub>k</sub>b<sub>k</sub></em><sup>T</sup>, &nbsp;&nbsp; <em>c</em><sub>1</sub> = <span class='frac'><span class='num'>1 − <em>e</em><sup>−2/<em>σ</em><sub><em>z</em></sub><sup>2</sup></sup></span><span class='den'>2</span></span>",
+          formulaRead: "Đọc dễ hiểu: Phía đặc trưng không hề có sai số xấp xỉ kernel nào — nhân RBF trên mặt nạ nhị phân thu gọn chính xác thành tích ngoài hạng 1 nhân với c₁.",
+          experiments: ["EXP-004 (MIMIC vượt LIME & SHAP)", "EXP-007B / 010B / 011B (4/4 Datasets)"],
+          qaIds: [],
+          questions: [
+            "Tại sao cố định tuổi, giới tính, chủng tộc bằng 1 trong mặt nạ B?",
+            "Vì sao thành phần c₀·11ᵀ biến mất hoàn toàn khi nhân với ma trận tâm H?"
+          ]
+        },
+        {
+          id: "C02", layer: 2, x: 460, y: 394, defaultMastery: "todo",
+          label1: "Even-D Sym", label2: "QFF-RBF (D=4)",
+          title: "Even-D Symmetric Gauss–Hermite QFF-RBF",
+          bridge: "Nhân RBF đầu ra Lₚ cỡ m×m tốn O(m²) không thể tính trực tiếp trên HE khi m=512. QFF phân rã Lₚ thành tổng hàm cos/sin chỉ tốn O(m).",
+          core: "Khám phá quan trọng (EXP-001): luôn dùng bậc CHẴN D=4 (bậc lẻ có nút ω=0 bị ma trận tâm H xóa sạch!). Do tính đối xứng chẵn/lẻ của cos/sin, chỉ cần tính D/2 = 2 nút dương với trọng số √(2wᵣ) → nhanh gấp 4×! Gộp √c₁ / (m(m−1)) thẳng vào plaintext pt_b_norm cho thang chuẩn [0, 1] ở 0 depth.",
+          formulaHtml: "HSIC<sub>QFF</sub>(<em>k</em>) = ∑<sub><em>r</em>=1</sub><sup><em>D</em>/2</sup> [ (⟨<em>H</em>′<em>c<sub>r</sub></em>, <em>b̃<sub>k</sub></em>⟩)<sup>2</sup> + (⟨<em>H</em>′<em>s<sub>r</sub></em>, <em>b̃<sub>k</sub></em>⟩)<sup>2</sup> ], &nbsp; <em>b̃<sub>k</sub></em> = <span class='frac'><span class='num'><span class='sqrt'><span class='sqrt-body'><em>c</em><sub>1</sub></span></span></span><span class='den'><em>m</em>(<em>m</em>−1)</span></span><em>b<sub>k</sub></em>",
+          formulaRead: "Đọc dễ hiểu: Với D=4 chỉ cần đánh giá 2 cặp cos/sin của xác suất p, trừ trung bình 0-depth rồi nhân vô hướng Cipher×Plain với mặt nạ đã chuẩn hóa b̃ₖ.",
+          experiments: ["EXP-001 (Even vs Odd Parity)", "EXP-005B (ρ=0.985)", "EXP-011C (ρ=1.000)"],
+          qaIds: [],
+          questions: [
+            "Tại sao bậc chẵn D=4, 6, 8 lại chuẩn hơn hẳn bậc lẻ D=3, 5, 7?",
+            "Tại sao phép gộp √c₁/(m(m−1)) vào plaintext lại sửa được lỗi sai thang DP 60,000×?"
+          ]
+        },
+        {
+          id: "C03", layer: 2, x: 775, y: 394, defaultMastery: "todo",
+          label1: "1-Ct Upload +", label2: "0-Depth Fused L1",
+          title: "1-Ct Upload + Single-Point Mask + 0-Depth Fused L1",
+          bridge: "Trả lời thẳng câu hỏi của bạn: Client chỉ cần gửi DUY NHẤT 1 điểm dữ liệu lên, không phải tạo 64–512 bản sao — vừa nhẹ băng thông vừa bảo mật hơn!",
+          core: "Client đặt x₀[j] vào khe j·m (1 ciphertext 32.5 MB, ~0.35s). Server áp pt_slot0_mask (chống gian lận nhồi nhiều bệnh nhân), xoay nhân bản m lần (0 depth), rồi gộp thẳng mặt nạ B vào đường chéo BSGS tầng 1 (W₁ ⊙ B) và đẩy W₁((1−B)x̄)+b₁ vào bias plaintext → 0 tầng nhân phát sinh, ẩn hoàn toàn baseline x̄ và mặt nạ B!",
+          formulaHtml: "<em>z</em><sub>1</sub> = BSGS(<em>W</em><sub>1</sub> ⊙ <em>B</em>) · Rep(<em>x</em><sub>0</sub> ⊙ <em>M</em><sub>0</sub>) + [<em>W</em><sub>1</sub>((1 − <em>B</em>)<em>x̄</em>) + <em>b</em><sub>1</sub>]",
+          formulaRead: "Đọc dễ hiểu: Điểm x₀ được lọc đúng 1 bệnh nhân, nhân bản m lần rồi gộp thẳng mặt nạ B vào phép nhân trọng số tầng 1 ở 0 độ sâu phụ.",
+          experiments: ["EXP-006B (1-Ct Upload)", "EXP-007C / 008 / 010C / 011C / 012 (4 Datasets)"],
+          qaIds: ["Q002", "Q004"],
+          questions: [
+            "Nếu không có Enforced Single-Point Masking (M₀), Client xấu có thể gian lận gì?",
+            "Việc ẩn ma trận B trên Server giúp cản trở Model Extraction như thế nào?"
+          ]
+        },
+        {
+          id: "C04", layer: 2, x: 195, y: 468, defaultMastery: "todo",
+          label1: "Multi-m O(1)", label2: "m = 32 → 512",
+          title: "Mở Rộng Multi-m O(1) (m = 32 → 512)",
+          bridge: "Trong XAI thông thường, tăng số mẫu liên minh lên 16× sẽ chậm đi 16×. Trong Block-SIMD CKKS, toàn bộ m = 32..512 đều nằm trong cùng 1 bản mã!",
+          core: "Vì mọi khe SIMD chạy song song, thời gian mạng nơ-ron + Sigmoid hoàn toàn HẰNG SỐ O(1) (~45s MIMIC, ~42s Adult, ~36s ECG/HELOC) cho mọi m ∈ {32, 64, 128, 256, 512}. Tăng m lên 16× trên Kaggle 4-Core chỉ tăng tổng độ trễ +4.66s (+8.2%), trong khi độ ổn định xếp hạng tăng 2.3× – 3.4×!",
+          formulaHtml: "<em>T</em><sub>NN</sub>(<em>m</em>) = <em>O</em>(1), &nbsp;&nbsp; <em>T</em><sub>total</sub>(<em>m</em>) = <em>T</em><sub>NN</sub> + <em>O</em>(log<sub>2</sub> <em>m</em>) &nbsp; (∀ <em>m</em> ≤ <span class='frac'><span class='num'>32,768</span><span class='den'><em>N</em><sub>BLK</sub></span></span>)",
+          formulaRead: "Đọc dễ hiểu: Thời gian chạy mạng nơ-ron không đổi theo m; tổng thời gian chỉ nhích nhẹ theo log₂(m) ở vài phép xoay cộng tổng.",
+          experiments: ["EXP-006A/B", "EXP-008 (m=32..512: 56.98s→61.64s)", "EXP-012A/B (N=10 m=64 vs 512)"],
+          qaIds: ["Q004", "Q005"],
+          questions: [
+            "Vì sao nên chọn m=256 hoặc m=512 làm cấu hình khuyến nghị thay vì m=64?",
+            "Độ ổn định xếp hạng (3-run Stability) thay đổi ra sao từ m=32 lên m=512 trên 4 bộ?"
+          ]
+        },
+        {
+          id: "C05", layer: 2, x: 460, y: 468, defaultMastery: "todo",
+          label1: "IND-CPA^D", label2: "Noise Flooding",
+          title: "TRUE IND-CPA^D (Noise Flooding Decrypt)",
+          bridge: "Khác với BFV/BGV chính xác, CKKS giải mã xấp xỉ nên sai số còn sót lại phụ thuộc khóa bí mật sk — kẻ tấn công xem kết quả giải mã lặp lại có thể khôi phục sk (Li–Micciancio 2021).",
+          core: "OpenFHE bật NOISE_FLOODING_DECRYPT (IND-CPA^D): tự pha thêm nhiễu flooding lớn hơn 2¹⁵ lần nhiễu mạch tính toán để xóa hoàn toàn dấu vết sk. Có 2 chế độ: (1) Gọn Depth=20 ở RingDim=65536 (22.9–33.9s, Linear HSIC trên p); (2) Full Sym-QFF-RBF Depth=30 ở RingDim=131072 (133–148s, không giảm độ chính xác: ρ=0.985–0.995!).",
+          formulaHtml: "<em>m̂</em> = Dec<sub><em>sk</em></sub>(<em>ct</em>) + <em>e</em><sub>flood</sub>, &nbsp;&nbsp; <em>σ</em><sub>flood</sub> ≥ 2<sup><em>λ</em><sub>stat</sub>/2</sup> · <em>B</em><sub>noise</sub> &nbsp; (<em>λ</em><sub>stat</sub> = 30 bit)",
+          formulaRead: "Đọc dễ hiểu: Khi giải mã IND-CPA^D, nhiễu flooding che phủ hoàn toàn sai số phụ thuộc khóa bí mật với mức an toàn thống kê 30 bit.",
+          experiments: ["EXP-005C (65K)", "EXP-008 (MIMIC 131K 148s)", "EXP-012B (Adult 131K 133s, Top-5=100%)"],
+          qaIds: ["Q003"],
+          questions: [
+            "Sự khác nhau giữa 2 chế độ IND-CPA^D (65K Depth=20 vs 131K Depth=30) là gì?",
+            "Vì sao cần truyền đủ 4 tham số SetNoiseEstimate, SetDesiredPrecision, SetStatisticalSecurity, SetNumAdversarialQueries?"
+          ]
+        },
+        {
+          id: "C06", layer: 2, x: 725, y: 468, defaultMastery: "todo",
+          label1: "2× Periodic", label2: "Bootstrapping",
+          title: "TRUE 2-Round Periodic Sparse Bootstrapping",
+          bridge: "Với mạng sâu 4 tầng ẩn + Sigmoid + QFF-RBF cần ~38 tầng nhân (vượt trần 30 tầng), Bootstrapping giống như 'sạc lại pin' cho bản mã ngay trên Server mà không cần giải mã.",
+          core: "Hai quy tắc vàng kiểm chứng trên OpenFHE v1.5.1: (1) Giữ FirstModSize − ScalingModSize ≤ 8 (46/54) để tránh lỗi Degree > correctionFactor; (2) Vì ct_y và ct_p tuần hoàn đúng chu kỳ M=64 trên cả 64 khối, ta chạy Periodic Sparse Bottleneck Bootstrapping (SetSlots(64) → EvalBootstrap → SetSlots(4096)), nhanh gấp ~5× và chính xác gấp ~18×! Trên Kaggle: 20.4s + 20.3s, tổng 102.77s, ρ=0.9859, Top-5=100%.",
+          formulaHtml: "Level: 24 <span class='arrow'>→</span><sub>Boot #1 (20.4s)</sub> 15 <span class='arrow'>→</span><sub>Sig</sub> 19 <span class='arrow'>→</span><sub>Boot #2 (20.3s)</sub> 15 <span class='arrow'>→</span><sub>QFF+DP</sub> 23 / 26",
+          formulaRead: "Đọc dễ hiểu: Mức độ sâu được làm mới 2 lần về level 15, cho phép chạy trọn ~38 tầng nhân ảo trong khung vật lý chỉ 26 tầng ở RingDim = 65,536.",
+          experiments: ["EXP-009 (Kaggle Deep 4-Hidden-Layer DP-SGD, ρ=0.9859, Top-5=100%)"],
+          qaIds: [],
+          questions: [
+            "Vì sao ta gộp 1/y_scale vào trọng số lớp tuyến tính cuối (0 depth) trước khi Bootstrap?",
+            "Tại sao Periodic Sparse Bootstrapping (slots=64) lại giữ đúng toàn bộ 4096 slot?"
+          ]
+        },
+
+        // Tier 3 (4 nodes)
+        {
+          id: "D01", layer: 3, x: 120, y: 608, defaultMastery: "todo",
+          label1: "Bảo Mật 4 Lớp", label2: "MIA · Inv · Ext",
+          title: "Kiểm Toán Bảo Mật 4 Lớp Thực Chứng",
+          bridge: "Trả lời dứt khoát bằng số liệu thực nghiệm cho câu hỏi đầu tiên của bạn: 'Hệ thống như vậy đã thực sự an toàn chưa?'",
+          core: "Cả 4 mặt trận trên 4 bộ dữ liệu đều đạt chuẩn: (1) MIA AUROC = 0.474–0.514 (tương đương tung đồng xu); (2) Attribute Inversion trên Plaintext Server lộ tới 70.7% (ECG), 97.0% giới tính/chủng tộc (Adult), 88.0% điểm tín dụng (HELOC) → OpenFHE đưa về 0.0%; (3) Live IND-CPA^D chống khôi phục khóa; (4) Xóa m−1 bản sao + Single-Point Mask + DP giảm Model Extraction (ECG AUC 0.960→0.714, MIMIC 98.7%→82.7%).",
+          formulaHtml: "MIA ≈ 0.50 &nbsp;|&nbsp; Server Inversion: 71–97% → <strong>0.0%</strong> &nbsp;|&nbsp; Extraction: −4% đến −25%",
+          formulaRead: "Đọc dễ hiểu: 4 lớp phòng thủ khóa chặt cả 4 bề mặt tấn công: tập train (DP-SGD), bệnh nhân (HE 128-bit), khóa bí mật (IND-CPA^D) và bản quyền mô hình (Mask + DP).",
+          experiments: ["EXP-005D (MIMIC)", "EXP-007B (ECG)", "EXP-010B (Adult)", "EXP-011B (HELOC)"],
+          qaIds: ["Q001", "Q004"],
+          questions: [
+            "Nếu chỉ mã hóa HE mà bỏ DP-SGD thì tấn công nào vẫn đánh bại được hệ thống?",
+            "Tại sao Attribute Inversion trên Plaintext Server của Adult lên tới 97.0%?"
+          ]
+        },
+        {
+          id: "D02", layer: 3, x: 345, y: 608, defaultMastery: "todo",
+          label1: "4 Bộ Dữ Liệu", label2: "Faithfulness",
+          title: "Thực Chứng 4 Bộ Dữ Liệu Chuẩn Công Bố",
+          bridge: "Kiểm chứng trên 4 lĩnh vực độc lập (ICU lâm sàng, nhịp tim ECG mất cân bằng 3%, thu nhập Adult 48K, tín dụng FICO HELOC 10K) giúp bài báo vững vàng trước mọi phản biện.",
+          core: "Trên cả 4/4 bộ dữ liệu: DP-SGD đạt AUROC sát Non-DP (MIMIC 0.947, ECG 0.949, Adult 0.894, HELOC 0.803 — vượt cả Legacy x² Non-DP!), Chebyshev khớp 99.65%–99.98%. Về Faithfulness (m=512): Crypto-HSIC v2 vượt LIME trên 4/4 bộ (Suff@5, DelAUC, InsAUC) và vượt cả KernelSHAP (plaintext) trên 4/4 bộ về Insertion AUC@5 & 3/4 bộ về Sufficiency@5!",
+          formulaHtml: "<em>ρ</em><sub>HE vs RBF</sub> ∈ [0.963, 0.996] &nbsp;|&nbsp; Top-5<sub>N=10</sub>: 84% – <strong>98%</strong>",
+          formulaRead: "Đọc dễ hiểu: Kết quả giải thích chạy trên bản mã 128-bit trùng khớp gần tuyệt đối với bản rõ Exact RBF trên cả 4 bộ dữ liệu.",
+          experiments: ["EXP-004..008 (MIMIC)", "EXP-007 (ECG)", "EXP-010 (Adult)", "EXP-011 (HELOC)", "EXP-012 (Kaggle N=10)"],
+          qaIds: [],
+          questions: [
+            "Tại sao trên ECG N=10, độ tương quan Spearman trên nhịp bình thường dao động hơn nhịp bất thường?",
+            "Những đặc trưng Top-5 nào mà Crypto-HSIC v2 phát hiện trên Adult và FICO HELOC?"
+          ]
+        },
+        {
+          id: "D03", layer: 3, x: 575, y: 608, defaultMastery: "todo",
+          label1: "Độ Trễ 1 Điểm", label2: "0.5s / 51–62s",
+          title: "Phân Tích Độ Trễ & Băng Thông 1 Điểm Dữ Liệu",
+          bridge: "Số liệu trực tiếp trả lời câu hỏi thực tế: 'Mỗi lần 1 bệnh nhân hay khách hàng gửi 1 hồ sơ thì mất bao lâu?'",
+          core: "Trên cùng phần cứng Kaggle 4-Core CPU: Client chỉ mất ~0.55s (0.31–0.37s mã hóa 1 ct = 32.5 MB; 0.18–0.24s giải mã 1 ct = 2.1 MB). Server chạy trọn NN+Sigmoid+Sym-QFF-RBF trong 51.5s–61.6s (cả m=64 lẫn m=512!) hoặc 22.9s–27.7s ở chế độ IND-CPA^D gọn. Mạng NN+Sigmoid chiếm ~70–75%, còn HSIC chỉ chiếm ~18%.",
+          formulaHtml: "Client ≈ <strong>0.55s</strong> &nbsp;|&nbsp; Server<sub>QFF</sub> ≈ <strong>51–62s</strong> &nbsp;|&nbsp; Up 32.5 MB / Down 2.1 MB",
+          formulaRead: "Đọc dễ hiểu: Phía Client chạy dưới 1 giây; Server 4-core xử lý xong cả suy luận lẫn giải thích 128-bit trong dưới 1 phút.",
+          experiments: ["EXP-008 (MIMIC)", "EXP-012A (ECG 53.1s, HELOC 51.5s)", "EXP-012B (Adult 54.4s)"],
+          qaIds: ["Q005"],
+          questions: [
+            "Vì sao kích thước Download (2.1 MB) nhỏ hơn Upload (32.5 MB) tới 15 lần?",
+            "Vì sao tăng m từ 64 lên 512 chỉ làm tăng độ trễ thêm +1.7s đến +3.5s?"
+          ]
+        },
+        {
+          id: "D04", layer: 3, x: 800, y: 608, defaultMastery: "studying",
+          label1: "6 Cạm Bẫy", label2: "Kỹ Thuật & Sci",
+          title: "6 Cạm Bẫy Nghiên Cứu & Kỹ Thuật Đã Khắc Phục",
+          bridge: "Bộ checklist sống còn đúc kết từ toàn bộ quá trình nâng cấp TenSEAL → OpenFHE v1.5.1 và chạy Kaggle, đã đóng gói vào skill crypto-hsic-openfhe.",
+          core: "(1) SMOTE/Scaler trước train_test_split gây data leakage; (2) Sai thang DP 60,000× & gọi nhầm DP là LWE; (3) BatchNorm phá hủy chứng minh DP-SGD; (4) Kaggle đổi sang Python 3.13 làm lỗi wheel OpenFHE 3.12 → phải pin Docker SHA; (5) Rò rỉ RAM C++ global key cache khi quét nhiều CryptoContext → bắt buộc gọi ClearEvalAutomorphismKeys/ClearEvalMultKeys/ReleaseAllContexts; (6) Bootstrapping FirstMod−ScaleMod > 8 gây lỗi Degree > correctionFactor.",
+          formulaHtml: "FirstMod − ScaleMod ≤ 8 &nbsp;|&nbsp; Split <em>trước</em> Fit &nbsp;|&nbsp; ReleaseAllContexts()",
+          formulaRead: "Đọc dễ hiểu: 3 kỷ luật sắt kỹ thuật giúp tái lập 100% thực nghiệm mà không gặp lỗi OOM hay sai mật mã.",
+          experiments: ["Skill crypto-hsic-openfhe", "EXP-008 v3 (Fix OOM)", "EXP-009 v3 (Fix Bootstrapping)"],
+          qaIds: ["Q001"],
+          questions: [
+            "Tại sao quên ReleaseAllContexts() lại gây crash OOM 30 GB RAM trên Kaggle?",
+            "Làm sao cài nhanh OpenFHE v1.5.1 trong 3 giây trên Kaggle dù mặc định là Python 3.13?"
+          ]
+        }
+      ],
+      edges: [
+        { from: "F01", to: "B03", note: "Thay x² bằng Chebyshev SiLU" },
+        { from: "F01", to: "C01", note: "Cảm hứng coalition từ SHAP" },
+        { from: "F02", to: "C01", note: "Exact RBF trên mặt nạ nhị phân" },
+        { from: "F02", to: "C02", note: "Phân rã O(m) bằng QFF" },
+        { from: "F03", to: "B01", note: "Quy định trần Depth & RingDim" },
+        { from: "F03", to: "B02", note: "Cấp khe SIMD cho BSGS" },
+        { from: "F03", to: "C05", note: "Nâng IND-CPA lên IND-CPA^D" },
+        { from: "F04", to: "B04", note: "Cụ thể hóa vào DP-SGD" },
+        { from: "F04", to: "D01", note: "Chống MIA & Extraction" },
+        { from: "B01", to: "C05", note: "Giới hạn Depth=20 ở 65K" },
+        { from: "B01", to: "C06", note: "Động lực cho Bootstrapping" },
+        { from: "B02", to: "C03", note: "Cho phép 0-Depth Fused L1" },
+        { from: "B02", to: "C04", note: "Chứa m=32..512 trong 1 ct" },
+        { from: "B03", to: "C06", note: "Chặn logit về [-1,1] cho Boot" },
+        { from: "B03", to: "D02", note: "Khớp 99.65–99.98% trên 4 bộ" },
+        { from: "B04", to: "D01", note: "Đưa MIA AUROC về ~0.50" },
+        { from: "B04", to: "D04", note: "Loại BatchNorm & SMOTE leak" },
+        { from: "C01", to: "C02", note: "Ghép thành công thức O(m)" },
+        { from: "C01", to: "D02", note: "Vượt LIME 4/4 & SHAP InsAUC" },
+        { from: "C02", to: "D03", note: "HSIC chỉ còn 9–12.7s" },
+        { from: "C03", to: "C04", note: "Upload cố định 32.5 MB mọi m" },
+        { from: "C03", to: "D01", note: "Chặn batch-stuffing & ẩn B" },
+        { from: "C04", to: "D02", note: "Ổn định xếp hạng 2.3x–3.4x" },
+        { from: "C04", to: "D03", note: "Tăng 16x m chỉ tốn +4.7s" },
+        { from: "C05", to: "D01", note: "Hoàn thiện Lớp 3 chống lộ khóa" },
+        { from: "C06", to: "D04", note: "Quy tắc FirstMod−ScaleMod ≤ 8" },
+        { from: "D04", to: "D03", note: "Fix OOM giúp chạy 131K mượt" }
+      ],
+      learningPath: [
+        { step: 1, title: "4 trụ cột nền tảng", nodes: ["F01", "F02", "F03", "F04"], goal: "Hiểu vì sao PP-XAI cần kết hợp đủ MLP, HSIC, CKKS 128-bit và Differential Privacy." },
+        { step: 2, title: "Động cơ OpenFHE", nodes: ["B01", "B02", "B03"], goal: "Nắm chắc trần Depth/RingDim, đóng gói Block-SIMD BSGS và Chebyshev Bounded SiLU." },
+        { step: 3, title: "DP-SGD & 6 cạm bẫy", nodes: ["B04", "D04"], goal: "Hiểu rõ vì sao cấm BatchNorm/SMOTE và nhớ 6 lỗi chí mạng đã sửa." },
+        { step: 4, title: "3 đột phá Crypto-HSIC v2", nodes: ["C01", "C02", "C03", "C04"], goal: "Làm chủ Binary Exact RBF, Even-D Sym-QFF, 1-Ct Fused L1 và mở rộng Multi-m O(1)." },
+        { step: 5, title: "IND-CPA^D & Bootstrapping", nodes: ["C05", "C06"], goal: "Hiểu Noise Flooding chống tấn công Li–Micciancio và 2-Round Periodic Sparse Bootstrapping." },
+        { step: 6, title: "Số liệu 4 bộ dữ liệu", nodes: ["D01", "D02", "D03"], goal: "Nắm chắc bảng bảo mật 4 lớp, độ trung thực XAI và độ trễ 1 điểm để viết bài / bảo vệ." }
+      ],
+      qaLog: [
+        {
+          id: "Q001", date: "2026-12-07", nodes: ["F02", "F04", "B04", "D01", "D04"],
+          q: "Hệ thống đã an toàn chưa? DP nên đặt ở đâu (training hay output) và có phải sửa HSIC lúc training không?",
+          a: "Cần DP ở cả hai nơi bổ trợ nhau: (1) DP-SGD không BatchNorm lúc huấn luyện (ε = 3.86–5.25, δ = 10⁻⁵) kéo MIA AUROC về ~0.50 trên cả 4 bộ; (2) Calibrated Normalized Output DP lúc Server trả về để chống Model Extraction. Không cần sửa HSIC lúc training vì HSIC là hậu kiểm — nhờ tính chất Post-Processing của DP, chạy HSIC trên mô hình DP không tốn thêm ngân sách ε."
+        },
+        {
+          id: "Q002", date: "2026-12-07", nodes: ["F03", "B02", "C03"],
+          q: "Mỗi lần suy luận 1 bệnh nhân có phải gửi 64 bản sao lên Server không?",
+          a: "Không! Client chỉ mã hóa duy nhất 1 điểm dữ liệu x₀ vào các vị trí j·m trong 1 ciphertext (32.5 MB, ~0.35s). Server tự nhân bản m lần bằng log₂(m) phép xoay (0 depth) và gộp mặt nạ B thẳng vào Layer 1 (0-Depth Fused L1)."
+        },
+        {
+          id: "Q003", date: "2026-12-07", nodes: ["F03", "B01", "C05"],
+          q: "IND-CPA^D là gì và bật lên có gây bất lợi gì không?",
+          a: "IND-CPA^D (Noise Flooding Decrypt) pha thêm nhiễu flooding khi giải mã để xóa dấu vết khóa bí mật sk trong sai số xấp xỉ CKKS (chống tấn công Li–Micciancio 2021). Đánh đổi: ở RingDim=65536 trần Depth giảm từ 30 xuống 20 (chạy nhanh 23–34s với Linear HSIC); muốn giữ Full QFF-RBF Depth=30 thì nâng RingDim=131072 (133–148s, không giảm độ chính xác)."
+        },
+        {
+          id: "Q004", date: "2026-12-07", nodes: ["C03", "C04", "D01"],
+          q: "Client gửi 1 điểm để Server tự sinh 64–512 điểm có khả thi và có tăng bảo mật không?",
+          a: "Hoàn toàn khả thi và tăng mạnh bảo mật ở 3 điểm: (1) Enforced Single-Point Masking ngăn Client độc hại nhồi lén 64 bệnh nhân khác nhau vào 1 truy vấn; (2) Không phải tiết lộ baseline tập train cho Client; (3) Giấu mặt nạ liên minh B và xóa m−1 dự đoán phụ ngay trên Server giúp giảm mạnh Model Extraction."
+        },
+        {
+          id: "Q005", date: "2026-12-10", nodes: ["B02", "C04", "D03"],
+          q: "Thời gian chạy thực tế cho 1 điểm dữ liệu của từng bộ là bao lâu?",
+          a: "Trên Kaggle 4-Core CPU (OpenFHE 128-bit): Client chỉ tốn ~0.55s (0.35s mã hóa + 0.21s giải mã). Server mất 51.5s–61.6s cho chế độ chuẩn Sym-QFF-RBF trên cả 4 bộ (tăng m=64→512 chỉ thêm +1.7s..+3.5s!); chế độ IND-CPA^D gọn chỉ mất 22.9s–33.9s; mạng sâu 4 tầng ẩn + 2 vòng Bootstrapping mất 102.8s."
+        }
+      ]
+    };
+
+    const STORAGE_KEY = "crypto_hsic_v2_pkg_mastery_v1";
+    const nodeMap = Object.fromEntries(GRAPH.nodes.map(n => [n.id, n]));
+    const layerMap = Object.fromEntries(GRAPH.layers.map(l => [l.id, l]));
+
+    let mastery = {};
+    try {
+      mastery = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    } catch (_) { mastery = {}; }
+    GRAPH.nodes.forEach(n => {
+      if (!mastery[n.id]) mastery[n.id] = n.defaultMastery;
+    });
+
+    let state = {
+      selectedId: "C03",
+      activeLayer: "all",
+      activeStep: null,
+      search: "",
+      showQA: false
+    };
+
+    const NODE_W = 166;
+    const NODE_H = 52;
+
+    function announce(msg) {
+      const el = document.getElementById("live-announcer");
+      el.textContent = "";
+      setTimeout(() => { el.textContent = msg; }, 30);
+    }
+
+    function saveMastery() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(mastery)); } catch (_) {}
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const masteredCount = GRAPH.nodes.filter(n => mastery[n.id] === "mastered").length;
+      const pct = Math.round((masteredCount / GRAPH.nodes.length) * 100);
+      document.getElementById("progress-label").textContent = `${masteredCount} / ${GRAPH.nodes.length} (${pct}%)`;
+      document.getElementById("progress-bar").style.width = `${pct}%`;
+    }
+
+    function getVisibleSet() {
+      const q = state.search.trim().toLowerCase();
+      const stepNodes = state.activeStep ? new Set(GRAPH.learningPath.find(p => p.step === state.activeStep).nodes) : null;
+      const vis = new Set();
+      GRAPH.nodes.forEach(n => {
+        const layerOk = state.activeLayer === "all" || String(n.layer) === String(state.activeLayer);
+        const stepOk = !stepNodes || stepNodes.has(n.id);
+        const searchOk = !q || (
+          n.id.toLowerCase().includes(q) ||
+          n.title.toLowerCase().includes(q) ||
+          n.core.toLowerCase().includes(q) ||
+          n.bridge.toLowerCase().includes(q)
+        );
+        if (layerOk && stepOk && searchOk) vis.add(n.id);
+      });
+      return vis;
+    }
+
+    function renderPathButtons() {
+      const wrap = document.getElementById("path-buttons");
+      wrap.innerHTML = "";
+      GRAPH.learningPath.forEach(p => {
+        const active = state.activeStep === p.step;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = `min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border transition whitespace-nowrap ${
+          active
+            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+            : "border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90"
+        }`;
+        btn.textContent = `B${p.step}: ${p.title}`;
+        btn.addEventListener("click", () => {
+          state.activeStep = active ? null : p.step;
+          if (state.activeStep) {
+            state.activeLayer = "all";
+            state.selectedId = p.nodes[0];
+            syncLayerButtons();
+            announce(`Đang chọn lộ trình bước ${p.step}: ${p.title}`);
+          }
+          renderAll();
+        });
+        wrap.appendChild(btn);
+      });
+
+      const banner = document.getElementById("path-banner");
+      if (state.activeStep) {
+        const p = GRAPH.learningPath.find(x => x.step === state.activeStep);
+        banner.classList.remove("hidden");
+        document.getElementById("path-banner-text").innerHTML =
+          `<strong>Bước ${p.step} — ${p.title}:</strong> ${p.goal} <span class="text-[var(--muted-foreground)]">(${p.nodes.join(", ")})</span>`;
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function syncLayerButtons() {
+      document.querySelectorAll(".layer-btn").forEach(btn => {
+        const active = btn.dataset.layer === String(state.activeLayer);
+        btn.setAttribute("aria-pressed", String(active));
+        if (active) {
+          btn.className = "layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]";
+        } else {
+          btn.className = "layer-btn min-h-[30px] px-2.5 py-1 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)]";
+        }
+      });
+    }
+
+    function createSvgEl(tag, attrs = {}) {
+      const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+      return el;
+    }
+
+    function renderGraph() {
+      const vis = getVisibleSet();
+      document.getElementById("visible-count").textContent = `Đang hiển thị ${vis.size} / ${GRAPH.nodes.length} nút`;
+
+      const sel = state.selectedId;
+      const incomingIds = new Set(GRAPH.edges.filter(e => e.to === sel).map(e => e.from));
+      const outgoingIds = new Set(GRAPH.edges.filter(e => e.from === sel).map(e => e.to));
+
+      // 1. Layer bands
+      const bandsG = document.getElementById("svg-bands");
+      bandsG.innerHTML = "";
+      GRAPH.layers.forEach(l => {
+        const dimBand = state.activeLayer !== "all" && String(state.activeLayer) !== String(l.id);
+        const rect = createSvgEl("rect", {
+          x: 16, y: l.y, width: 888, height: l.h, rx: 12,
+          fill: "var(--card)", "fill-opacity": dimBand ? "0.25" : "0.75",
+          stroke: "var(--border)", "stroke-width": "1"
+        });
+        const bar = createSvgEl("rect", {
+          x: 16, y: l.y, width: 5, height: l.h, rx: 2,
+          fill: l.color, "fill-opacity": dimBand ? "0.25" : "0.9"
+        });
+        const lbl = createSvgEl("text", {
+          x: 32, y: l.y + 21, fill: l.color, "font-size": "12", "font-weight": "700",
+          opacity: dimBand ? "0.35" : "1"
+        });
+        lbl.textContent = l.name;
+        bandsG.append(rect, bar, lbl);
+      });
+
+      // 2. Edges (cubic Bezier)
+      const edgesG = document.getElementById("svg-edges");
+      edgesG.innerHTML = "";
+      GRAPH.edges.forEach(e => {
+        const a = nodeMap[e.from];
+        const b = nodeMap[e.to];
+        const bothVis = vis.has(e.from) && vis.has(e.to);
+        const isIn = e.to === sel;
+        const isOut = e.from === sel;
+
+        let x1 = a.x, y1 = a.y + NODE_H / 2;
+        let x2 = b.x, y2 = b.y - NODE_H / 2;
+        if (Math.abs(a.y - b.y) < 10) {
+          // Same horizontal row: connect side-to-side
+          const dir = b.x > a.x ? 1 : -1;
+          x1 = a.x + dir * (NODE_W / 2); y1 = a.y;
+          x2 = b.x - dir * (NODE_W / 2); y2 = b.y;
+        }
+        const dy = Math.max(28, Math.abs(y2 - y1) * 0.45);
+        const d = Math.abs(a.y - b.y) < 10
+          ? `M ${x1} ${y1} C ${(x1+x2)/2} ${y1-24}, ${(x1+x2)/2} ${y2-24}, ${x2} ${y2}`
+          : `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+
+        const stroke = isIn ? "var(--chart-2)" : isOut ? "var(--chart-3)" : "var(--muted-foreground)";
+        const marker = isIn ? "url(#arrow-in)" : isOut ? "url(#arrow-out)" : "url(#arrow-muted)";
+        const opacity = !bothVis ? 0.08 : (isIn || isOut ? 0.95 : (sel ? 0.18 : 0.4));
+        const width = isIn || isOut ? "2.4" : "1.2";
+
+        const path = createSvgEl("path", {
+          d, fill: "none", stroke, "stroke-width": width, opacity,
+          "marker-end": marker, class: "kg-edge"
+        });
+        edgesG.appendChild(path);
+      });
+
+      // 3. Nodes
+      const nodesG = document.getElementById("svg-nodes");
+      nodesG.innerHTML = "";
+      GRAPH.nodes.forEach(n => {
+        const isVis = vis.has(n.id);
+        const isSel = n.id === sel;
+        const isRel = incomingIds.has(n.id) || outgoingIds.has(n.id);
+        const lColor = layerMap[n.layer].color;
+        const isMastered = mastery[n.id] === "mastered";
+
+        const opacity = !isVis ? 0.14 : (isSel || isRel || !sel ? 1 : 0.42);
+        const g = createSvgEl("g", {
+          class: "kg-node",
+          role: "button",
+          tabindex: "0",
+          "aria-label": `${n.id}: ${n.title}`,
+          "aria-pressed": String(isSel),
+          opacity
+        });
+
+        const strokeCol = isSel ? "var(--primary)"
+          : incomingIds.has(n.id) ? "var(--chart-2)"
+          : outgoingIds.has(n.id) ? "var(--chart-3)"
+          : isMastered ? "var(--success)" : "var(--border)";
+        const strokeW = isSel ? "3" : (isRel || isMastered ? "2" : "1.2");
+
+        const rect = createSvgEl("rect", {
+          x: n.x - NODE_W / 2, y: n.y - NODE_H / 2,
+          width: NODE_W, height: NODE_H, rx: 10,
+          fill: "var(--card)", stroke: strokeCol, "stroke-width": strokeW
+        });
+
+        // Left accent stripe
+        const accent = createSvgEl("rect", {
+          x: n.x - NODE_W / 2, y: n.y - NODE_H / 2,
+          width: 6, height: NODE_H, rx: 3,
+          fill: lColor
+        });
+
+        // ID pill
+        const idText = createSvgEl("text", {
+          x: n.x - NODE_W / 2 + 13, y: n.y - 6,
+          fill: lColor, "font-size": "12", "font-weight": "700"
+        });
+        idText.textContent = n.id;
+
+        const t1 = createSvgEl("text", {
+          x: n.x - NODE_W / 2 + 44, y: n.y - 6,
+          fill: "var(--foreground)", "font-size": "12", "font-weight": "700"
+        });
+        t1.textContent = n.label1;
+
+        const t2 = createSvgEl("text", {
+          x: n.x - NODE_W / 2 + 13, y: n.y + 13,
+          fill: "var(--muted-foreground)", "font-size": "12", "font-weight": "500"
+        });
+        t2.textContent = n.label2;
+
+        g.append(rect, accent, idText, t1, t2);
+        if (isMastered) {
+          const dot = createSvgEl("circle", {
+            cx: n.x + NODE_W / 2 - 11, cy: n.y - 12, r: 4.5,
+            fill: "var(--success)"
+          });
+          g.appendChild(dot);
+        }
+
+        const selectNode = () => {
+          state.selectedId = n.id;
+          state.showQA = false;
+          syncQAButton();
+          renderAll();
+          announce(`Đã chọn nút ${n.id}: ${n.title}`);
+        };
+        g.addEventListener("click", selectNode);
+        g.addEventListener("keydown", ev => {
+          if (ev.key === "Enter") selectNode();
+          if (ev.key === " ") ev.preventDefault();
+        });
+        g.addEventListener("keyup", ev => {
+          if (ev.key === " ") selectNode();
+        });
+        nodesG.appendChild(g);
+      });
+    }
+
+    function renderInspector() {
+      const panel = document.getElementById("inspector-panel");
+      const qaPanel = document.getElementById("qa-panel");
+      if (state.showQA) {
+        panel.classList.add("hidden");
+        qaPanel.classList.remove("hidden");
+        renderQALog();
+        return;
+      }
+      qaPanel.classList.add("hidden");
+      panel.classList.remove("hidden");
+
+      const n = nodeMap[state.selectedId] || GRAPH.nodes[0];
+      const layer = layerMap[n.layer];
+      const prereqs = GRAPH.edges.filter(e => e.to === n.id);
+      const unlocks = GRAPH.edges.filter(e => e.from === n.id);
+      const linkedQA = GRAPH.qaLog.filter(q => n.qaIds.includes(q.id));
+      const mState = mastery[n.id] || "todo";
+
+      const masteryBtn = (val, label) => {
+        const active = mState === val;
+        return `<button type="button" data-mastery="${val}" aria-pressed="${active}"
+          class="mastery-btn min-h-[28px] px-2.5 py-1 rounded-md text-xs font-semibold border transition ${
+            active
+              ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+              : "border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          }">${label}</button>`;
+      };
+
+      panel.innerHTML = `
+        <div class="space-y-2 pb-3 border-b border-[var(--border)]">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-[var(--content)] border border-[var(--border)]" style="color: ${layer.color};">
+              ${n.id} · ${layer.name.split("—")[0].trim()}
+            </span>
+            <div class="flex items-center gap-1" role="group" aria-label="Trạng thái ôn tập nút ${n.id}">
+              ${masteryBtn("todo", "Chưa học")}
+              ${masteryBtn("studying", "Đang ôn")}
+              ${masteryBtn("mastered", "Đã vững ✓")}
+            </div>
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug">${n.title}</h2>
+        </div>
+
+        <!-- Bridge from Known -->
+        <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-3 space-y-1">
+          <h3 class="text-xs font-bold uppercase tracking-wide" style="color: var(--chart-1);">
+            Đi từ nền tảng bạn đã biết
+          </h3>
+          <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${n.bridge}</p>
+        </div>
+
+        <!-- Core Idea -->
+        <div class="space-y-1">
+          <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Bản chất cốt lõi</h3>
+          <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${n.core}</p>
+        </div>
+
+        <!-- Readable Native HTML Math Formula Box -->
+        <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-3 space-y-2">
+          <div class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Công thức cốt lõi</div>
+          <div class="math-box text-[var(--foreground)] overflow-x-auto py-1">${n.formulaHtml}</div>
+          <p class="text-xs text-[var(--muted-foreground)] border-t border-[var(--border)] pt-2">${n.formulaRead}</p>
+        </div>
+
+        <!-- Prerequisites & Unlocks -->
+        <div class="inspector-meta-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="space-y-1.5">
+            <h3 class="text-xs font-bold" style="color: var(--chart-2);">⬅ Cần biết trước (${prereqs.length})</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${prereqs.length ? prereqs.map(e => `
+                <button type="button" data-jump="${e.from}" class="jump-btn min-h-[28px] px-2 py-1 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--chart-2)] transition text-left">
+                  <strong style="color: var(--chart-2);">${e.from}</strong> · ${nodeMap[e.from].label1}
+                </button>`).join("")
+              : `<span class="text-xs text-[var(--muted-foreground)]">Đây là nút gốc nền tảng (Tier 0).</span>`}
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <h3 class="text-xs font-bold" style="color: var(--chart-3);">➡ Mở khóa sang (${unlocks.length})</h3>
+            <div class="flex flex-wrap gap-1.5">
+              ${unlocks.length ? unlocks.map(e => `
+                <button type="button" data-jump="${e.to}" class="jump-btn min-h-[28px] px-2 py-1 rounded-md text-xs font-medium bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)] hover:border-[var(--chart-3)] transition text-left">
+                  <strong style="color: var(--chart-3);">${e.to}</strong> · ${nodeMap[e.to].label1}
+                </button>`).join("")
+              : `<span class="text-xs text-[var(--muted-foreground)]">Đây là nút kết quả tổng hợp cuối.</span>`}
+            </div>
+          </div>
+        </div>
+
+        <!-- Experiments -->
+        <div class="space-y-1.5">
+          <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Thực nghiệm kiểm chứng</h3>
+          <div class="flex flex-wrap gap-1.5">
+            ${n.experiments.map(ex => `<span class="px-2 py-1 rounded-md text-xs bg-[var(--content)] border border-[var(--border)] text-[var(--foreground)]">${ex}</span>`).join("")}
+          </div>
+        </div>
+
+        <!-- Linked Q&A -->
+        ${linkedQA.length ? `
+          <div class="space-y-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Đã hỏi &amp; lưu trong Nhật ký Q&amp;A</h3>
+            <div class="space-y-2">
+              ${linkedQA.map(q => `
+                <div class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-2.5 text-xs space-y-1">
+                  <div class="font-bold text-[var(--primary)]">${q.id}: ${q.q}</div>
+                  <p class="text-[var(--muted-foreground)] leading-relaxed">${q.a}</p>
+                </div>`).join("")}
+            </div>
+          </div>` : ""}
+
+        <!-- Suggested Follow-up Questions (1-Click Copy) -->
+        <div class="space-y-1.5 pt-2 border-t border-[var(--border)]">
+          <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Câu hỏi gợi ý để hỏi tiếp &amp; ôn sâu</h3>
+          <ul class="space-y-1.5">
+            ${n.questions.map((q, idx) => `
+              <li class="flex items-center justify-between gap-2 rounded-lg bg-[var(--content)] border border-[var(--border)] px-2.5 py-2 text-xs">
+                <span class="text-[var(--foreground)]">${q}</span>
+                <button type="button" data-copy-q="${idx}" class="copy-q-btn shrink-0 min-h-[28px] px-2 py-1 rounded-md font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--primary)] hover:opacity-90">
+                  Copy
+                </button>
+              </li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      // Wire mastery buttons
+      panel.querySelectorAll(".mastery-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          mastery[n.id] = btn.dataset.mastery;
+          saveMastery();
+          renderAll();
+          announce(`Đã cập nhật trạng thái nút ${n.id}`);
+        });
+      });
+
+      // Wire jump chips
+      panel.querySelectorAll(".jump-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedId = btn.dataset.jump;
+          renderAll();
+        });
+      });
+
+      // Wire copy buttons
+      panel.querySelectorAll(".copy-q-btn").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const text = n.questions[Number(btn.dataset.copyQ)];
+          try {
+            await navigator.clipboard.writeText(`[${n.id}] ${text}`);
+            btn.textContent = "Đã copy ✓";
+            announce("Đã sao chép câu hỏi gợi ý");
+            setTimeout(() => { btn.textContent = "Copy"; }, 1400);
+          } catch (_) {
+            btn.textContent = "Chọn tay";
+          }
+        });
+      });
+    }
+
+    function renderQALog() {
+      const qaPanel = document.getElementById("qa-panel");
+      qaPanel.innerHTML = `
+        <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+          <h2 class="text-base font-bold text-[var(--foreground)]">Nhật Ký Hỏi-Đáp Sống (Q001 – Q005)</h2>
+          <button id="back-to-node-btn" type="button" class="text-xs font-semibold text-[var(--primary)] underline">
+            ← Quay lại nút ${state.selectedId}
+          </button>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)]">
+          Tổng hợp những câu hỏi cốt lõi bạn đã hỏi trong quá trình nghiên cứu. Bấm vào thẻ nút để nhảy thẳng sang sơ đồ.
+        </p>
+        <div class="space-y-2.5">
+          ${GRAPH.qaLog.map(item => `
+            <article class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-3 space-y-1.5 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span class="font-bold text-[var(--primary)]">${item.id} · ${item.date}</span>
+                <div class="flex flex-wrap gap-1">
+                  ${item.nodes.map(nid => `<button type="button" data-jump="${nid}" class="qa-jump px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-semibold text-[var(--foreground)]">${nid}</button>`).join("")}
+                </div>
+              </div>
+              <h3 class="font-bold text-[var(--foreground)] text-sm">${item.q}</h3>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${item.a}</p>
+            </article>`).join("")}
+        </div>
+      `;
+      document.getElementById("back-to-node-btn").addEventListener("click", () => {
+        state.showQA = false;
+        syncQAButton();
+        renderInspector();
+      });
+      qaPanel.querySelectorAll(".qa-jump").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.selectedId = btn.dataset.jump;
+          state.showQA = false;
+          syncQAButton();
+          renderAll();
+        });
+      });
+    }
+
+    function syncQAButton() {
+      const btn = document.getElementById("toggle-qa-btn");
+      btn.setAttribute("aria-pressed", String(state.showQA));
+      btn.className = state.showQA
+        ? "min-h-[36px] px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+        : "min-h-[36px] px-3 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] hover:opacity-90 transition";
+    }
+
+    function renderAll() {
+      renderPathButtons();
+      renderGraph();
+      renderInspector();
+      updateProgress();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".layer-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeLayer = btn.dataset.layer;
+        state.activeStep = null;
+        syncLayerButtons();
+        renderAll();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderGraph();
+    });
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      state.activeLayer = "all";
+      state.activeStep = null;
+      state.search = "";
+      state.showQA = false;
+      document.getElementById("search-input").value = "";
+      syncLayerButtons();
+      syncQAButton();
+      renderAll();
+      announce("Đã đặt lại bộ lọc đồ thị");
+    });
+
+    document.getElementById("clear-path-btn").addEventListener("click", () => {
+      state.activeStep = null;
+      renderAll();
+    });
+
+    document.getElementById("toggle-qa-btn").addEventListener("click", () => {
+      state.showQA = !state.showQA;
+      syncQAButton();
+      renderInspector();
+    });
+
+    // Initial render
+    renderAll();
+  </script>
+</body>
+</html>

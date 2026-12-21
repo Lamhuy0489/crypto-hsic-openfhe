@@ -1,0 +1,50 @@
+# ==============================================================================
+# Crypto-HSIC — .gitignore (Data Privacy, Copyright & Build Artifact Hygiene)
+# ==============================================================================
+
+# 1. Credentialed / Third-Party Datasets (MUST NOT be committed — see data/README.md)
+data/*.csv
+data/*.parquet
+data/*.tsv
+experiments/**/eval_bundle_dataset/*.npz
+*.npz
+
+# 2. Third-Party Copyrighted Reference PDFs/XMLs (metadata & BibTeX ARE tracked)
+papers/**/*.pdf
+papers/**/*.xml
+
+# 3. Intermediate Multi-Seed Checkpoints (best DP checkpoints & JSON reports ARE tracked)
+experiments/**/checkpoints/
+
+# 4. LaTeX Build Artifacts & Generated Overleaf ZIP (source .tex/.bib/figures & main.pdf ARE tracked)
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.synctex.gz
+*.toc
+latex_manuscript_vi/*.zip
+
+# 5. Python, Caches, Wheels & Archives
+__pycache__/
+*.py[cod]
+*$py.class
+.venv
+wheels
+legacy_archive
+*.tar.gz
+*.whl
+
+# 6. Secrets, Credentials & OS Files
+.env
+*.env
+*kaggle.json*
+*.key
+*.pem
+.DS_Store
+Thumbs.db

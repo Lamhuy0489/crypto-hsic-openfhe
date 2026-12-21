@@ -1,0 +1,67 @@
+{
+  "experiment": "EXP-002B_openfhe_block_simd_mimic",
+  "checkpoint": "/home/antigravity/hsic-he-research/experiments/exp002_bounded_openfhe/checkpoints/B1_BoundedSiLU_2L_seed42.pt",
+  "crypto_params": {
+    "security_level": "HEStd_128_classic",
+    "ring_dim": 65536,
+    "batch_size": 4096,
+    "n_blocks": 64,
+    "m_samples": 64,
+    "total_depth": 29,
+    "final_level_infer": 20,
+    "final_level_qff": 27,
+    "scaling_mod_bits": 38,
+    "noise_flooding_ind_cpad": false,
+    "act_deg": 15,
+    "sig_deg": 15,
+    "qff_d": 4
+  },
+  "inference_fidelity": {
+    "prob_rmse_64_samples": 0.007024946268783599,
+    "prob_max_err_64_samples": 0.012628695870082252,
+    "p0_exact": 0.24775319472307658,
+    "p0_he": 0.23959437186504406,
+    "p0_packed_dp": 0.2404783754923519
+  },
+  "hsic_fidelity": {
+    "HE_Linear_HSIC": {
+      "spearman_vs_gold_rbf": 0.7842627960275019,
+      "kendall_vs_gold_rbf": 0.6114081996434939,
+      "top5_overlap": 0.8
+    },
+    "HE_Poly2_HSIC": {
+      "spearman_vs_gold_rbf": 0.8521008403361343,
+      "kendall_vs_gold_rbf": 0.6755793226381462,
+      "top5_overlap": 0.6
+    },
+    "HE_QFF_RBF_HSIC": {
+      "spearman_vs_gold_rbf": 0.9645530939648587,
+      "kendall_vs_gold_rbf": 0.8645276292335118,
+      "top5_overlap": 1.0
+    },
+    "HE_QFF_RBF_Packed_DP": {
+      "spearman_vs_gold_rbf": 0.9645530939648587,
+      "kendall_vs_gold_rbf": 0.8645276292335118,
+      "top5_overlap": 1.0
+    }
+  },
+  "he_vs_plaintext_qff_spearman": 0.9972498090145148,
+  "timings_sec": {
+    "setup_keygen": 41.263,
+    "server_preencode": 25.535,
+    "client_encrypt": 4.824,
+    "server_full_nn_and_sigmoid": 51.009,
+    "server_hsic_linear": 1.872,
+    "server_hsic_poly2": 5.56,
+    "server_hsic_qff_rbf": 16.657,
+    "server_output_pack_dp": 0.342,
+    "client_decrypt": 0.253
+  },
+  "top5_features": [
+    "BUN_Max",
+    "Sodium_Min",
+    "SpO2_Min",
+    "BUN_Min",
+    "BUN_Mean"
+  ]
+}

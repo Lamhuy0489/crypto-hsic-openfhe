@@ -1,0 +1,84 @@
+{
+  "experiment": "EXP-002B_openfhe_block_simd_mimic",
+  "checkpoint": "/home/antigravity/hsic-he-research/experiments/exp005_unified_dp_openfhe/checkpoints/DPSGD_Strict_2L_seed42.pt",
+  "crypto_params": {
+    "security_level": "HEStd_128_classic",
+    "ring_dim": 65536,
+    "batch_size": 4096,
+    "n_blocks": 64,
+    "m_samples": 64,
+    "total_depth": 29,
+    "final_level_infer": 20,
+    "final_level_hsic": 27,
+    "scaling_mod_bits": 38,
+    "noise_flooding_ind_cpad": false,
+    "dp_sigma_p": 0.05,
+    "dp_sigma_hsic": 0.00015,
+    "dp_sgd_train_meta": {
+      "enabled": true,
+      "noise_multiplier": 1.35,
+      "clip_norm": 1.0,
+      "batch_size": 256,
+      "n_train": 8869,
+      "total_steps": 1360,
+      "delta": 1e-05,
+      "epsilon_total_conservative": 5.077610676437057,
+      "epsilon_at_best_step": 5.077610676437057
+    },
+    "act_deg": 15,
+    "sig_deg": 15,
+    "qff_d": 4
+  },
+  "inference_fidelity": {
+    "prob_rmse_64_samples": 0.00874669498605922,
+    "prob_max_err_64_samples": 0.03309358210081592,
+    "p0_exact": 0.017066868171600698,
+    "p0_he": 0.025480500845386958,
+    "p0_packed_dp": 0.16067973929196608
+  },
+  "hsic_fidelity": {
+    "HE_Linear_HSIC": {
+      "spearman_vs_gold_rbf": 0.8841864018334605,
+      "kendall_vs_gold_rbf": 0.7112299465240642,
+      "top5_overlap": 0.4,
+      "normalized_scale_mae_vs_rbf": 0.00012909164046735123
+    },
+    "HE_Poly2_HSIC": {
+      "spearman_vs_gold_rbf": 0.9181054239877768,
+      "kendall_vs_gold_rbf": 0.7540106951871658,
+      "top5_overlap": 0.6,
+      "normalized_scale_mae_vs_rbf": 0.0007554517219086899
+    },
+    "HE_QFF_RBF_HSIC": {
+      "spearman_vs_gold_rbf": 0.975553857906799,
+      "kendall_vs_gold_rbf": 0.8930481283422461,
+      "top5_overlap": 0.6,
+      "normalized_scale_mae_vs_rbf": 6.168393821802558e-05
+    },
+    "HE_Packed_Norm_DP": {
+      "spearman_vs_gold_rbf": 0.8163483575248279,
+      "kendall_vs_gold_rbf": 0.6292335115864528,
+      "top5_overlap": 0.4,
+      "normalized_scale_mae_vs_rbf": 0.0001436034982902033
+    }
+  },
+  "he_vs_plaintext_qff_spearman": 0.9948051948051948,
+  "timings_sec": {
+    "setup_keygen": 36.589,
+    "server_preencode": 21.818,
+    "client_encrypt": 4.176,
+    "server_full_nn_and_sigmoid": 48.777,
+    "server_hsic_linear": 1.739,
+    "server_hsic_poly2": 5.631,
+    "server_hsic_qff_rbf": 16.289,
+    "server_output_pack_dp": 0.347,
+    "client_decrypt": 0.249
+  },
+  "top5_features": [
+    "SpO2_Min",
+    "Hemoglobin_Max",
+    "BUN_Mean",
+    "BUN_Min",
+    "WBC_Min"
+  ]
+}

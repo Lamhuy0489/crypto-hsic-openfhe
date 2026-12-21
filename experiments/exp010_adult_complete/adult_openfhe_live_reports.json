@@ -1,0 +1,116 @@
+{
+  "experiment": "EXP-010C_adult_openfhe_128bit",
+  "runs": [
+    {
+      "mode": "Adult_1ct_QFF_m64",
+      "m": 64,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 25.34,
+        "offline_preencode": 18.84,
+        "client_encrypt_1ct": 1.22,
+        "server_expand": 4.22,
+        "server_nn_sigmoid": 54.69,
+        "server_hsic": 9.38,
+        "server_pack_dp": 0.28,
+        "client_decrypt": 0.19,
+        "online_total": 69.99
+      },
+      "fidelity": {
+        "prob_rmse": 0.00500691805638433,
+        "clean_spearman_vs_rbf": 0.9949579831932773,
+        "clean_kendall": 0.9630252100840335,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0003378671951542649,
+        "dp_spearman_vs_rbf": 0.9591036414565827,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "capital-gain",
+        "education-num",
+        "marital-status_Married-civ-spouse",
+        "occupation_Other-service",
+        "occupation_Exec-managerial"
+      ]
+    },
+    {
+      "mode": "Adult_1ct_QFF_m512",
+      "m": 512,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 22.81,
+        "offline_preencode": 12.57,
+        "client_encrypt_1ct": 1.23,
+        "server_expand": 5.86,
+        "server_nn_sigmoid": 49.77,
+        "server_hsic": 11.11,
+        "server_pack_dp": 0.31,
+        "client_decrypt": 0.23,
+        "online_total": 68.52
+      },
+      "fidelity": {
+        "prob_rmse": 0.004433820902248559,
+        "clean_spearman_vs_rbf": 0.9868347338935575,
+        "clean_kendall": 0.9361344537815126,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0003197045911712157,
+        "dp_spearman_vs_rbf": 0.7778711484593838,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "capital-gain",
+        "education-num",
+        "occupation_Exec-managerial",
+        "marital-status_Married-civ-spouse",
+        "relationship_Unmarried"
+      ]
+    },
+    {
+      "mode": "Adult_1ct_INDCPAD",
+      "m": 64,
+      "ind_cpad": true,
+      "ring_dim": 65536,
+      "depth": 20,
+      "final_level": 18,
+      "upload_mb": 22.02,
+      "download_mb": 3.15,
+      "timings_sec": {
+        "offline_setup": 12.53,
+        "offline_preencode": 3.97,
+        "client_encrypt_1ct": 0.22,
+        "server_expand": 2.08,
+        "server_nn_sigmoid": 25.7,
+        "server_hsic": 1.15,
+        "server_pack_dp": 0.19,
+        "client_decrypt": 0.34,
+        "online_total": 29.68
+      },
+      "fidelity": {
+        "prob_rmse": 0.137741421616155,
+        "clean_spearman_vs_rbf": 0.7767507002801121,
+        "clean_kendall": 0.5932773109243697,
+        "clean_top5_overlap": 0.8,
+        "clean_scale_mae": 0.00224774520141081,
+        "dp_spearman_vs_rbf": 0.7705882352941177,
+        "dp_top5_overlap": 0.8
+      },
+      "top5_features": [
+        "capital-gain",
+        "marital-status_Married-civ-spouse",
+        "occupation_Armed-Forces",
+        "occupation_Exec-managerial",
+        "occupation_Other-service"
+      ]
+    }
+  ]
+}

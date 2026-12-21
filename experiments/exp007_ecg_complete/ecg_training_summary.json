@@ -1,0 +1,630 @@
+{
+  "ECG_Legacy_SquareMLP": {
+    "act": "square",
+    "noise_multiplier": 0.0,
+    "epsilon_delta_1e-5": null,
+    "auroc_mean": 0.9709571360327219,
+    "auroc_std": 0.007152983851049886,
+    "auprc_mean": 0.8560175134201745,
+    "auprc_std": 0.01884905769911971,
+    "f1_mean": 0.7817553688141924,
+    "max_hidden_bound": 20.0,
+    "max_logit_bound": 201.0,
+    "deg_15_15_rmse": 0.30982962313834195,
+    "deg_15_15_agree": 0.9798073936004971,
+    "runs": [
+      {
+        "regime": "ECG_Legacy_SquareMLP",
+        "seed": 42,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9709461289023027,
+          "auprc": 0.8295716286640565,
+          "f1_opt": 0.7843137254901961,
+          "acc_opt": 0.9863311587449518,
+          "opt_threshold": 0.8250000000000001
+        },
+        "bounds": [
+          [
+            -4.8,
+            4.5,
+            -7.0,
+            7.0
+          ],
+          [
+            -17.2,
+            15.0,
+            -19.0,
+            19.0
+          ],
+          [
+            -56.9,
+            199.0,
+            -201.0,
+            201.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9709874056413744,
+            "auprc": 0.8394707596972081,
+            "rmse": 0.33837179660094685,
+            "agree_th": 0.976390183286735
+          },
+          "deg_15_15": {
+            "auroc": 0.9709774992239973,
+            "auprc": 0.8382323245927936,
+            "rmse": 0.3206356601273539,
+            "agree_th": 0.9779434607020814
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_Legacy_SquareMLP_seed42.pt"
+      },
+      {
+        "regime": "ECG_Legacy_SquareMLP",
+        "seed": 102,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9797232146984818,
+          "auprc": 0.8721373245934523,
+          "f1_opt": 0.780952380952381,
+          "acc_opt": 0.9857098477788133,
+          "opt_threshold": 0.8
+        },
+        "bounds": [
+          [
+            -5.2,
+            5.6,
+            -8.0,
+            8.0
+          ],
+          [
+            -18.5,
+            17.9,
+            -20.0,
+            20.0
+          ],
+          [
+            -63.6,
+            173.3,
+            -175.0,
+            175.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9797215636289189,
+            "auprc": 0.8721373245934521,
+            "rmse": 0.32069162415496016,
+            "agree_th": 0.9776328052190121
+          },
+          "deg_15_15": {
+            "auroc": 0.9797215636289189,
+            "auprc": 0.8721373245934521,
+            "rmse": 0.30300480120918505,
+            "agree_th": 0.9798073936004971
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_Legacy_SquareMLP_seed102.pt"
+      },
+      {
+        "regime": "ECG_Legacy_SquareMLP",
+        "seed": 202,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9622020644973813,
+          "auprc": 0.8663435870030146,
+          "f1_opt": 0.78,
+          "acc_opt": 0.9863311587449518,
+          "opt_threshold": 0.775
+        },
+        "bounds": [
+          [
+            -6.3,
+            5.7,
+            -8.0,
+            8.0
+          ],
+          [
+            -16.2,
+            17.9,
+            -20.0,
+            20.0
+          ],
+          [
+            -182.9,
+            125.1,
+            -185.0,
+            185.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9623093840189675,
+            "auprc": 0.8666452225053818,
+            "rmse": 0.324461363898798,
+            "agree_th": 0.9810500155327742
+          },
+          "deg_15_15": {
+            "auroc": 0.9624678866970023,
+            "auprc": 0.8666501285705867,
+            "rmse": 0.3058484080784869,
+            "agree_th": 0.9816713264989128
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_Legacy_SquareMLP_seed202.pt"
+      }
+    ]
+  },
+  "ECG_NonDP_Bounded_SiLU": {
+    "act": "silu",
+    "noise_multiplier": 0.0,
+    "epsilon_delta_1e-5": null,
+    "auroc_mean": 0.9911040371952952,
+    "auroc_std": 0.0015132590730500724,
+    "auprc_mean": 0.8894934815429828,
+    "auprc_std": 0.02586973569004383,
+    "f1_mean": 0.8212603217890141,
+    "max_hidden_bound": 13.0,
+    "max_logit_bound": 15.0,
+    "deg_15_15_rmse": 0.017463116002776165,
+    "deg_15_15_agree": 0.9986538262400332,
+    "runs": [
+      {
+        "regime": "ECG_NonDP_Bounded_SiLU",
+        "seed": 42,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9923192243935621,
+          "auprc": 0.8651484051146167,
+          "f1_opt": 0.8041237113402062,
+          "acc_opt": 0.9881950916433675,
+          "opt_threshold": 0.8
+        },
+        "bounds": [
+          [
+            -8.0,
+            8.6,
+            -11.0,
+            11.0
+          ],
+          [
+            -10.5,
+            8.0,
+            -13.0,
+            13.0
+          ],
+          [
+            -8.4,
+            12.3,
+            -14.0,
+            14.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9898492243275194,
+            "auprc": 0.8365508074768997,
+            "rmse": 0.037422367802206535,
+            "agree_th": 0.9984467225846536
+          },
+          "deg_15_15": {
+            "auroc": 0.9912493313168271,
+            "auprc": 0.8565804068039982,
+            "rmse": 0.019698921890421193,
+            "agree_th": 0.9990680335507922
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_NonDP_Bounded_SiLU_seed42.pt"
+      },
+      {
+        "regime": "ECG_NonDP_Bounded_SiLU",
+        "seed": 102,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9920220318722468,
+          "auprc": 0.9253166598601705,
+          "f1_opt": 0.8743169398907104,
+          "acc_opt": 0.9928549238894067,
+          "opt_threshold": 0.8750000000000001
+        },
+        "bounds": [
+          [
+            -8.7,
+            7.7,
+            -11.0,
+            11.0
+          ],
+          [
+            -9.3,
+            7.2,
+            -11.0,
+            11.0
+          ],
+          [
+            -8.0,
+            12.6,
+            -15.0,
+            15.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9875278205221343,
+            "auprc": 0.90654311095894,
+            "rmse": 0.03207470253143027,
+            "agree_th": 0.9984467225846536
+          },
+          "deg_15_15": {
+            "auroc": 0.9859725129939174,
+            "auprc": 0.9162986914868912,
+            "rmse": 0.017304039396035933,
+            "agree_th": 0.9984467225846536
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_NonDP_Bounded_SiLU_seed102.pt"
+      },
+      {
+        "regime": "ECG_NonDP_Bounded_SiLU",
+        "seed": 202,
+        "epsilon_total": Infinity,
+        "exact": {
+          "auroc": 0.9889708553200764,
+          "auprc": 0.8780153796541614,
+          "f1_opt": 0.7853403141361257,
+          "acc_opt": 0.9872631251941597,
+          "opt_threshold": 0.775
+        },
+        "bounds": [
+          [
+            -8.1,
+            6.8,
+            -10.0,
+            10.0
+          ],
+          [
+            -8.1,
+            6.5,
+            -10.0,
+            10.0
+          ],
+          [
+            -8.9,
+            13.0,
+            -15.0,
+            15.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9818217241128803,
+            "auprc": 0.8532651993749072,
+            "rmse": 0.021806260797263305,
+            "agree_th": 0.9972041006523765
+          },
+          "deg_15_15": {
+            "auroc": 0.9746858014621871,
+            "auprc": 0.8625038227035114,
+            "rmse": 0.015386386721871368,
+            "agree_th": 0.9984467225846536
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_NonDP_Bounded_SiLU_seed202.pt"
+      }
+    ]
+  },
+  "ECG_DPSGD_Mod": {
+    "act": "silu",
+    "noise_multiplier": 0.9,
+    "epsilon_delta_1e-5": 10.69,
+    "auroc_mean": 0.9551657563769811,
+    "auroc_std": 0.008332567267320349,
+    "auprc_mean": 0.7991453923037364,
+    "auprc_std": 0.024529589643903827,
+    "f1_mean": 0.6814695325771275,
+    "max_hidden_bound": 13.0,
+    "max_logit_bound": 18.0,
+    "deg_15_15_rmse": 0.02354857174023268,
+    "deg_15_15_agree": 0.9992751372061717,
+    "runs": [
+      {
+        "regime": "ECG_DPSGD_Mod",
+        "seed": 42,
+        "epsilon_total": 10.691166001741632,
+        "exact": {
+          "auroc": 0.9665295178216449,
+          "auprc": 0.764503127746371,
+          "f1_opt": 0.6103896103896104,
+          "acc_opt": 0.9813606710158435,
+          "opt_threshold": 0.2
+        },
+        "bounds": [
+          [
+            -7.5,
+            6.9,
+            -9.0,
+            9.0
+          ],
+          [
+            -6.7,
+            7.3,
+            -9.0,
+            9.0
+          ],
+          [
+            -6.9,
+            16.3,
+            -18.0,
+            18.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.7729746329672361,
+            "auprc": 0.6107459703536792,
+            "rmse": 0.025034588472768775,
+            "agree_th": 0.9996893445169307
+          },
+          "deg_15_15": {
+            "auroc": 0.6729825581011379,
+            "auprc": 0.5505273473227733,
+            "rmse": 0.013989234298925957,
+            "agree_th": 0.9996893445169307
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Mod_seed42.pt"
+      },
+      {
+        "regime": "ECG_DPSGD_Mod",
+        "seed": 102,
+        "epsilon_total": 10.691166001741632,
+        "exact": {
+          "auroc": 0.9521850254594928,
+          "auprc": 0.81804331940122,
+          "f1_opt": 0.7215189873417721,
+          "acc_opt": 0.9863311587449518,
+          "opt_threshold": 0.15
+        },
+        "bounds": [
+          [
+            -5.8,
+            5.8,
+            -8.0,
+            8.0
+          ],
+          [
+            -6.5,
+            7.4,
+            -9.0,
+            9.0
+          ],
+          [
+            -7.1,
+            11.2,
+            -13.0,
+            13.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.7671067317408217,
+            "auprc": 0.7168631749717094,
+            "rmse": 0.033832220826611886,
+            "agree_th": 0.9993786890338614
+          },
+          "deg_15_15": {
+            "auroc": 0.9412450385359636,
+            "auprc": 0.8057524128607384,
+            "rmse": 0.04063536123449032,
+            "agree_th": 0.9990680335507922
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Mod_seed102.pt"
+      },
+      {
+        "regime": "ECG_DPSGD_Mod",
+        "seed": 202,
+        "epsilon_total": 10.691166001741632,
+        "exact": {
+          "auroc": 0.9467827258498055,
+          "auprc": 0.8148897297636183,
+          "f1_opt": 0.7125,
+          "acc_opt": 0.9857098477788133,
+          "opt_threshold": 0.15
+        },
+        "bounds": [
+          [
+            -7.0,
+            6.4,
+            -9.0,
+            9.0
+          ],
+          [
+            -5.7,
+            11.3,
+            -13.0,
+            13.0
+          ],
+          [
+            -7.7,
+            14.9,
+            -17.0,
+            17.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.7936229089203987,
+            "auprc": 0.6974034301302289,
+            "rmse": 0.01696624388363191,
+            "agree_th": 0.9987573780677229
+          },
+          "deg_15_15": {
+            "auroc": 0.7588447796482561,
+            "auprc": 0.6834122560670316,
+            "rmse": 0.01602111968728177,
+            "agree_th": 0.9990680335507922
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Mod_seed202.pt"
+      }
+    ]
+  },
+  "ECG_DPSGD_Strict": {
+    "act": "silu",
+    "noise_multiplier": 1.35,
+    "epsilon_delta_1e-5": 5.25,
+    "auroc_mean": 0.9488047357077916,
+    "auroc_std": 0.00442595906614388,
+    "auprc_mean": 0.761944340503551,
+    "auprc_std": 0.03567860561485516,
+    "f1_mean": 0.6621315192743764,
+    "max_hidden_bound": 12.0,
+    "max_logit_bound": 17.0,
+    "deg_15_15_rmse": 0.016815068535069193,
+    "deg_15_15_agree": 0.9997928963446204,
+    "runs": [
+      {
+        "regime": "ECG_DPSGD_Strict",
+        "seed": 42,
+        "epsilon_total": 5.247117324375415,
+        "exact": {
+          "auroc": 0.9544833142909976,
+          "auprc": 0.7122764577302452,
+          "f1_opt": 0.6282051282051282,
+          "acc_opt": 0.9819819819819819,
+          "opt_threshold": 0.15
+        },
+        "bounds": [
+          [
+            -7.5,
+            7.1,
+            -9.0,
+            9.0
+          ],
+          [
+            -7.2,
+            7.0,
+            -9.0,
+            9.0
+          ],
+          [
+            -6.8,
+            14.8,
+            -17.0,
+            17.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.6728603789534859,
+            "auprc": 0.5487463650171713,
+            "rmse": 0.01715590107399155,
+            "agree_th": 0.9996893445169307
+          },
+          "deg_15_15": {
+            "auroc": 0.6331488538275095,
+            "auprc": 0.5500390521497568,
+            "rmse": 0.016237752834719364,
+            "agree_th": 1.0
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Strict_seed42.pt"
+      },
+      {
+        "regime": "ECG_DPSGD_Strict",
+        "seed": 102,
+        "epsilon_total": 5.247117324375415,
+        "exact": {
+          "auroc": 0.948245573482502,
+          "auprc": 0.7790795538430895,
+          "f1_opt": 0.7051282051282052,
+          "acc_opt": 0.9857098477788133,
+          "opt_threshold": 0.15
+        },
+        "bounds": [
+          [
+            -6.0,
+            5.7,
+            -8.0,
+            8.0
+          ],
+          [
+            -6.8,
+            5.8,
+            -9.0,
+            9.0
+          ],
+          [
+            -7.6,
+            9.6,
+            -12.0,
+            12.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.9157492223462359,
+            "auprc": 0.7304313496546205,
+            "rmse": 0.018210878751211152,
+            "agree_th": 1.0
+          },
+          "deg_15_15": {
+            "auroc": 0.9481035815000958,
+            "auprc": 0.7754626254274153,
+            "rmse": 0.016250370720145024,
+            "agree_th": 0.9996893445169307
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Strict_seed102.pt"
+      },
+      {
+        "regime": "ECG_DPSGD_Strict",
+        "seed": 202,
+        "epsilon_total": 5.247117324375415,
+        "exact": {
+          "auroc": 0.9436853193498748,
+          "auprc": 0.7944770099373183,
+          "f1_opt": 0.6530612244897959,
+          "acc_opt": 0.9841565703634669,
+          "opt_threshold": 0.2
+        },
+        "bounds": [
+          [
+            -7.2,
+            6.2,
+            -9.0,
+            9.0
+          ],
+          [
+            -5.6,
+            10.4,
+            -12.0,
+            12.0
+          ],
+          [
+            -7.9,
+            14.3,
+            -16.0,
+            16.0
+          ]
+        ],
+        "cheb": {
+          "deg_13_13": {
+            "auroc": 0.7532938837779113,
+            "auprc": 0.6906449048761167,
+            "rmse": 0.014542066603156937,
+            "agree_th": 0.9996893445169307
+          },
+          "deg_15_15": {
+            "auroc": 0.7411221989604865,
+            "auprc": 0.6911519015127326,
+            "rmse": 0.017957082050343194,
+            "agree_th": 0.9996893445169307
+          }
+        },
+        "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp007_ecg_complete/checkpoints/ECG_DPSGD_Strict_seed202.pt"
+      }
+    ]
+  }
+}

@@ -1,0 +1,127 @@
+% ==============================================================================
+% Figure 1: End-to-End Crypto-HSIC System Architecture (Native LaTeX TikZ)
+% Styled after Q1 Springer Applied Intelligence & NeurIPS visual guidelines:
+%   - Restrained 2-hue palette (Steel Blue + Muted Teal + Neutral Slate)
+%   - Concise node labels (no paragraph walls), 100% English, crisp vector math
+% ==============================================================================
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=Stealth,
+    node distance=6mm and 6mm,
+    qbox/.style={
+        rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
+        line width=0.7pt, align=center, inner xsep=5pt, inner ysep=4.5pt,
+        text=black!90, font=\sffamily\fontsize{7.8}{9.6}\selectfont
+    },
+    qwhite/.style={
+        rectangle, rounded corners=2.5pt, draw=#1, fill=white,
+        line width=0.7pt, align=center, inner xsep=5pt, inner ysep=4.5pt,
+        text=black!90, font=\sffamily\fontsize{7.8}{9.6}\selectfont
+    },
+    qzone/.style={
+        rectangle, rounded corners=4pt, draw=q1slate!55, fill=q1bg,
+        densely dashed, line width=0.65pt
+    },
+    zhead/.style={
+        font=\sffamily\bfseries\fontsize{7.2}{8.5}\selectfont,
+        text=q1slate, anchor=west
+    },
+    qarr/.style={-{Stealth[length=4.5pt,width=3.2pt]}, line width=0.8pt, draw=q1slate!85!black},
+    qlbl/.style={
+        font=\sffamily\fontsize{6.9}{8.2}\selectfont,
+        text=black!80, fill=white, inner sep=1.6pt, rounded corners=1.2pt, align=center
+    }
+]
+
+% ==================== ROW 1: OFFLINE PREPARATION ==============================
+\node[qwhite=q1slate, text width=4.8cm, minimum height=1.12cm] (off1) at (0, 0) {%
+    \textbf{Strictly No-BN DP-SGD}\\
+    \footnotesize $\varepsilon \in [3.86, 5.25],\; \delta{=}10^{-5}$ (Mironov RDP)
+};
+
+\node[qwhite=q1slate, text width=4.8cm, minimum height=1.12cm, right=9mm of off1] (off2) {%
+    \textbf{HE-Aware Pre-Encoding}\\
+    \footnotesize Bounded $|z|{\le}6$ $\bullet$ Fused $\widetilde{\text{Diag}}_r = W_1 \odot \tilde{B}$
+};
+
+\begin{pgfonlayer}{background}
+    \node[qzone, fit=(off1)(off2), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_off) {};
+    \node[zhead] at ([xshift=6pt, yshift=-6pt]z_off.north west)
+        {Offline Phase (Model Owner)};
+\end{pgfonlayer}
+
+\draw[qarr] (off1.east) -- (off2.west);
+
+% ==================== ROW 2: TRUSTED CLIENT ===================================
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.18cm, below=12mm of off1] (cli1) {%
+    \textbf{(1) Single-Point Encryption}\\
+    \footnotesize $x_0 \in \mathbb{R}^d \;\mapsto\; \llbracket c_{\text{in}} \rrbracket$ (1 Ct, $32.5\text{ MB}$)
+};
+
+\node[qbox=q1teal, text width=4.8cm, minimum height=1.18cm, right=9mm of cli1] (cli2) {%
+    \textbf{(6) IND-CPA$^{\text{D}}$ Decryption}\\
+    \footnotesize Noise Flooding $\mapsto (\hat{p}_0{+}\text{DP},\, \widehat{\text{HSIC}}{+}\text{DP})$
+};
+
+\begin{pgfonlayer}{background}
+    \node[qzone, draw=q1blue!45, fill=q1blue!3, fit=(cli1)(cli2), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_cli) {};
+    \node[zhead, text=q1blue] at ([xshift=6pt, yshift=-6pt]z_cli.north west)
+        {Trusted Client (Holds Secret Key $sk$)};
+\end{pgfonlayer}
+
+% ==================== ROW 3–5: HONEST-BUT-CURIOUS SERVER ======================
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, below=13.5mm of cli1] (srv2) {%
+    \textbf{(2) Masking \& 0-Depth Fusion}\\
+    \footnotesize Enforced $m_{\text{single}}$ $\bullet$ $\log_2 m$ rot. $\bullet$ $\widetilde{\text{Diag}}_r$
+};
+
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, right=9mm of srv2] (srv3) {%
+    \textbf{(3) Encrypted NN Inference}\\
+    \footnotesize Block-SIMD BSGS $\bullet$ $\text{ChebSiLU}_{15}/\text{Sig}_{15}$
+};
+
+\node[qbox=q1amber, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv2] (boot) {%
+    \textbf{Periodic Sparse Bootstrapping}\\
+    \footnotesize Optional ($\ge 4$L): $2\times$ refresh ($64$ slots)
+};
+
+\node[qbox=q1teal, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv3] (srv4) {%
+    \textbf{(4) Sym-QFF-RBF HSIC ($D{=}4$)}\\
+    \footnotesize Exact binary RBF $\bullet$ 2 positive GH nodes
+};
+
+\node[qbox=q1teal, text width=10.55cm, minimum height=1.02cm, below=7.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
+    \textbf{(5) Perturbation Erasure, Single-Ciphertext Packing \& Calibrated Output DP}\\
+    \footnotesize Erase $m{-}1$ masked predictions $\bullet$ Pack $(p_0, \widehat{\text{HSIC}}_{1..d})$ into 1 Ct ($2.10\text{ MB}$, $-93.5\%$ bandwidth)
+};
+
+\begin{pgfonlayer}{background}
+    \node[qzone, fit=(srv2)(srv3)(boot)(srv4)(srv5), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_srv) {};
+    \node[zhead, anchor=east] at ([xshift=-6pt, yshift=-6pt]z_srv.north east)
+        {Honest-but-Curious Server (OpenFHE v1.5.1, 128-bit CKKS)};
+\end{pgfonlayer}
+
+% ==================== CLEAN ORTHOGONAL CONNECTORS =============================
+% Client -> Server (1-Ct Upload)
+\draw[qarr, draw=q1blue] (cli1.south) -- node[qlbl, text=q1blue, yshift=1pt] {1-Ct upload ($32.5\text{ MB}$)} (srv2.north);
+
+% Offline -> Server (Left channel, zero collisions)
+\draw[qarr, dashed, draw=q1slate] (off1.west) -- ++(-8mm, 0) |- (srv2.west)
+    node[pos=0.25, qlbl, rotate=90, anchor=south] {$\theta_{\text{DP}},\; \widetilde{\text{Diag}}_r,\; \tilde{b}_k$};
+
+% Server main flow
+\draw[qarr, draw=q1blue] (srv2.east) -- (srv3.west);
+\draw[qarr, draw=q1blue] ([xshift=9mm]srv3.south) -- ([xshift=9mm]srv4.north);
+
+% Optional Bootstrapping loop routed cleanly in horizontal corridor
+\draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.8mm) -| (boot.north)
+    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($\sim 38$ virtual lvls)};
+
+% HSIC -> Packing (straight vertical)
+\draw[qarr, draw=q1teal] (srv4.south) -- (srv4.south |- srv5.north);
+
+% Server -> Client (Right channel, zero collisions)
+\draw[qarr, draw=q1teal] (srv5.east) -- ++(8mm, 0) |- (cli2.east)
+    node[pos=0.27, qlbl, text=q1teal, rotate=90, anchor=north] {1-Ct return ($2.10\text{ MB}$)};
+
+\end{tikzpicture}

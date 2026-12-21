@@ -1,0 +1,96 @@
+{
+  "experiment": "EXP-005D_security_reaudit_dpsgd_coalition",
+  "dp_sgd_epsilon": 5.077610676437057,
+  "victim_auroc": 0.9454163105136373,
+  "attack1_model_extraction": {
+    "50": {
+      "unprotected_m64": {
+        "agree": 0.9869331283627979,
+        "auroc": 0.9445178335535007
+      },
+      "signed_grad_xai": {
+        "agree": 0.8831667947732513,
+        "auroc": 0.8915829707047945
+      },
+      "coalition_masked_clean": {
+        "agree": 0.8762490392006149,
+        "auroc": 0.8867214818556222
+      },
+      "coalition_masked_dp05": {
+        "agree": 0.8670253651037664,
+        "auroc": 0.8823675110731214
+      },
+      "coalition_masked_dp25": {
+        "agree": 0.8270561106840891,
+        "auroc": 0.8559182920195819
+      }
+    },
+    "150": {
+      "unprotected_m64": {
+        "agree": 0.9930822444273636,
+        "auroc": 0.9474998057347113
+      },
+      "signed_grad_xai": {
+        "agree": 0.9346656418139893,
+        "auroc": 0.9236780247105447
+      },
+      "coalition_masked_clean": {
+        "agree": 0.9262106072252114,
+        "auroc": 0.9199019931618618
+      },
+      "coalition_masked_dp05": {
+        "agree": 0.9185242121445042,
+        "auroc": 0.9188456756546742
+      },
+      "coalition_masked_dp25": {
+        "agree": 0.8916218293620292,
+        "auroc": 0.893593616442614
+      }
+    },
+    "300": {
+      "unprotected_m64": {
+        "agree": 0.9907763259031515,
+        "auroc": 0.9471331300023312
+      },
+      "signed_grad_xai": {
+        "agree": 0.9469638739431206,
+        "auroc": 0.9364655373377885
+      },
+      "coalition_masked_clean": {
+        "agree": 0.9485011529592621,
+        "auroc": 0.9384640414950659
+      },
+      "coalition_masked_dp05": {
+        "agree": 0.9454265949269792,
+        "auroc": 0.9398093286191623
+      },
+      "coalition_masked_dp25": {
+        "agree": 0.8908531898539584,
+        "auroc": 0.897690185717616
+      }
+    }
+  },
+  "attack2_mia_auroc": {
+    "exact_grad": 0.53664,
+    "coalition_hsic_clean": 0.474176,
+    "coalition_hsic_dp": 0.540544
+  },
+  "attack3_attribute_inversion_leak_pct": {
+    "anchor_age": {
+      "plaintext_server_hidden": 10.41,
+      "returned_coalition_hsic_clean": 0.0,
+      "returned_coalition_hsic_dp": 0.0
+    },
+    "gender_M": {
+      "plaintext_server_hidden": 0.0,
+      "returned_coalition_hsic_clean": 0.0,
+      "returned_coalition_hsic_dp": 0.0
+    },
+    "race_group_White": {
+      "plaintext_server_hidden": 0.0,
+      "returned_coalition_hsic_clean": 0.0,
+      "returned_coalition_hsic_dp": 0.0
+    }
+  },
+  "elapsed_sec": 36.7
+}

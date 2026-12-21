@@ -1,0 +1,962 @@
+{
+  "schema_version": "1.0.0",
+  "updated_at": "2026-12-10",
+  "description": "Knowledge Graph for Rigorous Crypto-HSIC Research on OpenFHE (Full-Network CKKS + Bootstrapping)",
+  "node_types": [
+    "Goal",
+    "Engine",
+    "Concept",
+    "Method",
+    "Dataset",
+    "Model",
+    "Pitfall",
+    "Standard",
+    "Infra",
+    "Experiment"
+  ],
+  "nodes": [
+    {
+      "id": "goal_crypto_hsic_v2",
+      "type": "Goal",
+      "label": "Crypto-HSIC v2 (OpenFHE Full-Network PP-XAI)",
+      "status": "completed",
+      "summary": "Rebuild Crypto-HSIC with rigorous 128-bit OpenFHE CKKS, full neural networks (Chebyshev activations + Bootstrapping), and Linear + Poly-2 O(m) HSIC."
+    },
+    {
+      "id": "engine_openfhe",
+      "type": "Engine",
+      "label": "OpenFHE v1.5.1 (CKKS-RNS + Bootstrapping)",
+      "status": "verified_local_cpu",
+      "summary": "Precompiled openfhe-1.5.1.0 wheel with OpenMP, verified at HEStd_128_classic (RingDim=32768) on local CPU.",
+      "refs": [
+        "wheels/cpu/openfhe-1.5.1.0-py3-none-any.whl",
+        "knowledge/domain/OPENFHE_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "engine_tenseal",
+      "type": "Engine",
+      "label": "TenSEAL v0.3.18 (Legacy Baseline)",
+      "status": "baseline_only",
+      "summary": "Leveled CKKS only, no bootstrapping, no built-in Chebyshev or IND-CPA^D noise flooding."
+    },
+    {
+      "id": "method_linear_hsic",
+      "type": "Method",
+      "label": "Linear Crypto-HSIC O(m)",
+      "status": "legacy_verified",
+      "summary": "Score_k = (z_k^T H' y)^2 using zero-depth doubling centering m*y - sum(y). Captures 1st-order covariance only.",
+      "refs": [
+        "knowledge/domain/HSIC_THEORY.md"
+      ]
+    },
+    {
+      "id": "method_poly2_hsic",
+      "type": "Method",
+      "label": "Poly-2 Crypto-HSIC O(m)",
+      "status": "planned",
+      "summary": "Exact degree-2 polynomial kernel HSIC via explicit feature map [u^2, sqrt(2c)u], still O(m) with 4 dot products; captures non-linear U-shaped clinical dependencies.",
+      "refs": [
+        "knowledge/domain/HSIC_THEORY.md"
+      ]
+    },
+    {
+      "id": "method_chebyshev_act",
+      "type": "Method",
+      "label": "Chebyshev Smooth Activations (SiLU/GELU)",
+      "status": "planned",
+      "summary": "EvalChebyshevFunction approximating SiLU/GELU on bounded BatchNorm-folded pre-activations for accurate full neural networks.",
+      "refs": [
+        "knowledge/domain/OPENFHE_ARCHITECTURE.md"
+      ]
+    },
+    {
+      "id": "method_ckks_bootstrap",
+      "type": "Method",
+      "label": "CKKS Bootstrapping (FHECKKSRNS)",
+      "status": "verified_kaggle_128bit",
+      "summary": "Verified 2-Round Periodic Sparse Bottleneck Bootstrapping (boot_slots=64 inside batch=4096, SPARSE_TERNARY, Scale/First=46/54 diff<=8, RingDim=65536, physical_depth=26) executing ~38 virtual levels for 4-hidden-layer DP-SGD + Sigmoid + Sym-QFF-RBF(D=4) at 20.3s/bootstrap, RMSE=5.4e-4, Spearman=0.9859, Top-5=100%.",
+      "refs": [
+        "experiments/exp009_kaggle_bootstrapping/run_kaggle_bootstrapping.py",
+        "experiments/exp009_kaggle_bootstrapping/results/kaggle_exp009_bootstrapping_results.json"
+      ]
+    },
+    {
+      "id": "method_column_packing",
+      "type": "Method",
+      "label": "SIMD Column Packing (m = 2^k)",
+      "status": "standard",
+      "summary": "1 ciphertext per feature packing m=2^k perturbation samples across slots; zero rotations in Linear layers and exact EvalSum over m slots."
+    },
+    {
+      "id": "std_128bit",
+      "type": "Standard",
+      "label": "HEStd_128_classic + Full Crypto Logging",
+      "status": "mandatory",
+      "summary": "All publishable experiments must use 128-bit classical security and log RingDim, log2(Q), depth, and plaintext error.",
+      "refs": [
+        "knowledge/guidelines/HE_STANDARDS.md"
+      ]
+    },
+    {
+      "id": "std_ind_cpad",
+      "type": "Standard",
+      "label": "IND-CPA^D Noise Flooding + Separate DP Defense",
+      "status": "mandatory",
+      "summary": "Use OpenFHE NOISE_FLOODING_DECRYPT for CKKS semantic security and clearly separate server-side encrypted DP noise for Model Extraction defense.",
+      "refs": [
+        "knowledge/guidelines/HE_STANDARDS.md"
+      ]
+    },
+    {
+      "id": "pitfall_slot_leak",
+      "type": "Pitfall",
+      "label": "SIMD Slot Pollution on EvalSum",
+      "status": "mitigated_by_design",
+      "summary": "Legacy code added bias to all slots then called sum() without masking or power-of-2 batch_size.",
+      "refs": [
+        "knowledge/guidelines/RESEARCH_PITFALLS.md"
+      ]
+    },
+    {
+      "id": "pitfall_lwe_naming",
+      "type": "Pitfall",
+      "label": "Misnaming DP Noise as LWE Noise",
+      "status": "mitigated_by_design",
+      "summary": "Legacy manuscript conflated RLWE cryptographic error with plaintext Gaussian output perturbation.",
+      "refs": [
+        "knowledge/guidelines/RESEARCH_PITFALLS.md"
+      ]
+    },
+    {
+      "id": "pitfall_data_leakage",
+      "type": "Pitfall",
+      "label": "Pre-Split Scaler Fitting Leakage",
+      "status": "mitigated_by_design",
+      "summary": "Legacy ECG script fit QuantileTransformer and OneHotEncoder on full dataset before train_test_split.",
+      "refs": [
+        "knowledge/guidelines/RESEARCH_PITFALLS.md"
+      ]
+    },
+    {
+      "id": "pitfall_square_mlp",
+      "type": "Pitfall",
+      "label": "Shallow x^2 Activation Limitation",
+      "status": "mitigated_by_design",
+      "summary": "Legacy 3-layer HESquareMLP cannot scale to deeper networks without divergence.",
+      "refs": [
+        "knowledge/guidelines/RESEARCH_PITFALLS.md"
+      ]
+    },
+    {
+      "id": "data_ecg",
+      "type": "Dataset",
+      "label": "Leipzig ECG Tabular (20 features)",
+      "status": "ready",
+      "summary": "Extracted ECG beat features (20 features + Target_Abnormal); available locally and on Kaggle (lamhuy8904/heart-ecg)."
+    },
+    {
+      "id": "data_mimic",
+      "type": "Dataset",
+      "label": "MIMIC-IV ICU Mortality (40 features, 12,671 rows)",
+      "status": "ready",
+      "summary": "Clinical ICU mortality cohort; available locally and on Kaggle (lamhuy8904/mimic-full)."
+    },
+    {
+      "id": "model_full_bn_silu",
+      "type": "Model",
+      "label": "Full Tabular MLP/ResNet (BN-Folded + SiLU/GELU)",
+      "status": "planned",
+      "summary": "Multi-layer tabular network with BatchNorm folded into Linear weights for bounded Chebyshev evaluation in OpenFHE."
+    },
+    {
+      "id": "infra_local_cpu",
+      "type": "Infra",
+      "label": "Local Devbox CPU (OpenFHE 1.5.1 + Python 3.12)",
+      "status": "active",
+      "summary": "Fast prototyping, cryptographic verification, and unit testing before Kaggle pushes."
+    },
+    {
+      "id": "infra_kaggle_cpu",
+      "type": "Infra",
+      "label": "Kaggle CPU Node (homomorphic-cryptographic-engine-compilation)",
+      "status": "verified",
+      "summary": "Precompiled OpenFHE v1.5.1 wheel attached via kernel_sources; primary target for Phase 1 CPU benchmarks."
+    },
+    {
+      "id": "infra_kaggle_gpu",
+      "type": "Infra",
+      "label": "Kaggle GPU Node (homomorphic-engine-gpu-compilation)",
+      "status": "verified",
+      "summary": "Precompiled OpenFHE wheel + GPU for Phase 2 deep model training and large-scale plaintext/SHAP/LIME baselines."
+    },
+    {
+      "id": "exp_000_smoke",
+      "type": "Experiment",
+      "label": "EXP-000: OpenFHE 128-bit Local CPU Smoke Test",
+      "status": "completed",
+      "summary": "Verified openfhe==1.5.1.0 on local CPU with HEStd_128_classic, RingDim=32768, EvalMult + EvalSum exactness (30.000000 in 2.19s)."
+    },
+    {
+      "id": "method_qff_rbf_hsic",
+      "type": "Method",
+      "label": "QFF-RBF Crypto-HSIC O(m) (Even-D Gauss-Hermite)",
+      "status": "verified_plaintext",
+      "summary": "Deterministic Gauss-Hermite Quadrature Fourier Features approximating Universal RBF-HSIC in O(m*D^2). Always use EVEN D (odd D wastes omega=0 node annihilated by H'). Achieved Spearman=0.9709 (D=8) and 0.9940 (D=12) vs Exact RBF-HSIC on MIMIC-IV.",
+      "refs": [
+        "knowledge/domain/DESIGN_BLUEPRINT_V2.md",
+        "experiments/exp001_mimic_arch_search/summary_results.json"
+      ]
+    },
+    {
+      "id": "pitfall_smote_leakage",
+      "type": "Pitfall",
+      "label": "SMOTE Before Train/Test Split (Legacy MIMIC)",
+      "status": "mitigated_by_design",
+      "summary": "Legacy train_mimic_small.py ran SMOTE before train_test_split causing severe test leakage. MIMIC-IV is already balanced (41.95% positive), requiring no SMOTE.",
+      "refs": [
+        "knowledge/guidelines/RESEARCH_PITFALLS.md"
+      ]
+    },
+    {
+      "id": "exp_001_mimic_search",
+      "type": "Experiment",
+      "label": "EXP-001: MIMIC-IV 5-Arch x 5-Seed HE-Readiness Search",
+      "status": "completed",
+      "summary": "Leak-free 70/15/15 search: A2_DeepSiLU_BN_Small (64-32-16) achieved AUROC=0.9623\u00b10.0041 (+0.0100 over legacy x^2 MLP 0.9524), Cheb(23,63) Prob RMSE=3.84e-3 (99.79% agree). QFF-RBF (D=8..12) hit Spearman 0.971-0.994 vs Exact RBF (vs 0.608 Linear).",
+      "refs": [
+        "experiments/exp001_mimic_arch_search/train_and_search.py",
+        "experiments/exp001_mimic_arch_search/summary_results.json"
+      ]
+    },
+    {
+      "id": "method_block_simd_bsgs",
+      "type": "Method",
+      "label": "Block-SIMD BSGS Packing (1-Ct Upload & 1-Shot Cheb)",
+      "status": "verified_openfhe_128bit",
+      "summary": "Packs N_BLK=64 blocks x M=64 samples (4096 slots) into 1 ciphertext; BSGS 8x8 matmul (14 rots, 1 depth, max_err=3.4e-10), 1-shot EvalChebyshevFunction across all neurons, and 1-rotation single-ciphertext output packing.",
+      "refs": [
+        "experiments/exp002_bounded_openfhe/run_openfhe_block_simd.py"
+      ]
+    },
+    {
+      "id": "exp_002a_bounded",
+      "type": "Experiment",
+      "label": "EXP-002A: HE-Aware Bounded Training (MIMIC-IV, 3 Seeds)",
+      "status": "completed",
+      "summary": "B1_BoundedSiLU_2L (48->24->1) compressed bounds to H=[-9,9], Y=[-11,11] with AUROC=0.9602, F1=0.8747, Cheb(15,15) AUROC=0.9599 (RMSE=7.39e-3, 99.84% agree).",
+      "refs": [
+        "experiments/exp002_bounded_openfhe/train_bounded_mimic.py",
+        "experiments/exp002_bounded_openfhe/bounded_search_summary.json"
+      ]
+    },
+    {
+      "id": "exp_002b_openfhe_block_simd",
+      "type": "Experiment",
+      "label": "EXP-002B: OpenFHE 128-bit End-to-End Full-NN + QFF-RBF HSIC",
+      "status": "completed",
+      "summary": "HEStd_128_classic (RingDim=65536, Depth=29, Scale=38b, NumLargeDigits=3) on 2 CPU cores: Full SiLU NN+Sigmoid=49.20s (Prob RMSE=7.02e-3); HSIC Linear=1.77s (rho=0.784), Poly-2=5.65s (rho=0.852), QFF-RBF(D=4)=53.23s -> Sym-QFF 4x speedup (rho=0.9646, Top-5=100%, Crypto Exactness=0.99725); Output Packing+DP=0.37s.",
+      "refs": [
+        "experiments/exp002_bounded_openfhe/run_openfhe_block_simd.py",
+        "experiments/exp002_bounded_openfhe/openfhe_block_simd_report.json"
+      ]
+    },
+    {
+      "id": "exp_003_security_attacks",
+      "type": "Experiment",
+      "label": "EXP-003: Adversarial Security Benchmark (Extraction, MIA, Inversion)",
+      "status": "completed",
+      "summary": "MIMIC-IV (Victim AUROC=0.9608): (1) Model Extraction Q=50 drops from 98.3% (unprotected m=64) to 86.9% (masked) and 79.8% (masked+DP 0.25); (2) MIA AUROC=0.5272 (near-random 0.50, vs 0.5619 ExactGrad); (3) Attribute Inversion=0.0% leakage on age/gender/race from Crypto-HSIC (vs 17.5% age leak on plaintext server).",
+      "refs": [
+        "experiments/exp003_security_attacks/run_security_benchmark.py",
+        "experiments/exp003_security_attacks/security_benchmark_report.json"
+      ]
+    },
+    {
+      "id": "method_binary_coalition_hsic",
+      "type": "Method",
+      "label": "Binary Coalition-Mask Exact RBF Theorem (2-Ct Upload)",
+      "status": "verified_openfhe_128bit",
+      "summary": "For binary coalition masks B in {-1,+1}^m (Novello et al. 2022), feature-side RBF kernel K_b = c0*11^T + c1*b*b^T is EXACTLY linear. Cuts upload to 2 cts ([Z]+[B_norm]), cuts QFF dot products 4x (9.30s), and boosts Faithfulness Comp@5 2.6x and InsAUC@5 to 0.956-0.982 (beating SHAP & LIME).",
+      "refs": [
+        "experiments/exp004_xai_faithfulness/run_faithfulness_benchmark.py",
+        "experiments/exp005_unified_dp_openfhe/run_unified_openfhe.py"
+      ]
+    },
+    {
+      "id": "exp_004_faithfulness",
+      "type": "Experiment",
+      "label": "EXP-004: XAI Faithfulness vs SHAP & LIME (30 MIMIC Patients, DP-SGD)",
+      "status": "completed",
+      "summary": "On DP-SGD (eps=5.08) model: Coalition_HE_QFF_RBF (Comp@5=0.2261, Suff@5=0.1097, InsAUC@5=0.9556, Rho=0.950, Top5=90%) beats LIME (Suff=0.1317, InsAUC=0.9378) and beats SHAP (InsAUC=0.9422) on Insertion, and crushes legacy Gaussian HSIC (Comp=0.133, Suff=0.374).",
+      "refs": [
+        "experiments/exp004_xai_faithfulness/faithfulness_benchmark.json",
+        "experiments/exp004_xai_faithfulness/mimic_xai_faithfulness_comparison.png"
+      ]
+    },
+    {
+      "id": "exp_005a_dpsgd",
+      "type": "Experiment",
+      "label": "EXP-005A: Strictly No-BN DP-SGD Bounded Training (Exact RDP)",
+      "status": "completed",
+      "summary": "Pure 40->48->24->1 SiLU (no BatchNorm, Poisson subsampling, C=1.0, Mironov 2019 RDP, 3 seeds): DPSGD_Strict achieved (eps=5.08, delta=1e-5)-DP with AUROC=0.9474\u00b10.0046 and Cheb(15,15) Agree=99.65%.",
+      "refs": [
+        "experiments/exp005_unified_dp_openfhe/train_dpsgd_bounded.py",
+        "experiments/exp005_unified_dp_openfhe/dpsgd_training_summary.json"
+      ]
+    },
+    {
+      "id": "exp_005b_coalition_qff_openfhe",
+      "type": "Experiment",
+      "label": "EXP-005B: Live OpenFHE 128-bit DP-SGD + Coalition Sym-QFF-RBF",
+      "status": "completed",
+      "summary": "RingDim=65536, Depth=29, HEStd_128_classic: Upload=2 cts (1.85s), Full NN+Sig=48.71s, Coalition Sym-QFF(D=4)=9.30s, Download=1 ct -> Total 60.34s/patient (2 cores). Normalized Exactness vs RBF: Spearman=0.9850, MAE=2.56e-4; with Calibrated DP: Spearman=0.9209, Top-5=80%.",
+      "refs": [
+        "experiments/exp005_unified_dp_openfhe/exp005b_coalition_qff_report.json"
+      ]
+    },
+    {
+      "id": "exp_005c_indcpad_openfhe",
+      "type": "Experiment",
+      "label": "EXP-005C: Live OpenFHE 128-bit TRUE IND-CPA^D (NOISE_FLOODING_DECRYPT)",
+      "status": "completed",
+      "summary": "Full 3-layer security (DP-SGD eps=5.08 + HEStd_128_classic + NOISE_FLOODING_DECRYPT + Calibrated Output DP) at RingDim=65536, Depth=20: Total 33.92s/patient (2 cores; Server HSIC=0.94s), Clean Spearman=0.9526 vs Exact RBF (MAE=3.10e-4), DP Top-5=80%.",
+      "refs": [
+        "experiments/exp005_unified_dp_openfhe/exp005c_indcpad_report.json"
+      ]
+    },
+    {
+      "id": "method_1ct_server_expand",
+      "type": "Method",
+      "label": "1-Ciphertext Client Upload + Server-Side Coalition Expansion (m up to 512)",
+      "status": "verified_openfhe_128bit",
+      "summary": "Client encrypts ONLY 1 patient x_0 into 1 ciphertext (32.5 MB, 1.05s); Server blindly expands into m<=512 encrypted coalition samples via log2(m) rotations + plaintext B, eliminating client perturbation work, train-mean leakage, and adaptive-perturbation attacks while using plaintext pt_B in HSIC.",
+      "refs": [
+        "experiments/exp006_server_expand_multi_m/run_openfhe_server_expand.py"
+      ]
+    },
+    {
+      "id": "exp_006a_multi_m",
+      "type": "Experiment",
+      "label": "EXP-006A: Multi-m Scaling (m=32..512, 30 MIMIC Patients, DP-SGD)",
+      "status": "completed",
+      "summary": "All m in {32,64,128,256,512} fit in 1 ciphertext (RingDim=65536). At m=512: Comp@5=0.3190 (beats LIME 0.2520), Suff@5=0.0510 (beats BOTH SHAP 0.0681 & LIME 0.1317), DelAUC@5=0.8578 (beats LIME 0.8622), Rho vs RBF=0.9711, Top5=92.7%, Stability jumps 3.4x (0.188->0.642).",
+      "refs": [
+        "experiments/exp006_server_expand_multi_m/multi_m_faithfulness_stability.json",
+        "experiments/exp006_server_expand_multi_m/multi_m_scaling_curves.png"
+      ]
+    },
+    {
+      "id": "exp_006b_1ct_openfhe",
+      "type": "Experiment",
+      "label": "EXP-006B: Live OpenFHE 128-bit 1-Ct Upload (m=64 vs m=512)",
+      "status": "completed",
+      "summary": "HEStd_128_classic, RingDim=65536, Depth=30, Up=1ct(32.5MB), Down=1ct(2.1MB): m=64 -> 66.70s (HSIC=9.46s, Rho=0.9850, MAE=2.56e-4); m=512 (100% SIMD=32768 slots!) -> 126.08s (Enc=1.05s, HSIC=13.40s, Rho=0.9905, MAE=1.57e-4). 8x more samples at 0% extra bandwidth and <1.9x latency.",
+      "refs": [
+        "experiments/exp006_server_expand_multi_m/openfhe_server_expand_multi_m.json"
+      ]
+    },
+    {
+      "id": "method_fused_l1_expand",
+      "type": "Method",
+      "label": "0-Depth Fused Layer-1 Coalition Expansion + Enforced Single-Point Masking",
+      "status": "verified_openfhe_128bit",
+      "summary": "Fuses Server coalition mask B directly into Layer-1 BSGS diagonals (W1*B) and absorbs W1*((1-B)*baseline)+b into plaintext bias -> 0 extra multiplicative depth! Paired with Enforced Single-Point Masking (slot0_mask) preventing malicious client batch stuffing.",
+      "refs": [
+        "experiments/exp007_ecg_complete/exp007c_openfhe_ecg.py"
+      ]
+    },
+    {
+      "id": "exp_007a_ecg_dpsgd",
+      "type": "Experiment",
+      "label": "EXP-007A: Leipzig ECG Leak-Free DP-SGD Training (3 Seeds, pos_weight=10)",
+      "status": "completed",
+      "summary": "21,460 beats (3% Abnormal, no SMOTE): NonDP SiLU AUROC=0.9911\u00b10.0015 (+0.0201 over legacy x^2 0.9710 whose logits exploded to 201!); DPSGD_Strict (eps=5.25, delta=1e-5) achieved AUROC=0.9488\u00b10.0044, AUPRC=0.7619, Cheb(15,15) Agree=99.98%.",
+      "refs": [
+        "experiments/exp007_ecg_complete/exp007a_train_ecg.py",
+        "experiments/exp007_ecg_complete/ecg_training_summary.json"
+      ]
+    },
+    {
+      "id": "exp_007b_ecg_eval",
+      "type": "Experiment",
+      "label": "EXP-007B: ECG Faithfulness, Multi-m (32..512) & 3-Attack Audit",
+      "status": "completed",
+      "summary": "ECG DP-SGD (eps=5.25): m=512 beats BOTH SHAP & LIME on Suff@5 (0.0431 vs 0.0525/0.0675) and InsAUC@5 (0.9644 vs 0.9022/0.8889), Stability 3.15x (0.221->0.695); MIA=0.4881; Attribute Inversion drops from 70.7% (age) & 65.4% (gender) on plaintext server to 0.0%!; Extraction AUROC drops 0.960->0.714 with Masked+DP.",
+      "refs": [
+        "experiments/exp007_ecg_complete/ecg_faithfulness_and_security.json",
+        "experiments/exp007_ecg_complete/ecg_faithfulness_and_multi_m.png"
+      ]
+    },
+    {
+      "id": "exp_007c_ecg_openfhe",
+      "type": "Experiment",
+      "label": "EXP-007C: Live OpenFHE 128-bit ECG (N_BLK=32, m=64, m=512, IND-CPA^D)",
+      "status": "completed",
+      "summary": "HEStd_128_classic RingDim=65536 (1-ct upload, Enforced Single-Point Mask, 0-Depth Fused Expand): m=64 -> 59.92s (Rho=0.9938, DP=0.9897, Top5=100%); m=512 -> 91.16s (NN+Sig=43.04s O(1)!, Rho=0.9959, Top5=100%); IND-CPA^D -> 33.05s (Rho=0.9773, DP=0.9732, Top5=100%).",
+      "refs": [
+        "experiments/exp007_ecg_complete/ecg_openfhe_live_reports.json"
+      ]
+    },
+    {
+      "id": "exp_008_kaggle_benchmark",
+      "type": "Experiment",
+      "label": "EXP-008: Kaggle 4-Core Multi-Patient (N=10/5), Multi-m (32..512) & RingDim=131072 IND-CPA^D",
+      "status": "completed",
+      "summary": "Verified on Kaggle 4-core CPU (30 GB RAM, Python 3.12 pinned): (1) Full Sym-QFF-RBF(D=4) + TRUE IND-CPA^D (NOISE_FLOODING_DECRYPT) at RingDim=131072, Depth=30 -> 148.19s (Up=65.0MB, Down=4.2MB), Rho=0.9850 (DP 0.9209); (2) 16x Multi-m sweep m=32..512 -> 56.98s to 61.64s (+4.66s / +8.2% total! NN+Sig constant 45.0s, Rho=0.9905 at m=512); (3) Multi-Patient N=10 (v2) & N=5 (v3): m=256 achieves Rho=0.9687\u00b10.0212, Top-5=94.0% (N=10).",
+      "refs": [
+        "experiments/exp008_kaggle_cpu_benchmark/run_kaggle_benchmark.py",
+        "experiments/exp008_kaggle_cpu_benchmark/results/kaggle_exp008_results.json",
+        "experiments/exp008_kaggle_cpu_benchmark/results/exp008_v2_n10_verified.log"
+      ]
+    },
+    {
+      "id": "exp_009_kaggle_bootstrapping",
+      "type": "Experiment",
+      "label": "EXP-009: Kaggle 4-Core True 2-Round OpenFHE Bootstrapping (Deep 4-Hidden-Layer DP-SGD)",
+      "status": "completed",
+      "summary": "40->48->32->24->16->1 DP-SGD (eps=5.08, AUROC=0.9492) + Sigmoid + Sym-QFF-RBF(D=4) + DP on 128-bit CKKS (RingDim=65536, SPARSE_TERNARY, Scale/First=46/54, Periodic Sparse boot_slots=64, physical_depth=26, ~38 virtual levels): Boot #1 (lvl 24->15, 20.40s, RMSE=4.69e-3) + Boot #2 (lvl 19->15, 20.30s, RMSE=5.44e-4) -> Total 102.77s, Final Prob RMSE=0.0126, Spearman=0.9859 (DP 0.9343), Kendall=0.9109, Top-5=100%, MAE=1.57e-4!",
+      "refs": [
+        "experiments/exp009_kaggle_bootstrapping/run_kaggle_bootstrapping.py",
+        "experiments/exp009_kaggle_bootstrapping/results/kaggle_exp009_bootstrapping_results.json"
+      ]
+    },
+    {
+      "id": "data_adult",
+      "type": "Dataset",
+      "label": "UCI Adult Census Income (OpenML 48K, 45.2K clean, 41 features)",
+      "status": "verified",
+      "summary": "Standard XAI/Privacy/Fairness tabular benchmark (>50K income, 24.8% pos, 41 clean features fitting N_BLK=64, immutable/sensitive: age, sex, race).",
+      "refs": [
+        "data/adult_census_openml_48k.csv"
+      ]
+    },
+    {
+      "id": "data_heloc",
+      "type": "Dataset",
+      "label": "FICO HELOC (NeurIPS XAI Challenge, 9.9K clean, 23 features)",
+      "status": "verified",
+      "summary": "Official NeurIPS Explainable ML Challenge credit-risk dataset (52.0% Bad / 48.0% Good, 23 numeric features fitting N_BLK=32, financial sensitive targets: ExternalRiskEstimate & MSinceOldestTradeOpen).",
+      "refs": [
+        "data/fico_heloc_xai_10k.csv"
+      ]
+    },
+    {
+      "id": "exp_010_adult_complete",
+      "type": "Experiment",
+      "label": "EXP-010A/B/C: UCI Adult Complete Pipeline (DP-SGD eps=3.86 + Faithfulness + 4-Layer Audit + Live OpenFHE)",
+      "status": "completed",
+      "summary": "Strict No-BN DP-SGD (eps=3.86, delta=1e-5, 3 seeds): AUROC=0.8936\u00b10.0034, Cheb(15,15) Agree=99.91% (vs Legacy x^2 MaxLogit=68 RMSE=0.1173). Faithfulness m=512 beats BOTH SHAP & LIME on Suff@5 (0.0298 vs 0.0411/0.1311) & InsAUC@5 (0.8178 vs 0.7689/0.8044), Stability 2.27x. Security: MIA=0.4936; Plaintext Server Attr Inversion leaks 97.0% sex/race & 92.0% age -> 0.0% encrypted! Live OpenFHE 128-bit (N_BLK=64): m=64 69.99s (Rho=0.9950, Top5=100%), m=512 68.52s (Rho=0.9868, Top5=100%), IND-CPA^D 29.68s.",
+      "refs": [
+        "experiments/exp010_adult_complete/adult_training_summary.json",
+        "experiments/exp010_adult_complete/adult_faithfulness_and_security.json",
+        "experiments/exp010_adult_complete/adult_openfhe_live_reports.json"
+      ]
+    },
+    {
+      "id": "exp_011_heloc_complete",
+      "type": "Experiment",
+      "label": "EXP-011A/B/C: FICO HELOC Complete Pipeline (DP-SGD eps=5.22 + Faithfulness + 4-Layer Audit + Live OpenFHE)",
+      "status": "completed",
+      "summary": "Strict No-BN DP-SGD (eps=5.22, delta=1e-5, 3 seeds): AUROC=0.8028\u00b10.0015 (beats Legacy Non-DP x^2 0.7934!), Cheb(15,15) Agree=99.77%. Faithfulness m=512 beats BOTH SHAP & LIME on InsAUC@5 (0.7956 vs 0.7867/0.7644) & beats LIME on Suff@5 (0.0832 vs 0.1369), Rho=0.9976, Stability 3.09x (0.237->0.732). Security: MIA=0.5141; Plaintext Server leaks 88.0% ExternalRiskEstimate & 84.0% credit history -> 0.0% encrypted! Live OpenFHE 128-bit (N_BLK=32): m=64 54.84s (Rho=1.0000, DP=0.9872, Top5=100%), m=512 55.29s (Rho=0.9911), IND-CPA^D 22.15s (Rho=0.9308, Top5=100%).",
+      "refs": [
+        "experiments/exp011_heloc_complete/heloc_training_summary.json",
+        "experiments/exp011_heloc_complete/heloc_faithfulness_and_security.json",
+        "experiments/exp011_heloc_complete/heloc_openfhe_live_reports.json"
+      ]
+    },
+    {
+      "id": "exp_012_kaggle_all4_n10",
+      "type": "Experiment",
+      "label": "EXP-012A/B: Kaggle 4-Core Live OpenFHE N=10 Benchmark (ECG, Adult, HELOC + Adult RingDim=131072)",
+      "status": "completed",
+      "summary": "Completes unified N=10 Live OpenFHE 128-bit mean\u00b1std across ALL 4 datasets on identical Kaggle 4-Core CPU: Adult m=64 54.43\u00b10.25s (Rho=0.9896\u00b10.0144, Top5=96%), m=512 57.88\u00b10.17s (Rho=0.9916\u00b10.0075, Top5=98%), RingDim=131072 IND-CPA^D 133.08s (Rho=0.9950, Top5=100%); HELOC m=64 51.47\u00b10.29s (Rho=0.9964\u00b10.0028, Top5=98%), m=512 54.33\u00b10.24s (Rho=0.9963\u00b10.0027, Top5=98%), IND-CPA^D N=5 23.06\u00b10.07s (Rho=0.8968, Top5=88%); ECG m=64 53.14\u00b10.49s (Top5=82%), m=512 54.87\u00b10.36s (Top5=84%), IND-CPA^D N=5 22.94\u00b10.09s.",
+      "refs": [
+        "experiments/exp012_kaggle_all4_n10/results/kaggle_exp012a_ecg_heloc_n10.json",
+        "experiments/exp012_kaggle_all4_n10/results/kaggle_exp012b_adult_n10.json"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "engine_openfhe",
+      "relation": "powered_by"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "engine_tenseal",
+      "relation": "benchmarks_against"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_linear_hsic",
+      "relation": "includes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_poly2_hsic",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_qff_rbf_hsic",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_block_simd_bsgs",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_binary_coalition_hsic",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_1ct_server_expand",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "method_fused_l1_expand",
+      "relation": "proposes"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "model_full_bn_silu",
+      "relation": "evaluates"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "std_128bit",
+      "relation": "enforces"
+    },
+    {
+      "source": "goal_crypto_hsic_v2",
+      "target": "std_ind_cpad",
+      "relation": "enforces"
+    },
+    {
+      "source": "engine_openfhe",
+      "target": "method_chebyshev_act",
+      "relation": "enables"
+    },
+    {
+      "source": "engine_openfhe",
+      "target": "method_ckks_bootstrap",
+      "relation": "enables"
+    },
+    {
+      "source": "engine_openfhe",
+      "target": "method_qff_rbf_hsic",
+      "relation": "enables"
+    },
+    {
+      "source": "engine_openfhe",
+      "target": "std_ind_cpad",
+      "relation": "supports"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "method_chebyshev_act",
+      "relation": "uses"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "method_ckks_bootstrap",
+      "relation": "scales_with"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "data_ecg",
+      "relation": "trained_on"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "data_mimic",
+      "relation": "trained_on"
+    },
+    {
+      "source": "method_poly2_hsic",
+      "target": "method_linear_hsic",
+      "relation": "generalizes"
+    },
+    {
+      "source": "method_qff_rbf_hsic",
+      "target": "method_poly2_hsic",
+      "relation": "outperforms"
+    },
+    {
+      "source": "method_binary_coalition_hsic",
+      "target": "method_qff_rbf_hsic",
+      "relation": "accelerates_and_fixes_faithfulness"
+    },
+    {
+      "source": "method_1ct_server_expand",
+      "target": "method_binary_coalition_hsic",
+      "relation": "upgrades_to_1ct_upload"
+    },
+    {
+      "source": "method_fused_l1_expand",
+      "target": "method_1ct_server_expand",
+      "relation": "removes_expand_depth"
+    },
+    {
+      "source": "method_block_simd_bsgs",
+      "target": "method_column_packing",
+      "relation": "upgrades"
+    },
+    {
+      "source": "method_linear_hsic",
+      "target": "method_column_packing",
+      "relation": "uses"
+    },
+    {
+      "source": "method_poly2_hsic",
+      "target": "method_column_packing",
+      "relation": "uses"
+    },
+    {
+      "source": "method_qff_rbf_hsic",
+      "target": "method_block_simd_bsgs",
+      "relation": "runs_on"
+    },
+    {
+      "source": "method_column_packing",
+      "target": "pitfall_slot_leak",
+      "relation": "mitigates"
+    },
+    {
+      "source": "std_ind_cpad",
+      "target": "pitfall_lwe_naming",
+      "relation": "mitigates"
+    },
+    {
+      "source": "method_chebyshev_act",
+      "target": "pitfall_square_mlp",
+      "relation": "mitigates"
+    },
+    {
+      "source": "std_128bit",
+      "target": "pitfall_data_leakage",
+      "relation": "audits_alongside"
+    },
+    {
+      "source": "exp_001_mimic_search",
+      "target": "pitfall_smote_leakage",
+      "relation": "eliminates"
+    },
+    {
+      "source": "exp_001_mimic_search",
+      "target": "data_mimic",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_001_mimic_search",
+      "target": "model_full_bn_silu",
+      "relation": "selects_best"
+    },
+    {
+      "source": "exp_001_mimic_search",
+      "target": "method_qff_rbf_hsic",
+      "relation": "validates_plaintext"
+    },
+    {
+      "source": "exp_001_mimic_search",
+      "target": "infra_local_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_002a_bounded",
+      "target": "model_full_bn_silu",
+      "relation": "optimizes_bounds_of"
+    },
+    {
+      "source": "exp_002a_bounded",
+      "target": "data_mimic",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "exp_002a_bounded",
+      "relation": "uses_checkpoint_from"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "engine_openfhe",
+      "relation": "runs_on"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "method_block_simd_bsgs",
+      "relation": "verifies"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "method_qff_rbf_hsic",
+      "relation": "verifies_encrypted"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_002b_openfhe_block_simd",
+      "target": "infra_local_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_003_security_attacks",
+      "target": "exp_002a_bounded",
+      "relation": "attacks_checkpoint_from"
+    },
+    {
+      "source": "exp_003_security_attacks",
+      "target": "method_qff_rbf_hsic",
+      "relation": "audits_privacy_of"
+    },
+    {
+      "source": "exp_003_security_attacks",
+      "target": "std_ind_cpad",
+      "relation": "validates_defense_with"
+    },
+    {
+      "source": "exp_005a_dpsgd",
+      "target": "data_mimic",
+      "relation": "trains_dp_model_on"
+    },
+    {
+      "source": "exp_004_faithfulness",
+      "target": "exp_005a_dpsgd",
+      "relation": "evaluates_checkpoint_from"
+    },
+    {
+      "source": "exp_004_faithfulness",
+      "target": "method_binary_coalition_hsic",
+      "relation": "validates_faithfulness"
+    },
+    {
+      "source": "exp_005b_coalition_qff_openfhe",
+      "target": "exp_005a_dpsgd",
+      "relation": "runs_encrypted_on"
+    },
+    {
+      "source": "exp_005b_coalition_qff_openfhe",
+      "target": "method_binary_coalition_hsic",
+      "relation": "verifies_encrypted"
+    },
+    {
+      "source": "exp_005b_coalition_qff_openfhe",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_005c_indcpad_openfhe",
+      "target": "exp_005a_dpsgd",
+      "relation": "runs_encrypted_on"
+    },
+    {
+      "source": "exp_005c_indcpad_openfhe",
+      "target": "std_ind_cpad",
+      "relation": "verifies_live_noise_flooding"
+    },
+    {
+      "source": "exp_005c_indcpad_openfhe",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_006a_multi_m",
+      "target": "exp_005a_dpsgd",
+      "relation": "evaluates_scaling_on"
+    },
+    {
+      "source": "exp_006a_multi_m",
+      "target": "method_1ct_server_expand",
+      "relation": "validates_multi_m"
+    },
+    {
+      "source": "exp_006b_1ct_openfhe",
+      "target": "exp_005a_dpsgd",
+      "relation": "runs_encrypted_on"
+    },
+    {
+      "source": "exp_006b_1ct_openfhe",
+      "target": "method_1ct_server_expand",
+      "relation": "verifies_live_1ct_m512"
+    },
+    {
+      "source": "exp_006b_1ct_openfhe",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_007a_ecg_dpsgd",
+      "target": "data_ecg",
+      "relation": "trains_dp_model_on"
+    },
+    {
+      "source": "exp_007b_ecg_eval",
+      "target": "exp_007a_ecg_dpsgd",
+      "relation": "evaluates_and_audits"
+    },
+    {
+      "source": "exp_007c_ecg_openfhe",
+      "target": "exp_007a_ecg_dpsgd",
+      "relation": "runs_encrypted_on"
+    },
+    {
+      "source": "exp_007c_ecg_openfhe",
+      "target": "method_fused_l1_expand",
+      "relation": "verifies_live_ecg"
+    },
+    {
+      "source": "exp_007c_ecg_openfhe",
+      "target": "std_ind_cpad",
+      "relation": "verifies_live_noise_flooding"
+    },
+    {
+      "source": "infra_kaggle_cpu",
+      "target": "engine_openfhe",
+      "relation": "provides_wheel"
+    },
+    {
+      "source": "infra_kaggle_gpu",
+      "target": "engine_openfhe",
+      "relation": "provides_wheel"
+    },
+    {
+      "source": "exp_000_smoke",
+      "target": "engine_openfhe",
+      "relation": "verifies"
+    },
+    {
+      "source": "exp_000_smoke",
+      "target": "infra_local_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_000_smoke",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_008_kaggle_benchmark",
+      "target": "infra_kaggle_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_008_kaggle_benchmark",
+      "target": "data_mimic",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_008_kaggle_benchmark",
+      "target": "std_ind_cpad",
+      "relation": "verifies_ring131072_qff"
+    },
+    {
+      "source": "exp_008_kaggle_benchmark",
+      "target": "method_fused_l1_expand",
+      "relation": "proves_o1_multi_m"
+    },
+    {
+      "source": "exp_009_kaggle_bootstrapping",
+      "target": "infra_kaggle_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_009_kaggle_bootstrapping",
+      "target": "data_mimic",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_009_kaggle_bootstrapping",
+      "target": "method_ckks_bootstrap",
+      "relation": "verifies_live_2round"
+    },
+    {
+      "source": "exp_009_kaggle_bootstrapping",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "data_adult",
+      "relation": "trained_on"
+    },
+    {
+      "source": "model_full_bn_silu",
+      "target": "data_heloc",
+      "relation": "trained_on"
+    },
+    {
+      "source": "exp_010_adult_complete",
+      "target": "data_adult",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_010_adult_complete",
+      "target": "method_fused_l1_expand",
+      "relation": "verifies_live_adult"
+    },
+    {
+      "source": "exp_010_adult_complete",
+      "target": "std_ind_cpad",
+      "relation": "verifies_live_noise_flooding"
+    },
+    {
+      "source": "exp_010_adult_complete",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_011_heloc_complete",
+      "target": "data_heloc",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_011_heloc_complete",
+      "target": "method_fused_l1_expand",
+      "relation": "verifies_live_heloc"
+    },
+    {
+      "source": "exp_011_heloc_complete",
+      "target": "std_ind_cpad",
+      "relation": "verifies_live_noise_flooding"
+    },
+    {
+      "source": "exp_011_heloc_complete",
+      "target": "std_128bit",
+      "relation": "complies_with"
+    },
+    {
+      "source": "exp_012_kaggle_all4_n10",
+      "target": "infra_kaggle_cpu",
+      "relation": "ran_on"
+    },
+    {
+      "source": "exp_012_kaggle_all4_n10",
+      "target": "data_ecg",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_012_kaggle_all4_n10",
+      "target": "data_adult",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_012_kaggle_all4_n10",
+      "target": "data_heloc",
+      "relation": "evaluated_on"
+    },
+    {
+      "source": "exp_012_kaggle_all4_n10",
+      "target": "std_ind_cpad",
+      "relation": "verifies_ring131072_and_n5"
+    }
+  ]
+}

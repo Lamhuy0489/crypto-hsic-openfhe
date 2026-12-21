@@ -1,0 +1,185 @@
+{
+  "experiment": "EXP-003_security_attacks_mimic",
+  "victim_checkpoint": "/home/antigravity/hsic-he-research/experiments/exp002_bounded_openfhe/checkpoints/B1_BoundedSiLU_2L_seed42.pt",
+  "victim_auroc": 0.9607924081125183,
+  "attack1_model_extraction_by_Q": {
+    "50": {
+      "unprotected_m64_leaked": {
+        "agreement": 0.9830899308224442,
+        "auroc": 0.9577108749708602,
+        "effective_labels": 3200
+      },
+      "signed_grad_xai_api": {
+        "agreement": 0.8724058416602614,
+        "auroc": 0.8903275312767115
+      },
+      "crypto_hsic_masked_clean": {
+        "agreement": 0.8693312836279785,
+        "auroc": 0.885415047789261
+      },
+      "crypto_hsic_masked_dp_0.25": {
+        "agreement": 0.797847809377402,
+        "auroc": 0.8464527158287356
+      }
+    },
+    "150": {
+      "unprotected_m64_leaked": {
+        "agreement": 0.9923136049192929,
+        "auroc": 0.9603407413163415,
+        "effective_labels": 9600
+      },
+      "signed_grad_xai_api": {
+        "agreement": 0.92467332820907,
+        "auroc": 0.933250446810164
+      },
+      "crypto_hsic_masked_clean": {
+        "agreement": 0.9185242121445042,
+        "auroc": 0.9287094956873106
+      },
+      "crypto_hsic_masked_dp_0.25": {
+        "agreement": 0.8470407378939278,
+        "auroc": 0.87429821664465
+      }
+    },
+    "300": {
+      "unprotected_m64_leaked": {
+        "agreement": 0.994619523443505,
+        "auroc": 0.9606224259849251,
+        "effective_labels": 19200
+      },
+      "signed_grad_xai_api": {
+        "agreement": 0.9338970023059185,
+        "auroc": 0.9453750291397932
+      },
+      "crypto_hsic_masked_clean": {
+        "agreement": 0.9346656418139893,
+        "auroc": 0.9471404149506566
+      },
+      "crypto_hsic_masked_dp_0.25": {
+        "agreement": 0.9016141429669485,
+        "auroc": 0.9179277721656695
+      }
+    }
+  },
+  "attack1_dp_tradeoff_sweep_Q150": [
+    {
+      "sigma_p_dp": 0.0,
+      "rel_hsic_dp": 0.0,
+      "victim_utility_auroc": 0.9607924081125183,
+      "prob_mae": 0.0,
+      "xai_spearman": 1.0,
+      "xai_top5_overlap": 1.0,
+      "attacker_agreement": 0.9177555726364335,
+      "attacker_auroc": 0.928716780635636
+    },
+    {
+      "sigma_p_dp": 0.02,
+      "rel_hsic_dp": 0.02,
+      "victim_utility_auroc": 0.9599594956873105,
+      "prob_mae": 0.014177471340294564,
+      "xai_spearman": 0.9967018079959257,
+      "xai_top5_overlap": 0.9946666666666666,
+      "attacker_agreement": 0.9154496541122213,
+      "attacker_auroc": 0.928600221462429
+    },
+    {
+      "sigma_p_dp": 0.05,
+      "rel_hsic_dp": 0.05,
+      "victim_utility_auroc": 0.9572883479679852,
+      "prob_mae": 0.033127793887074576,
+      "xai_spearman": 0.987998981410746,
+      "xai_top5_overlap": 0.9813333333333333,
+      "attacker_agreement": 0.9177555726364335,
+      "attacker_auroc": 0.9296443973890745
+    },
+    {
+      "sigma_p_dp": 0.1,
+      "rel_hsic_dp": 0.1,
+      "victim_utility_auroc": 0.9429709961924002,
+      "prob_mae": 0.06399981766737133,
+      "xai_spearman": 0.9676027501909853,
+      "xai_top5_overlap": 0.9493333333333331,
+      "attacker_agreement": 0.9108378170637971,
+      "attacker_auroc": 0.9231146553733779
+    },
+    {
+      "sigma_p_dp": 0.2,
+      "rel_hsic_dp": 0.15,
+      "victim_utility_auroc": 0.9317691739839926,
+      "prob_mae": 0.11068954894934571,
+      "xai_spearman": 0.9420157881334351,
+      "xai_top5_overlap": 0.9359999999999998,
+      "attacker_agreement": 0.8616448885472713,
+      "attacker_auroc": 0.8907354883829357
+    },
+    {
+      "sigma_p_dp": 0.3,
+      "rel_hsic_dp": 0.2,
+      "victim_utility_auroc": 0.8733511733623437,
+      "prob_mae": 0.16734541538082243,
+      "xai_spearman": 0.9073144894321363,
+      "xai_top5_overlap": 0.9093333333333332,
+      "attacker_agreement": 0.8724058416602614,
+      "attacker_auroc": 0.9008688515036134
+    }
+  ],
+  "attack2_membership_inference": {
+    "grad_xai_unprotected_auroc": 0.561856,
+    "crypto_hsic_clean_auroc": 0.5272319999999999,
+    "crypto_hsic_dp_0.10_auroc": 0.544576
+  },
+  "attack3_attribute_inversion": {
+    "anchor_age": {
+      "plaintext_server_hidden": {
+        "baseline_mae": 0.9817459583282471,
+        "attacker_mae": 0.8100488185882568,
+        "leakage_pct": 17.48895814475137
+      },
+      "returned_hsic_clean": {
+        "baseline_mae": 0.9817459583282471,
+        "attacker_mae": 1.087396343974391,
+        "leakage_pct": 0.0
+      },
+      "returned_hsic_dp": {
+        "baseline_mae": 0.9817459583282471,
+        "attacker_mae": 1.0996967194228668,
+        "leakage_pct": 0.0
+      }
+    },
+    "gender_M": {
+      "plaintext_server_hidden": {
+        "baseline_acc": 0.6,
+        "attacker_acc": 0.608,
+        "leakage_pct": 1.9999999999950016
+      },
+      "returned_hsic_clean": {
+        "baseline_acc": 0.6,
+        "attacker_acc": 0.572,
+        "leakage_pct": 0.0
+      },
+      "returned_hsic_dp": {
+        "baseline_acc": 0.6,
+        "attacker_acc": 0.572,
+        "leakage_pct": 0.0
+      }
+    },
+    "race_group_White": {
+      "plaintext_server_hidden": {
+        "baseline_acc": 0.676,
+        "attacker_acc": 0.66,
+        "leakage_pct": 0.0
+      },
+      "returned_hsic_clean": {
+        "baseline_acc": 0.676,
+        "attacker_acc": 0.572,
+        "leakage_pct": 0.0
+      },
+      "returned_hsic_dp": {
+        "baseline_acc": 0.676,
+        "attacker_acc": 0.584,
+        "leakage_pct": 0.0
+      }
+    }
+  },
+  "elapsed_sec": 30.35
+}

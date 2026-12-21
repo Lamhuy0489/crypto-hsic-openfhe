@@ -1,0 +1,73 @@
+{
+  "experiment": "EXP-006B_1ct_server_expand_multi_m",
+  "runs": [
+    {
+      "m": 64,
+      "batch_slots": 4096,
+      "simd_util_pct": 12.5,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_cts": 1,
+      "upload_mb": 32.51,
+      "download_cts": 1,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 32.22,
+        "offline_preencode": 22.12,
+        "client_encrypt_1ct": 1.37,
+        "server_coalition_expand": 4.04,
+        "server_nn_sigmoid": 51.41,
+        "server_qff_hsic": 9.46,
+        "server_pack_dp": 0.35,
+        "client_decrypt_1ct": 0.08,
+        "online_total_1_patient": 66.7
+      },
+      "fidelity": {
+        "prob_rmse": 0.018600544842174875,
+        "p0_exact": 0.017066868171600698,
+        "p0_he": 0.02547870418720977,
+        "p0_he_dp": 0.08636665359370294,
+        "clean_spearman_vs_rbf": 0.9850267379679144,
+        "clean_top5_overlap": 0.8,
+        "clean_scale_mae": 0.00025562925171122635,
+        "dp_spearman_vs_rbf": 0.9208556149732621,
+        "dp_top5_overlap": 0.8
+      }
+    },
+    {
+      "m": 512,
+      "batch_slots": 32768,
+      "simd_util_pct": 100.0,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_cts": 1,
+      "upload_mb": 32.51,
+      "download_cts": 1,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 83.13,
+        "offline_preencode": 21.56,
+        "client_encrypt_1ct": 1.05,
+        "server_coalition_expand": 25.42,
+        "server_nn_sigmoid": 85.62,
+        "server_qff_hsic": 13.4,
+        "server_pack_dp": 0.48,
+        "client_decrypt_1ct": 0.11,
+        "online_total_1_patient": 126.08
+      },
+      "fidelity": {
+        "prob_rmse": 0.02114958481915175,
+        "p0_exact": 0.017066868171600698,
+        "p0_he": 0.02547874496939214,
+        "p0_he_dp": 0.06614831389726725,
+        "clean_spearman_vs_rbf": 0.9905271199388846,
+        "clean_top5_overlap": 0.8,
+        "clean_scale_mae": 0.0001572468728171483,
+        "dp_spearman_vs_rbf": 0.7986249045072574,
+        "dp_top5_overlap": 0.8
+      }
+    }
+  ]
+}

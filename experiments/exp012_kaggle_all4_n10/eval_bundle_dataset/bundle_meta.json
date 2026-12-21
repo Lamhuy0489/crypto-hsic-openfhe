@@ -1,0 +1,168 @@
+{
+  "ecg": {
+    "tag": "ecg",
+    "epsilon": 5.25,
+    "n_blk": 32,
+    "b_step": 4,
+    "g_step": 8,
+    "feature_names": [
+      "age",
+      "pre_rr",
+      "post_rr",
+      "std",
+      "var",
+      "skew",
+      "kurtosis",
+      "p2p",
+      "iqr",
+      "mad",
+      "entropy",
+      "hjorth_mob",
+      "hjorth_comp",
+      "total_power",
+      "spectral_entropy",
+      "power_vlf",
+      "power_lf",
+      "power_hf",
+      "power_vhf",
+      "gender_M"
+    ],
+    "immutable": [
+      0,
+      19
+    ],
+    "bounds": [
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -17.0,
+        "safe_b": 17.0
+      }
+    ]
+  },
+  "adult": {
+    "tag": "adult",
+    "epsilon": 3.86,
+    "n_blk": 64,
+    "b_step": 8,
+    "g_step": 8,
+    "feature_names": [
+      "age",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native_country_US",
+      "workclass_Local-gov",
+      "workclass_Private",
+      "workclass_Self-emp-inc",
+      "workclass_Self-emp-not-inc",
+      "workclass_State-gov",
+      "workclass_Without-pay",
+      "marital-status_Married-AF-spouse",
+      "marital-status_Married-civ-spouse",
+      "marital-status_Married-spouse-absent",
+      "marital-status_Never-married",
+      "marital-status_Separated",
+      "marital-status_Widowed",
+      "occupation_Armed-Forces",
+      "occupation_Craft-repair",
+      "occupation_Exec-managerial",
+      "occupation_Farming-fishing",
+      "occupation_Handlers-cleaners",
+      "occupation_Machine-op-inspct",
+      "occupation_Other-service",
+      "occupation_Priv-house-serv",
+      "occupation_Prof-specialty",
+      "occupation_Protective-serv",
+      "occupation_Sales",
+      "occupation_Tech-support",
+      "occupation_Transport-moving",
+      "relationship_Not-in-family",
+      "relationship_Other-relative",
+      "relationship_Own-child",
+      "relationship_Unmarried",
+      "relationship_Wife",
+      "race_Asian-Pac-Islander",
+      "race_Black",
+      "race_Other",
+      "race_White",
+      "sex_Male"
+    ],
+    "immutable": [
+      0,
+      36,
+      37,
+      38,
+      39,
+      40
+    ],
+    "bounds": [
+      {
+        "safe_a": -8.0,
+        "safe_b": 8.0
+      },
+      {
+        "safe_a": -7.0,
+        "safe_b": 7.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      }
+    ]
+  },
+  "heloc": {
+    "tag": "heloc",
+    "epsilon": 5.22,
+    "n_blk": 32,
+    "b_step": 4,
+    "g_step": 8,
+    "feature_names": [
+      "ExternalRiskEstimate",
+      "MSinceOldestTradeOpen",
+      "MSinceMostRecentTradeOpen",
+      "AverageMInFile",
+      "NumSatisfactoryTrades",
+      "NumTrades60Ever2DerogPubRec",
+      "NumTrades90Ever2DerogPubRec",
+      "PercentTradesNeverDelq",
+      "MSinceMostRecentDelq",
+      "MaxDelq2PublicRecLast12M",
+      "MaxDelqEver",
+      "NumTotalTrades",
+      "NumTradesOpeninLast12M",
+      "PercentInstallTrades",
+      "MSinceMostRecentInqexcl7days",
+      "NumInqLast6M",
+      "NumInqLast6Mexcl7days",
+      "NetFractionRevolvingBurden",
+      "NetFractionInstallBurden",
+      "NumRevolvingTradesWBalance",
+      "NumInstallTradesWBalance",
+      "NumBank2NatlTradesWHighUtilization",
+      "PercentTradesWBalance"
+    ],
+    "immutable": [],
+    "bounds": [
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      }
+    ]
+  }
+}

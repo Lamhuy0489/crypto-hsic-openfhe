@@ -1,0 +1,178 @@
+{
+  "dataset": "FICO HELOC (NeurIPS Explainable ML Challenge, 9,871 clean, 23 features)",
+  "dp_sgd_epsilon": 5.2227818880062085,
+  "faithfulness": {
+    "Coalition_HE_QFF_m64": {
+      "comp_at_5": 0.27366861772802653,
+      "suff_at_5": 0.14322202543643614,
+      "del_auc_at_5": 0.6311111111111112,
+      "ins_auc_at_5": 0.7333333333333334,
+      "spearman_vs_rbf": 0.9954216073781292
+    },
+    "Coalition_HE_QFF_m256": {
+      "comp_at_5": 0.3789143108124382,
+      "suff_at_5": 0.05904014007162179,
+      "del_auc_at_5": 0.4577777777777778,
+      "ins_auc_at_5": 0.7644444444444445
+    },
+    "Coalition_HE_QFF_m512": {
+      "comp_at_5": 0.3317801052748124,
+      "suff_at_5": 0.0912510569302218,
+      "del_auc_at_5": 0.5777777777777777,
+      "ins_auc_at_5": 0.76
+    },
+    "Coalition_HE_QFF_m64_DP": {
+      "comp_at_5": 0.27820423615270046,
+      "suff_at_5": 0.1487367005167787,
+      "del_auc_at_5": 0.6222222222222222,
+      "ins_auc_at_5": 0.7333333333333334,
+      "spearman_vs_rbf": 0.9212779973649539
+    },
+    "Coalition_Exact_RBF_m64": {
+      "comp_at_5": 0.2915669502954295,
+      "suff_at_5": 0.13999650603499067,
+      "del_auc_at_5": 0.6444444444444445,
+      "ins_auc_at_5": 0.7288888888888889
+    },
+    "Gaussian_HE_Legacy_m64": {
+      "comp_at_5": 0.22699012776127372,
+      "suff_at_5": 0.1814142122623817,
+      "del_auc_at_5": 0.6799999999999999,
+      "ins_auc_at_5": 0.7288888888888889
+    },
+    "KernelSHAP": {
+      "comp_at_5": 0.35677836526919454,
+      "suff_at_5": 0.06603349135994209,
+      "del_auc_at_5": 0.7155555555555555,
+      "ins_auc_at_5": 0.6933333333333334
+    },
+    "LIME": {
+      "comp_at_5": 0.33368306070049114,
+      "suff_at_5": 0.13694199977652996,
+      "del_auc_at_5": 0.56,
+      "ins_auc_at_5": 0.7644444444444445
+    }
+  },
+  "multi_m": {
+    "32": {
+      "comp_at_5": 0.28715652937267744,
+      "suff_at_5": 0.09175178045127105,
+      "del_auc_at_5": 0.7288888888888889,
+      "ins_auc_at_5": 0.72,
+      "spearman_vs_rbf": 0.9946969696969697,
+      "top5_vs_rbf": 0.9666666666666667,
+      "stability_spearman": 0.2374505928853755
+    },
+    "64": {
+      "comp_at_5": 0.3388404573226006,
+      "suff_at_5": 0.11824006936538232,
+      "del_auc_at_5": 0.6355555555555557,
+      "ins_auc_at_5": 0.7155555555555556,
+      "spearman_vs_rbf": 0.9944993412384717,
+      "top5_vs_rbf": 0.9933333333333334,
+      "stability_spearman": 0.36066095740008786
+    },
+    "128": {
+      "comp_at_5": 0.289373259681409,
+      "suff_at_5": 0.10216533082187526,
+      "del_auc_at_5": 0.6222222222222222,
+      "ins_auc_at_5": 0.7244444444444444,
+      "spearman_vs_rbf": 0.9949604743083005,
+      "top5_vs_rbf": 0.9866666666666667,
+      "stability_spearman": 0.4948945981554677
+    },
+    "256": {
+      "comp_at_5": 0.3607156956914311,
+      "suff_at_5": 0.08466920882447679,
+      "del_auc_at_5": 0.5377777777777778,
+      "ins_auc_at_5": 0.7555555555555555,
+      "spearman_vs_rbf": 0.9945652173913045,
+      "top5_vs_rbf": 0.9733333333333333,
+      "stability_spearman": 0.6383838383838384
+    },
+    "512": {
+      "comp_at_5": 0.34702605566756156,
+      "suff_at_5": 0.08369648445170978,
+      "del_auc_at_5": 0.6044444444444445,
+      "ins_auc_at_5": 0.7333333333333334,
+      "spearman_vs_rbf": 0.9976284584980238,
+      "top5_vs_rbf": 0.9866666666666667,
+      "stability_spearman": 0.7320487483530962
+    }
+  },
+  "security_audit": {
+    "mia": {
+      "coalition_hsic_clean": 0.53888,
+      "coalition_hsic_lr": 0.53888,
+      "coalition_hsic_rf": 0.500608,
+      "loss_mia_auroc": 0.51408125,
+      "conf_mia_auroc": 0.5429312499999999,
+      "exact_grad_mia_auroc": 0.545075
+    },
+    "attribute_inversion": {
+      "high_ext_risk_score": {
+        "majority_baseline": 0.505,
+        "plaintext_server_acc": 0.88,
+        "plaintext_server_auroc": 0.963096309630963,
+        "plaintext_server_advantage": 0.375,
+        "plaintext_server_norm_leak_pct": 75.76,
+        "encrypted_server_leakage": 0.0,
+        "returned_hsic_dp_auroc": 0.9296929692969297
+      },
+      "long_credit_history": {
+        "majority_baseline": 0.57,
+        "plaintext_server_acc": 0.84,
+        "plaintext_server_auroc": 0.9155446756425949,
+        "plaintext_server_advantage": 0.27,
+        "plaintext_server_norm_leak_pct": 62.79,
+        "encrypted_server_leakage": 0.0,
+        "returned_hsic_dp_auroc": 0.6730926152590778
+      }
+    },
+    "model_extraction": {
+      "Q=50": {
+        "unprotected_m64_leaked": {
+          "agreement": 0.9904240766073872,
+          "auroc": 0.7978802275615808
+        },
+        "masked_1pt_clean": {
+          "agreement": 0.9097127222982216,
+          "auroc": 0.7833852811232827
+        },
+        "masked_1pt_dp": {
+          "agreement": 0.7414500683994528,
+          "auroc": 0.690507171821098
+        }
+      },
+      "Q=150": {
+        "unprotected_m64_leaked": {
+          "agreement": 0.9931600547195623,
+          "auroc": 0.7965865762875991
+        },
+        "masked_1pt_clean": {
+          "agreement": 0.9630642954856361,
+          "auroc": 0.7915632754342431
+        },
+        "masked_1pt_dp": {
+          "agreement": 0.8864569083447332,
+          "auroc": 0.7844292803970223
+        }
+      },
+      "Q=300": {
+        "unprotected_m64_leaked": {
+          "agreement": 0.9931600547195623,
+          "auroc": 0.7952702293772318
+        },
+        "masked_1pt_clean": {
+          "agreement": 0.9726402188782489,
+          "auroc": 0.7938857955577074
+        },
+        "masked_1pt_dp": {
+          "agreement": 0.9261285909712722,
+          "auroc": 0.770191551171095
+        }
+      }
+    }
+  },
+  "runtime_sec": 117.4
+}

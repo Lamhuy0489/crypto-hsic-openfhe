@@ -1,0 +1,406 @@
+{
+  "meta": {
+    "title": "Crypto-HSIC v2 (OpenFHE 128-bit CKKS + DP-SGD + XAI) — Personal Knowledge Graph",
+    "version": "1.0.0",
+    "updated": "2026-12-10",
+    "learner_profile": {
+      "strong_foundations": [
+        "Machine Learning / PyTorch cơ bản (MLP, Loss, AUROC, SHAP/LIME)",
+        "Ý niệm trực quan về HSIC & đo tầm quan trọng đặc trưng",
+        "Khái niệm tổng quan về Mã hóa đồng cấu (HE/CKKS) và Differential Privacy (DP)"
+      ],
+      "learning_focus": [
+        "Hiểu sâu cơ chế toán học & mật mã của OpenFHE v1.5.1 (Depth, SIMD BSGS, Chebyshev, IND-CPA^D, Bootstrapping)",
+        "Nắm vững kiến trúc 1-Ciphertext + 0-Depth Fused Coalition Expansion + Sym-QFF-RBF",
+        "Đọc hiểu và bảo vệ được toàn bộ kết quả thực nghiệm 4 bộ dữ liệu (MIMIC-IV, ECG, Adult 48K, HELOC 10K) & kiểm toán bảo mật 4 lớp"
+      ]
+    },
+    "status_legend": {
+      "known": "Nền tảng đã biết (Tier 0)",
+      "priority": "Ưu tiên ôn kỹ (Cầu nối / Cốt lõi)",
+      "research": "Kết quả chuyên sâu / Viết bài báo",
+      "mastered": "Đã nắm vững"
+    }
+  },
+  "layers": [
+    { "id": 0, "name": "Tier 0 — Nền Tảng Đã Biết (Anchors)", "colorToken": "--chart-1" },
+    { "id": 1, "name": "Tier 1 — Khái Niệm Cầu Nối (OpenFHE & DP-SGD)", "colorToken": "--chart-2" },
+    { "id": 2, "name": "Tier 2 — Đột Phá Cốt Lõi Crypto-HSIC v2", "colorToken": "--chart-3" },
+    { "id": 3, "name": "Tier 3 — Thực Chứng 4 Datasets, Bảo Mật & Bẫy Nghiên Cứu", "colorToken": "--chart-4" }
+  ],
+  "nodes": [
+    {
+      "id": "F01",
+      "layer": 0,
+      "status": "known",
+      "title": "MLP & XAI Cổ Điển (SHAP / LIME)",
+      "short": "Nền tảng dự đoán & giải thích hậu kiểm",
+      "bridge_from_known": "Bạn đã quen với mạng MLP (Linear → Activation → Sigmoid) dự đoán xác suất p0 và các công cụ giải thích như SHAP/LIME đánh giá tầm quan trọng từng đặc trưng.",
+      "core_idea": "SHAP và LIME giải thích mô hình bằng cách bật/tắt đặc trưng (coalition) rồi xem xác suất dự đoán thay đổi ra sao. Nhược điểm là chúng cần truy vấn hàng trăm–nghìn lần trên dữ liệu rõ (plaintext) và rất khó chạy trực tiếp trên bản mã HE.",
+      "formula_html": "<em>p</em><sub>0</sub> = <em>σ</em>(<em>W</em><sub>3</sub> · SiLU(<em>W</em><sub>2</sub> · SiLU(<em>W</em><sub>1</sub><em>x</em><sub>0</sub> + <em>b</em><sub>1</sub>) + <em>b</em><sub>2</sub>) + <em>b</em><sub>3</sub>)",
+      "formula_read": "Đầu vào x0 đi qua 2 tầng ẩn SiLU rồi qua Sigmoid cho ra xác suất dự đoán p0 trong đoạn [0, 1].",
+      "experiments": ["EXP-001 (Architecture Search)", "EXP-004 (Faithfulness vs SHAP/LIME)"],
+      "suggested_questions": [
+        "Vì sao SHAP và LIME khó triển khai trực tiếp trên mã hóa đồng cấu CKKS?",
+        "Comprehensiveness@5 và Sufficiency@5 đo ý nghĩa gì khi so sánh với SHAP/LIME?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "F02",
+      "layer": 0,
+      "status": "known",
+      "title": "HSIC & Nhân RBF Phi Tuyến",
+      "short": "Đo độ phụ thuộc thống kê giữa đặc trưng & đầu ra",
+      "bridge_from_known": "Giống như hệ số tương quan Pearson nhưng mạnh hơn: thay vì chỉ bắt quan hệ đường thẳng, HSIC dùng hàm nhân (kernel) để bắt mọi tương tác phi tuyến.",
+      "core_idea": "HSIC (Hilbert–Schmidt Independence Criterion) đo sự phụ thuộc giữa cột đặc trưng z_k và đầu ra p thông qua vết của tích hai ma trận nhân đã chuẩn hóa tâm H K_k H L_p. Nếu dùng nhân RBF (Gaussian), HSIC = 0 khi và chỉ khi hai biến độc lập hoàn toàn.",
+      "formula_html": "HSIC(<em>Z<sub>k</sub></em>, <em>P</em>) = <span class='frac'><span class='num'>1</span><span class='den'>(<em>m</em> − 1)<sup>2</sup></span></span> · Tr(<em>K<sub>k</sub> H L<sub>p</sub> H</em>), &nbsp; <em>H</em> = <em>I<sub>m</sub></em> − <span class='frac'><span class='num'>1</span><span class='den'><em>m</em></span></span><strong>1</strong><strong>1</strong><sup>T</sup>",
+      "formula_read": "HSIC thực nghiệm lấy vết tích ma trận nhân đặc trưng K_k và nhân đầu ra L_p sau khi trừ trung bình (ma trận tâm H), chuẩn hóa theo (m−1)².",
+      "experiments": ["EXP-001 (QFF-RBF vs Exact RBF)", "EXP-004 (Coalition HSIC)"],
+      "suggested_questions": [
+        "Tại sao HSIC bản cũ với nhân tuyến tính (Linear HSIC) yếu hơn nhân RBF?",
+        "Ma trận tâm H có tác dụng gì trong công thức HSIC?"
+      ],
+      "qa_refs": ["Q001"]
+    },
+    {
+      "id": "F03",
+      "layer": 0,
+      "status": "known",
+      "title": "Mã Hóa Đồng Cấu CKKS (128-bit)",
+      "short": "Cộng & nhân trực tiếp trên số thực đã mã hóa",
+      "bridge_from_known": "Hãy hình dung một chiếc hộp khóa kín: Server chỉ nhận bản mã (ciphertext) từ Client, thực hiện cộng/nhân bên trong hộp mà không nhìn thấy số gốc, rồi trả hộp kết quả cho Client tự mở khóa.",
+      "core_idea": "CKKS là lược đồ HE hỗ trợ số thực xấp xỉ, bảo mật dựa trên bài toán RLWE (Ring Learning With Errors) chuẩn 128-bit hậu lượng tử (HEStd_128_classic). Một ciphertext chứa song song N/2 = RingDim/2 khe số thực (SIMD slots).",
+      "formula_html": "Dec<sub><em>sk</em></sub>(Enc(<em>a</em>) ⊕ Enc(<em>b</em>)) ≈ <em>a</em> + <em>b</em>, &nbsp;&nbsp; Dec<sub><em>sk</em></sub>(Enc(<em>a</em>) ⊗ Enc(<em>b</em>)) ≈ <em>a</em> · <em>b</em>",
+      "formula_read": "Cộng hoặc nhân hai bản mã rồi giải mã cho ra đúng tổng hoặc tích xấp xỉ của hai vector gốc trên từng khe SIMD.",
+      "experiments": ["EXP-000 (OpenFHE 128-bit Smoke)", "EXP-002B (Live Block-SIMD)"],
+      "suggested_questions": [
+        "Tại sao chuyển từ TenSEAL sang OpenFHE v1.5.1 lại bắt buộc cho bài báo chuẩn học thuật?",
+        "Sự khác nhau giữa phép nhân Cipher×Plain và Cipher×Cipher trong CKKS là gì?"
+      ],
+      "qa_refs": ["Q002", "Q003"]
+    },
+    {
+      "id": "F04",
+      "layer": 0,
+      "status": "known",
+      "title": "Differential Privacy (ε, δ)-DP",
+      "short": "Bảo vệ dữ liệu huấn luyện & đầu ra bằng nhiễu có kiểm soát",
+      "bridge_from_known": "HE bảo vệ dữ liệu 'trên đường truyền & tại Server', nhưng KHÔNG che được thông tin rò rỉ qua chính kết quả cuối cùng mà Client giải mã ra. Đó là lý do cần thêm DP.",
+      "core_idea": "(ε, δ)-DP đảm bảo nếu thêm hoặc bớt bất kỳ 1 cá nhân nào khỏi tập huấn luyện, phân phối đầu ra của thuật toán thay đổi không quá hệ số e^ε. Giá trị ε nhỏ (≈ 3.8–5.3, δ = 10⁻⁵) chống hiệu quả tấn công suy luận thành viên (MIA).",
+      "formula_html": "Pr[<em>ℳ</em>(<em>D</em>) ∈ <em>S</em>] ≤ <em>e</em><sup><em>ε</em></sup> · Pr[<em>ℳ</em>(<em>D</em>′) ∈ <em>S</em>] + <em>δ</em>",
+      "formula_read": "Xác suất thuật toán cho cùng một kết quả trên hai tập dữ liệu chỉ khác nhau 1 người chênh lệch tối đa hệ số e mũ ε cộng sai số cực nhỏ δ.",
+      "experiments": ["EXP-005A (MIMIC DP-SGD)", "EXP-005D (Security Re-Audit)"],
+      "suggested_questions": [
+        "DP nằm ở những vị trí nào trong Crypto-HSIC v2 — lúc huấn luyện hay lúc trả kết quả?",
+        "Tại sao KHÔNG được gọi nhiễu DP ở đầu ra là 'nhiễu LWE'?"
+      ],
+      "qa_refs": ["Q001"]
+    },
+    {
+      "id": "B01",
+      "layer": 1,
+      "status": "priority",
+      "title": "Ngân Sách Độ Sâu (Depth) & RingDim",
+      "short": "Trần cấp số nhân & kích thước đa thức trong OpenFHE",
+      "bridge_from_known": "Mỗi lần nhân đồng cấu trong CKKS sẽ tiêu hao 1 'bậc' (level) trong chuỗi mô-đun RNS. Hết bậc thì không nhân tiếp được nữa trừ khi làm mới bằng Bootstrapping.",
+      "core_idea": "Ở chuẩn 128-bit (HEStd_128_classic) với Scale/First = 38/48 và NumLargeDigits = 3: RingDim = 65536 (32,768 slot) chịu tối đa Depth = 30 ở chế độ IND-CPA chuẩn và Depth = 20 ở chế độ IND-CPA^D. Vượt ngưỡng này OpenFHE tự nhảy lên RingDim = 131072 (nặng gấp ~2.5× RAM & thời gian).",
+      "formula_html": "Slots = <span class='frac'><span class='num'>RingDim</span><span class='den'>2</span></span> = 32,768 &nbsp; (tại RingDim = 2<sup>16</sup> = 65,536, Depth ≤ 30)",
+      "formula_read": "Với bậc đa thức RingDim = 65,536, mỗi ciphertext chứa tối đa 32,768 số thực song song và hỗ trợ chuỗi nhân sâu tối đa 30 tầng.",
+      "experiments": ["EXP-002B", "EXP-005C (Depth=20 Ceiling)", "EXP-008 (RingDim=131072)"],
+      "suggested_questions": [
+        "Vì sao IND-CPA^D chỉ chịu tối đa Depth=20 ở RingDim=65536 trong khi IND-CPA chịu tới Depth=30?",
+        "Chi phí level của EvalChebyshevFunction bậc 5, 11, 15 trong FLEXIBLEAUTO là bao nhiêu?"
+      ],
+      "qa_refs": ["Q003"]
+    },
+    {
+      "id": "B02",
+      "layer": 1,
+      "status": "priority",
+      "title": "Block-SIMD Packing & Nhân Ma Trận BSGS",
+      "short": "Đóng gói khối N_BLK × m & giảm xoay từ O(N) xuống O(√N)",
+      "bridge_from_known": "Thay vì gửi 64 hay 512 ciphertext riêng lẻ cho từng mẫu nhiễu, ta xếp toàn bộ N_BLK đặc trưng × m mẫu vào DUY NHẤT 1 ciphertext duy nhất.",
+      "core_idea": "Mỗi đặc trưng j chiếm một khối m slot liên tiếp [j·m .. (j+1)·m − 1], với N_BLK = 64 (MIMIC, Adult) hoặc N_BLK = 32 (ECG, HELOC). Nhân ma trận trọng số W dùng thuật toán Baby-Step Giant-Step (BSGS 8×8 hoặc 4×8) chỉ cần 14 xoay (N_BLK=64) hoặc 10 xoay (N_BLK=32) cho cả m mẫu cùng lúc!",
+      "formula_html": "Batch = <em>N</em><sub>BLK</sub> × <em>m</em> ≤ 32,768; &nbsp;&nbsp; Rotations<sub>BSGS</sub> = (<em>B</em><sub>step</sub> − 1) + (<em>G</em><sub>step</sub> − 1) = <em>O</em>(<span class='sqrt'><span class='sqrt-body'><em>N</em><sub>BLK</sub></span></span>)",
+      "formula_read": "Tổng số slot dùng bằng số khối N_BLK nhân kích thước liên minh m; phép nhân ma trận BSGS chỉ tốn khoảng căn bậc hai của N_BLK phép xoay.",
+      "experiments": ["EXP-002B (Block-SIMD)", "EXP-007C (ECG N_BLK=32)", "EXP-011C (HELOC N_BLK=32)"],
+      "suggested_questions": [
+        "Vì sao ECG và HELOC (N_BLK=32) chạy nhanh hơn MIMIC và Adult (N_BLK=64)?",
+        "Hàm center_zero_depth trừ trung bình trên m mẫu mà không tốn multiplicative depth hoạt động thế nào?"
+      ],
+      "qa_refs": ["Q002", "Q005"]
+    },
+    {
+      "id": "B03",
+      "layer": 1,
+      "status": "priority",
+      "title": "Đa Thức Chebyshev & HE-Aware Bounded Training",
+      "short": "Thay mạng x² bùng nổ bằng SiLU/Sigmoid bị chặn miền",
+      "bridge_from_known": "CKKS chỉ cộng và nhân nên không tính trực tiếp được e^(−x) trong SiLU hay Sigmoid. Bản cũ dùng f(x) = x² khiến logit dễ bùng lên 68–201 và sai số lớn.",
+      "core_idea": "OpenFHE có hàm EvalChebyshevFunction xấp xỉ cực mịn SiLU, Sigmoid và cos/sin trên một đoạn [a, b] xác định. Khi huấn luyện, ta cộng thêm thành phần phạt điều chuẩn (bound regularization) ép pre-activation vào [-12, 12] và logit vào [-15, 15], giúp Chebyshev bậc (15,15) khớp nhãn tới 99.65% – 99.98%!",
+      "formula_html": "<em>ℒ</em> = <em>ℒ</em><sub>BCE</sub> + 0.08 · ∑ ReLU(|<em>z<sub>ℓ</sub></em>| − 3.5)<sup>2</sup> + 0.03 · ReLU(|<em>y</em>| − 5.5)<sup>2</sup>",
+      "formula_read": "Hàm mất mát cộng thêm lực phạt bình phương mỗi khi giá trị trước kích hoạt vượt 3.5 hoặc logit vượt 5.5, giúp miền Chebyshev hẹp và siêu chính xác.",
+      "experiments": ["EXP-002A (Bounded Training)", "EXP-007A (ECG vs x² MaxLogit=201)", "EXP-010A (Adult vs x² MaxLogit=68)"],
+      "suggested_questions": [
+        "Điều gì xảy ra nếu đầu vào thực tế lọt ra ngoài đoạn [safe_a, safe_b] của Chebyshev?",
+        "Tại sao mạng SiLU bị chặn miền vượt xa mạng x² cũ tới +0.020 AUROC trên ECG?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "B04",
+      "layer": 1,
+      "status": "priority",
+      "title": "Strictly No-BatchNorm DP-SGD & Mironov RDP",
+      "short": "Huấn luyện riêng tư chuẩn toán học (không BatchNorm, không SMOTE)",
+      "bridge_from_known": "Để bảo vệ dữ liệu bệnh nhân trong tập train khỏi bị lộ qua trọng số mô hình, ta phải áp DP ngay lúc huấn luyện chứ không chỉ thêm nhiễu lúc trả kết quả.",
+      "core_idea": "BatchNorm trộn trung bình/phương sai của nhiều người trong cùng batch → phá vỡ giả thiết độc lập từng cá nhân của DP! Tương tự, SMOTE trước khi chia tập gây rò rỉ dữ liệu. Crypto-HSIC v2 dùng mạng thuần Linear→SiLU, cắt chuẩn L2 gradient từng mẫu (torch.func.vmap, C=1.0), lấy mẫu Poisson, thêm nhiễu Gaussian và tính ε chặt bằng kế toán Mironov (2019) RDP (dùng pos_weight thay SMOTE trên ECG).",
+      "formula_html": "<em>g̃</em> = <span class='frac'><span class='num'>1</span><span class='den'><em>B</em></span></span> ( ∑<sub><em>i</em> ∈ ℬ</sub> clip<sub><em>C</em></sub>(∇<em>ℓ<sub>i</sub></em>) + <em>𝒩</em>(0, <em>z</em><sup>2</sup><em>C</em><sup>2</sup><em>I</em>) )",
+      "formula_read": "Gradient của từng bệnh nhân i được cắt độ dài tối đa C=1, cộng tổng rồi pha nhiễu Gaussian tỷ lệ z·C trước khi chia cho kích thước batch kỳ vọng B.",
+      "experiments": ["EXP-005A (MIMIC ε=5.08)", "EXP-007A (ECG ε=5.25)", "EXP-010A (Adult ε=3.86)", "EXP-011A (HELOC ε=5.22)"],
+      "suggested_questions": [
+        "Tại sao phải dùng pos_weight thay vì SMOTE khi kết hợp DP-SGD trên dữ liệu mất cân bằng như ECG?",
+        "Lấy mẫu Poisson (Poisson subsampling) khác gì so với shuffle batch thông thường trong kế toán RDP?"
+      ],
+      "qa_refs": ["Q001"]
+    },
+    {
+      "id": "C01",
+      "layer": 2,
+      "status": "priority",
+      "title": "Binary Coalition HSIC & Định Lý Exact RBF",
+      "short": "Khắc phục lỗi faithfulness của nhiễu Gaussian & tính nhân đặc trưng 0 sai số",
+      "bridge_from_known": "Bản cũ tạo nhiễu bằng cách cộng Gaussian đối xứng quanh x0 — cách này chỉ đo độ dốc cục bộ chứ không đo tác động 'có mặt hay vắng mặt đặc trưng' như SHAP.",
+      "core_idea": "Ta chuyển sang mặt nạ liên minh nhị phân B ∈ {0,1}^(m×d) (B[0]=1, giữ cố định đặc trưng nhân khẩu học không can thiệp như tuổi/giới tính): Z = B ⊙ x0 + (1−B) ⊙ baseline. Đột phá toán học: trên biến nhị phân b_k = 2B_k − 1 ∈ {−1, +1}, ma trận nhân RBF K_k tách chính xác tuyệt đối thành c0·11^T + c1·b_k b_k^T (không cần xấp xỉ phía đặc trưng!).",
+      "formula_html": "<em>K<sub>k</sub></em> = <em>c</em><sub>0</sub><strong>1</strong><strong>1</strong><sup>T</sup> + <em>c</em><sub>1</sub><em>b<sub>k</sub>b<sub>k</sub></em><sup>T</sup>, &nbsp;&nbsp; <em>c</em><sub>1</sub> = <span class='frac'><span class='num'>1 − <em>e</em><sup>−2/<em>σ</em><sub><em>z</em></sub><sup>2</sup></sup></span><span class='den'>2</span></span>",
+      "formula_read": "Vì khoảng cách bình phương giữa hai giá trị {−1, +1} chỉ nhận 0 hoặc 4, nhân RBF trên mặt nạ nhị phân có dạng hạng-1 chính xác tuyệt đối với hằng số c1.",
+      "experiments": ["EXP-004 (MIMIC Faithfulness)", "EXP-007B (ECG)", "EXP-010B (Adult)", "EXP-011B (HELOC)"],
+      "suggested_questions": [
+        "Tại sao cố định đặc trưng nhân khẩu học (tuổi, giới tính, chủng tộc) bằng 1 trong mặt nạ liên minh B?",
+        "Chứng minh ngắn gọn vì sao K_k = c0·11^T + c1·b_k b_k^T là chính xác 100%?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "C02",
+      "layer": 2,
+      "status": "priority",
+      "title": "Even-D Symmetric Gauss–Hermite QFF-RBF",
+      "short": "Xấp xỉ nhân RBF đầu ra độ phức tạp O(m), nhanh gấp 4×",
+      "bridge_from_known": "Tính ma trận nhân RBF L_p cỡ m×m trực tiếp tốn O(m²) và bất khả thi trên HE khi m=512. QFF (Quadrature Fourier Features) phân rã nhân RBF thành tổng cos/sin chỉ tốn O(m).",
+      "core_idea": "Dùng phép cầu phương Gauss–Hermite BẬC CHẴN (D=4; tuyệt đối tránh bậc lẻ vì nút ω=0 bị ma trận tâm H triệt tiêu vô ích!). Nhờ tính đối xứng chẵn/lẻ của cos/sin, chỉ cần tính D/2 = 2 nút dương với trọng số √(2w_r) → nhanh gấp 4× mà kết quả y hệt. Gộp √c1 / (m(m−1)) vào plaintext pt_b_norm cho ra đúng thang chuẩn hóa [0, 1] ở 0 độ sâu!",
+      "formula_html": "HSIC<sub>QFF</sub>(<em>k</em>) = ∑<sub><em>r</em>=1</sub><sup><em>D</em>/2</sup> [ (⟨<em>H</em>′<em>c<sub>r</sub></em>, <em>b̃<sub>k</sub></em>⟩)<sup>2</sup> + (⟨<em>H</em>′<em>s<sub>r</sub></em>, <em>b̃<sub>k</sub></em>⟩)<sup>2</sup> ], &nbsp; <em>b̃<sub>k</sub></em> = <span class='frac'><span class='num'><span class='sqrt'><span class='sqrt-body'><em>c</em><sub>1</sub></span></span></span><span class='den'><em>m</em>(<em>m</em>−1)</span></span><em>b<sub>k</sub></em>",
+      "formula_read": "Với D=4, ta chỉ cần 2 cặp hàm (cos, sin) của đầu ra p, trừ tâm 0-depth rồi nhân vô hướng Cipher×Plain với mặt nạ đã chuẩn hóa b̃_k và bình phương cộng lại.",
+      "experiments": ["EXP-001 (Parity Discovery)", "EXP-005B (Spearman 0.985)", "EXP-011C (Spearman 1.000)"],
+      "suggested_questions": [
+        "Vì sao dùng bậc lẻ (D=3, 5, 7) lại lãng phí nút ω=0 trong công thức HSIC?",
+        "Phép nhân vô hướng ⟨H'c_r, b̃_k⟩ là Cipher×Plain hay Cipher×Cipher và lợi thế là gì?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "C03",
+      "layer": 2,
+      "status": "priority",
+      "title": "1-Ct Upload + Single-Point Mask + 0-Depth Fused L1",
+      "short": "Client chỉ gửi 1 điểm duy nhất; Server tự sinh m liên minh ở 0 độ sâu",
+      "bridge_from_known": "Bạn từng hỏi: 'Có phải gửi 64 bản sao lên không, hay chỉ gửi 1 điểm rồi Server tự sinh 64–512 điểm?' — Đây chính là lời giải chuẩn nhất!",
+      "core_idea": "Client chỉ đặt x0[j] vào đúng vị trí j·m (1 ciphertext 32.5 MB, ~0.35s). Server nhân với pt_slot0_mask (chống Client xấu nhồi lén nhiều bệnh nhân), xoay nhân bản m lần (0 depth), rồi GỘP THẲNG mặt nạ B vào đường chéo BSGS của Layer 1 (W1 ⊙ B) và đẩy phần nền W1((1−B)baseline)+b1 vào bias plaintext → 0 depth phát sinh, không cần lộ baseline tập train cho Client, và giấu luôn ma trận B để chống Model Extraction!",
+      "formula_html": "<em>z</em><sub>1</sub> = BSGS(<em>W</em><sub>1</sub> ⊙ <em>B</em>) · Rep(<em>x</em><sub>0</sub> ⊙ <em>M</em><sub>0</sub>) + [<em>W</em><sub>1</sub>((1 − <em>B</em>)<em>x̄</em>) + <em>b</em><sub>1</sub>]",
+      "formula_read": "Đầu vào 1 điểm x0 sau khi lọc bởi mặt nạ slot-0 và nhân bản m lần sẽ đi thẳng vào tầng 1 đã gộp sẵn mặt nạ liên minh B mà không tốn thêm bất kỳ tầng nhân nào.",
+      "experiments": ["EXP-006B (1-Ct Upload)", "EXP-007C (0-Depth Fused L1)", "EXP-008 & EXP-012 (4 Datasets)"],
+      "suggested_questions": [
+        "Nếu bỏ bước Enforced Single-Point Masking (M0), Client độc hại có thể gian lận như thế nào?",
+        "Tại sao việc Server tự giữ mặt nạ B và baseline x̄ lại tăng thêm bảo mật?"
+      ],
+      "qa_refs": ["Q002", "Q004"]
+    },
+    {
+      "id": "C04",
+      "layer": 2,
+      "status": "priority",
+      "title": "Mở Rộng Multi-m O(1) (m = 32 → 512)",
+      "short": "Tăng 16× kích thước liên minh chỉ tốn +4.7 giây (+8.2%)",
+      "bridge_from_known": "Trong giải thích cổ điển (SHAP/LIME), tăng số mẫu lên 16× thì thời gian cũng tăng 16×. Với Block-SIMD trong CKKS, toàn bộ m=32..512 nằm gọn trong CÙNG 1 ciphertext!",
+      "core_idea": "Ở RingDim = 65536 (32,768 slot), với N_BLK=64 thì m=512 lấp đầy 100% slot SIMD. Do phép tính trên toàn ciphertext diễn ra song song, phần mạng nơ-ron + Sigmoid có độ trễ HẰNG SỐ O(1) (~45.0s trên MIMIC, ~42.1s trên Adult, ~36.5s trên ECG/HELOC) bất kể m=32 hay m=512! Kết quả: tăng m từ 32→512 nâng độ ổn định xếp hạng 2.3× – 3.4× mà chỉ chậm thêm +1.7s đến +4.7s.",
+      "formula_html": "<em>T</em><sub>NN</sub>(<em>m</em>) = <em>O</em>(1), &nbsp;&nbsp; <em>T</em><sub>total</sub>(<em>m</em>) = <em>T</em><sub>NN</sub> + <em>O</em>(log<sub>2</sub> <em>m</em>) &nbsp; (∀ <em>m</em> ≤ <span class='frac'><span class='num'>32,768</span><span class='den'><em>N</em><sub>BLK</sub></span></span>)",
+      "formula_read": "Thời gian chạy mạng nơ-ron không đổi theo m; tổng thời gian chỉ tăng rất nhẹ theo log2(m) ở vài phép xoay cộng tổng.",
+      "experiments": ["EXP-006A/B", "EXP-008 (m=32..512 Sweep)", "EXP-012A/B (N=10 m=64 vs m=512)"],
+      "suggested_questions": [
+        "Vì sao ở m=512 thì Sufficiency@5 và Stability cải thiện mạnh so với m=64?",
+        "Nếu muốn chạy m=1024 với N_BLK=64 thì cần thay đổi gì?"
+      ],
+      "qa_refs": ["Q004", "Q005"]
+    },
+    {
+      "id": "C05",
+      "layer": 2,
+      "status": "priority",
+      "title": "TRUE IND-CPA^D (Noise Flooding Decrypt)",
+      "short": "Phòng thủ tấn công trích xuất khóa bí mật Li–Micciancio (2021)",
+      "bridge_from_known": "Chuẩn IND-CPA thông thường đủ an toàn nếu chỉ mã hóa một chiều, nhưng trong CKKS, kết quả giải mã xấp xỉ chứa cả phần dư nhiễu RLWE phụ thuộc vào khóa bí mật sk!",
+      "core_idea": "Li & Micciancio (EUROCRYPT 2021) chứng minh kẻ tấn công có thể khôi phục khóa bí mật CKKS nếu thấy các kết quả giải mã lặp lại. OpenFHE giải quyết bằng chế độ NOISE_FLOODING_DECRYPT (IND-CPA^D): tự động cộng thêm lớp nhiễu flooding đủ lớn khi giải mã để xóa hoàn toàn dấu vết sk. Đánh đổi: ở RingDim=65536 trần depth giảm từ 30 xuống 20 (chạy gọn 23–34s), hoặc giữ đủ Depth=30 bằng cách nâng RingDim=131072 (133–148s, không suy hao độ chính xác).",
+      "formula_html": "<em>m̂</em> = Dec<sub><em>sk</em></sub>(<em>ct</em>) + <em>e</em><sub>flood</sub>, &nbsp;&nbsp; <em>σ</em><sub>flood</sub> ≥ 2<sup><em>λ</em><sub>stat</sub>/2</sup> · <em>B</em><sub>noise</sub> &nbsp; (<em>λ</em><sub>stat</sub> = 30 bit)",
+      "formula_read": "Khi giải mã IND-CPA^D, OpenFHE pha thêm nhiễu flooding lớn hơn gấp 2^(15) lần biên độ nhiễu mạch tính toán để che kín hoàn toàn khóa bí mật.",
+      "experiments": ["EXP-005C (MIMIC 65K)", "EXP-008 (MIMIC 131K 148s)", "EXP-012A/B (4 Datasets IND-CPA^D)"],
+      "suggested_questions": [
+        "Khi nào hệ thống thực tế BẮT BUỘC phải bật IND-CPA^D thay vì IND-CPA thường?",
+        "So sánh đánh đổi giữa IND-CPA^D gọn (Depth=20, 65K) và Full QFF IND-CPA^D (Depth=30, 131K)?"
+      ],
+      "qa_refs": ["Q003"]
+    },
+    {
+      "id": "C06",
+      "layer": 2,
+      "status": "research",
+      "title": "TRUE 2-Round Periodic Sparse Bootstrapping",
+      "short": "Làm mới ngân sách độ sâu cho mạng sâu ≥4 tầng ẩn ngay trong RingDim=65536",
+      "bridge_from_known": "Khi mạng sâu hơn (4 tầng ẩn SiLU + Sigmoid + QFF-RBF cần ~38 tầng nhân), ngân sách leveled 30 tầng sẽ cạn kiệt. Bootstrapping giống như 'sạc lại pin' cho ciphertext ngay trên Server mà không cần giải mã.",
+      "core_idea": "Hai khám phá kỹ thuật quan trọng trên OpenFHE v1.5.1: (1) Giữ FirstModSize − ScalingModSize ≤ 8 (46/54) để tránh lỗi Degree > correctionFactor; (2) Khai thác tính tuần hoàn chu kỳ M=64 của ct_y và ct_p để chạy Periodic Sparse Bottleneck Bootstrapping (SetSlots(64) → EvalBootstrap → SetSlots(4096)), nhanh gấp ~5× và chính xác gấp ~18× so với bootstrap toàn bộ 4096 slot! Thực tế trên Kaggle: 20.4s + 20.3s, tổng 102.77s, Spearman = 0.9859, Top-5 = 100%.",
+      "formula_html": "Level: 24 <span class='arrow'>→</span><sub>Boot #1 (20.4s)</sub> 15 <span class='arrow'>→</span><sub>Sig</sub> 19 <span class='arrow'>→</span><sub>Boot #2 (20.3s)</sub> 15 <span class='arrow'>→</span><sub>QFF+DP</sub> 23 / 26",
+      "formula_read": "Độ sâu thực tế được làm mới hai lần từ 24 về 15 và từ 19 về 15, cho phép chạy trọn ~38 tầng nhân ảo bên trong khung vật lý chỉ 26 tầng.",
+      "experiments": ["EXP-009 (Kaggle Deep 4-Hidden-Layer DP-SGD, Top-5=100%)"],
+      "suggested_questions": [
+        "Tại sao phải nhân gộp 1/y_scale vào lớp tuyến tính cuối (0 depth) trước khi gọi EvalBootstrap?",
+        "Vì sao Periodic Sparse Bootstrapping với slots=64 lại bảo toàn chính xác toàn bộ 4096 slot?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "D01",
+      "layer": 3,
+      "status": "research",
+      "title": "Kiểm Toán Bảo Mật 4 Lớp Thực Chứng",
+      "short": "MIA ≈ 0.50 · Inversion 97%→0% · IND-CPA^D · Model Extraction",
+      "bridge_from_known": "Để trả lời dứt khoát câu hỏi ban đầu của bạn: 'Như vậy an toàn chưa?' — ta không nói suông mà tấn công thực chứng trên đủ 4 mặt trận độc lập.",
+      "core_idea": "(1) Training Privacy: DP-SGD kéo MIA AUROC về 0.474–0.514 (tương đương tung đồng xu) trên cả 4 bộ; (2) Input Privacy: Plaintext Server bị lộ tới 70.7% tuổi (ECG), 97.0% giới tính/chủng tộc (Adult), 88.0% điểm tín dụng (HELOC) → OpenFHE đưa về 0.0%; (3) Key Privacy: Live IND-CPA^D; (4) Model IP: Xóa m−1 bản sao + Single-Point Mask + Server DP giảm mạnh Model Extraction (ECG Surrogate AUROC 0.960→0.714, MIMIC 98.7%→82.7%).",
+      "formula_html": "MIA ≈ 0.50 &nbsp;|&nbsp; Server Inversion: 71–97% → <strong>0.0%</strong> &nbsp;|&nbsp; Extraction: −4% đến −25%",
+      "formula_read": "Cả 4 lớp phòng thủ bổ trợ nhau: DP bảo vệ dữ liệu train & IP mô hình, còn HE 128-bit + IND-CPA^D bảo vệ tuyệt đối dữ liệu bệnh nhân và khóa bí mật.",
+      "experiments": ["EXP-005D (MIMIC)", "EXP-007B (ECG)", "EXP-010B (Adult)", "EXP-011B (HELOC)"],
+      "suggested_questions": [
+        "Nếu chỉ dùng HE mà bỏ DP-SGD thì tấn công nào vẫn thành công?",
+        "Vì sao trên Adult/HELOC điểm Extraction giảm ít hơn trên ECG khi Q tăng lên 300?"
+      ],
+      "qa_refs": ["Q001", "Q004"]
+    },
+    {
+      "id": "D02",
+      "layer": 3,
+      "status": "research",
+      "title": "Thực Chứng 4 Bộ Dữ Liệu Chuẩn Công Bố",
+      "short": "MIMIC-IV · Leipzig ECG · UCI Adult 48K · FICO HELOC 10K",
+      "bridge_from_known": "Chạy trên 4 lĩnh vực độc lập (ICU, tín hiệu tim mất cân bằng 3%, thu nhập nhân khẩu học, rủi ro tín dụng NeurIPS XAI) chứng minh phương pháp tổng quát, không bị lệ thuộc 1 bộ data.",
+      "core_idea": "Trên cả 4/4 bộ dữ liệu: DP-SGD đạt AUROC sát Non-DP (MIMIC 0.947, ECG 0.949, Adult 0.894, HELOC 0.803 — vượt cả Legacy x² Non-DP!), Chebyshev khớp nhãn 99.65%–99.98%. Về XAI Faithfulness (m=512): Crypto-HSIC v2 vượt LIME trên 4/4 bộ và vượt cả KernelSHAP (plaintext) trên 4/4 bộ về Insertion AUC@5 & 3/4 bộ về Sufficiency@5!",
+      "formula_html": "<em>ρ</em><sub>HE vs RBF</sub> ∈ [0.963, 0.996] &nbsp;|&nbsp; Top-5<sub>N=10</sub>: 84% – <strong>98%</strong> &nbsp;(100% trên mẫu bất thường)",
+      "formula_read": "Xếp hạng giải thích tính trên bản mã 128-bit gần như trùng khít hoàn toàn với bản rõ Exact RBF trên cả 4 bộ dữ liệu.",
+      "experiments": ["EXP-004..008 (MIMIC)", "EXP-007 (ECG)", "EXP-010 (Adult)", "EXP-011 (HELOC)", "EXP-012 (Kaggle N=10)"],
+      "suggested_questions": [
+        "Tại sao trên ECG N=10, độ tương quan Spearman trên nhịp bình thường thấp hơn nhịp bất thường?",
+        "Điểm mạnh nhất để nhấn mạnh trong phần Abstract/Introduction bài báo từ 4 bộ dữ liệu này là gì?"
+      ],
+      "qa_refs": []
+    },
+    {
+      "id": "D03",
+      "layer": 3,
+      "status": "research",
+      "title": "Phân Tích Độ Trễ & Băng Thông 1 Điểm Dữ Liệu",
+      "short": "Client ~0.5s · Server 51–62s (QFF) · 23–28s (IND-CPA^D)",
+      "bridge_from_known": "Khi triển khai thực tế, câu hỏi đầu tiên của reviewer là: 'Mỗi lần bệnh nhân gửi 1 hồ sơ thì mất bao lâu và nặng bao nhiêu MB?'",
+      "core_idea": "Trên cùng máy chủ Kaggle 4-Core CPU: Client chỉ mất ~0.35s mã hóa (gửi 1 ct = 32.5 MB) và ~0.21s giải mã (nhận 1 ct = 2.1 MB). Server tốn 51.5s–61.6s cho trọn gói NN+Sigmoid+Sym-QFF-RBF (cả m=64 lẫn m=512!), hoặc chỉ 22.9s–27.7s ở chế độ IND-CPA^D gọn. Mạng NN+Sigmoid chiếm ~70–75%, còn HSIC chỉ chiếm ~18%.",
+      "formula_html": "Client ≈ <strong>0.55s</strong> &nbsp;|&nbsp; Server<sub>QFF</sub> ≈ <strong>51–62s</strong> &nbsp;|&nbsp; Upload = 32.5 MB, Download = 2.1 MB",
+      "formula_read": "Trải nghiệm phía Client dưới 1 giây; toàn bộ gánh nặng tính toán tập trung tại Server trong khoảng dưới 1 phút trên CPU 4 nhân.",
+      "experiments": ["EXP-008 (MIMIC Kaggle)", "EXP-012A (ECG & HELOC N=10)", "EXP-012B (Adult N=10)"],
+      "suggested_questions": [
+        "Nếu triển khai lên server 32 CPU cores hoặc GPU HE, độ trễ 55 giây sẽ giảm về khoảng bao nhiêu?",
+        "Tại sao dung lượng Download (2.1 MB) lại nhỏ hơn Upload (32.5 MB) tới 15 lần?"
+      ],
+      "qa_refs": ["Q005"]
+    },
+    {
+      "id": "D04",
+      "layer": 3,
+      "status": "priority",
+      "title": "6 Cạm Bẫy Nghiên Cứu & Kỹ Thuật Đã Khắc Phục",
+      "short": "Checklist sống còn giúp bài báo & code không bị bác bỏ",
+      "bridge_from_known": "Trong quá trình nâng cấp từ bản TenSEAL cũ lên OpenFHE v1.5.1, ta đã phát hiện và sửa triệt để 6 lỗi nghiêm trọng mà người mới làm PP-XAI rất hay dính.",
+      "core_idea": "(1) Data Leakage (SMOTE & QuantileTransformer trước khi chia tập); (2) Sai thang DP (cộng nhiễu 1e-3 lên điểm HSIC chưa chuẩn hóa cỡ 60,000) & gọi nhầm DP là LWE; (3) BatchNorm phá hủy chứng minh DP-SGD; (4) Kaggle nâng lên Python 3.13 làm lỗi wheel OpenFHE 3.12 → bắt buộc pin Docker image SHA; (5) Rò rỉ RAM C++ singleton khi quét nhiều CryptoContext → phải gọi ClearEvalAutomorphismKeys/ClearEvalMultKeys/ReleaseAllContexts; (6) Bootstrapping FirstMod−ScaleMod > 8 gây lỗi Degree > correctionFactor.",
+      "formula_html": "FirstMod − ScaleMod ≤ 8 &nbsp;&nbsp;|&nbsp;&nbsp; Split <em>trước</em> Fit &nbsp;&nbsp;|&nbsp;&nbsp; ReleaseAllContexts()",
+      "formula_read": "Ba nguyên tắc vàng kỹ thuật: chênh lệch FirstMod và ScaleMod không quá 8 bit cho Bootstrapping, luôn chia tập trước khi fit scaler, và giải phóng cache khóa C++ sau mỗi vòng quét.",
+      "experiments": ["EXP-001", "EXP-005A", "EXP-008 v3", "EXP-009 v3"],
+      "suggested_questions": [
+        "Giải thích lại lỗi sai thang DP 60,000× ở bản code cũ và cách gộp 1/(m(m−1)) khắc phục nó?",
+        "Tại sao quên ReleaseAllContexts() lại gây crash OOM 30 GB RAM trên Kaggle?"
+      ],
+      "qa_refs": ["Q001"]
+    }
+  ],
+  "edges": [
+    { "from": "F01", "to": "B03", "relation": "requires", "note": "Thay ReLU/x² bằng SiLU/Sigmoid Chebyshev bị chặn miền" },
+    { "from": "F01", "to": "C01", "relation": "inspires", "note": "Ý tưởng bật/tắt đặc trưng của SHAP truyền cảm hứng cho Binary Coalition HSIC" },
+    { "from": "F02", "to": "C01", "relation": "generalizes", "note": "Nhân RBF trên mặt nạ nhị phân cho công thức hạng-1 chính xác" },
+    { "from": "F02", "to": "C02", "relation": "approximates", "note": "Phân rã nhân RBF đầu ra bằng Even-D Gauss-Hermite QFF" },
+    { "from": "F03", "to": "B01", "relation": "governs", "note": "Chuẩn 128-bit RLWE quyết định trần Depth và RingDim" },
+    { "from": "F03", "to": "B02", "relation": "enables", "note": "Khe SIMD của CKKS cho phép đóng gói Block-SIMD và BSGS" },
+    { "from": "F03", "to": "C05", "relation": "hardens", "note": "Bổ sung Noise Flooding để nâng IND-CPA lên IND-CPA^D" },
+    { "from": "F04", "to": "B04", "relation": "formalizes", "note": "Cụ thể hóa (ε,δ)-DP vào huấn luyện mạng không BatchNorm" },
+    { "from": "F04", "to": "D01", "relation": "protects", "note": "DP-SGD chặn MIA và Output DP làm suy yếu Model Extraction" },
+    { "from": "B01", "to": "C05", "relation": "constrains", "note": "IND-CPA^D giảm trần Depth ở RingDim=65536 từ 30 xuống 20" },
+    { "from": "B01", "to": "C06", "relation": "motivates", "note": "Mạng sâu vượt 30 tầng cần Bootstrapping để làm mới level" },
+    { "from": "B02", "to": "C03", "relation": "enables", "note": "BSGS cho phép gộp thẳng mặt nạ B vào đường chéo Layer 1 (0 depth)" },
+    { "from": "B02", "to": "C04", "relation": "enables", "note": "32,768 slot SIMD cho phép tăng m=32..512 trong 1 ciphertext" },
+    { "from": "B03", "to": "C06", "relation": "supports", "note": "Chặn miền logit giúp scale về [-1,1] chính xác trước EvalBootstrap" },
+    { "from": "B03", "to": "D02", "relation": "improves", "note": "Nâng AUROC và giữ độ khớp Chebyshev 99.65–99.98% trên 4 bộ" },
+    { "from": "B04", "to": "D01", "relation": "proves", "note": "Đưa MIA AUROC về ~0.50 trên cả 4 bộ dữ liệu" },
+    { "from": "B04", "to": "D04", "relation": "fixes", "note": "Khắc phục lỗi BatchNorm và SMOTE leakage trong DP" },
+    { "from": "C01", "to": "C02", "relation": "combines_with", "note": "Kết hợp Exact Binary K_k với Even-D QFF L_p thành công thức O(m)" },
+    { "from": "C01", "to": "D02", "relation": "drives", "note": "Giúp Crypto-HSIC v2 vượt LIME (4/4) và SHAP (InsAUC 4/4)" },
+    { "from": "C02", "to": "D03", "relation": "accelerates", "note": "Giảm thời gian phần HSIC xuống chỉ 9–12.7s" },
+    { "from": "C03", "to": "C04", "relation": "enables", "note": "Client chỉ gửi 1 ct nên upload luôn cố định 32.5 MB mọi m" },
+    { "from": "C03", "to": "D01", "relation": "defends", "note": "Enforced Single-Point Masking + ẩn B chặn batch-stuffing & extraction" },
+    { "from": "C04", "to": "D02", "relation": "stabilizes", "note": "m=512 tăng độ ổn định xếp hạng 2.3x–3.4x" },
+    { "from": "C04", "to": "D03", "relation": "bounds", "note": "Giữ tổng độ trễ chỉ tăng +1.7s..+4.7s khi tăng 8x–16x m" },
+    { "from": "C05", "to": "D01", "relation": "completes", "note": "Hoàn thiện Lớp 3 (chống giải mã oracle trích xuất khóa)" },
+    { "from": "C06", "to": "D04", "relation": "documents", "note": "Phát hiện quy tắc FirstMod−ScaleMod ≤ 8 & Periodic Sparse slots=64" },
+    { "from": "D04", "to": "D03", "relation": "stabilizes", "note": "Giải phóng cache C++ giúp chạy sạch RingDim=131072 trên 30 GB RAM" }
+  ],
+  "learning_path": [
+    {
+      "step": 1,
+      "title": "Nắm 4 trụ cột nền tảng",
+      "nodes": ["F01", "F02", "F03", "F04"],
+      "goal": "Hiểu vì sao bài toán PP-XAI cần kết hợp đồng thời MLP, HSIC, CKKS 128-bit và Differential Privacy."
+    },
+    {
+      "step": 2,
+      "title": "Làm chủ động cơ OpenFHE",
+      "nodes": ["B01", "B02", "B03"],
+      "goal": "Hiểu ngân sách Depth/RingDim, đóng gói Block-SIMD BSGS và xấp xỉ Chebyshev bị chặn miền."
+    },
+    {
+      "step": 3,
+      "title": "Chuẩn hóa DP-SGD & tránh bẫy",
+      "nodes": ["B04", "D04"],
+      "goal": "Biết rõ vì sao bỏ BatchNorm/SMOTE và tránh 6 lỗi chí mạng khi chạy thực nghiệm HE + DP."
+    },
+    {
+      "step": 4,
+      "title": "3 đột phá Crypto-HSIC v2",
+      "nodes": ["C01", "C02", "C03", "C04"],
+      "goal": "Nắm chắc Binary Coalition Exact RBF, Even-D Sym-QFF, 1-Ct Fused Expand và mở rộng Multi-m O(1)."
+    },
+    {
+      "step": 5,
+      "title": "Phòng thủ sâu: IND-CPA^D & Bootstrapping",
+      "nodes": ["C05", "C06"],
+      "goal": "Hiểu Noise Flooding chống tấn công khóa Li–Micciancio và 2-Round Periodic Sparse Bootstrapping."
+    },
+    {
+      "step": 6,
+      "title": "Tổng hợp thực chứng 4 bộ dữ liệu",
+      "nodes": ["D01", "D02", "D03"],
+      "goal": "Thuộc lòng số liệu bảo mật 4 lớp, độ trung thực XAI và độ trễ 1 điểm dữ liệu để viết báo/bảo vệ."
+    }
+  ]
+}

@@ -1,0 +1,453 @@
+{
+  "hardware": {
+    "cpu_cores": 4,
+    "platform": "Kaggle CPU Node (30 GB RAM)"
+  },
+  "runs": [
+    {
+      "dataset": "ecg",
+      "epsilon": 5.25,
+      "m": 64,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 21.24,
+      "offline_preencode_sec": 3.78,
+      "timings": {
+        "enc": {
+          "mean": 0.3719,
+          "std": 0.0288
+        },
+        "exp": {
+          "mean": 3.2185,
+          "std": 0.2103
+        },
+        "nn": {
+          "mean": 38.3749,
+          "std": 0.2867
+        },
+        "hsic": {
+          "mean": 10.6649,
+          "std": 0.1048
+        },
+        "pack": {
+          "mean": 0.2996,
+          "std": 0.003
+        },
+        "dec": {
+          "mean": 0.2137,
+          "std": 0.0027
+        },
+        "total": {
+          "mean": 53.1435,
+          "std": 0.495
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0179,
+          "std": 0.0025
+        },
+        "rho_clean": {
+          "mean": 0.851,
+          "std": 0.2244
+        },
+        "tau_clean": {
+          "mean": 0.7712,
+          "std": 0.2433
+        },
+        "top5_clean": {
+          "mean": 0.82,
+          "std": 0.1887
+        },
+        "mae_clean": {
+          "mean": 0.0006,
+          "std": 0.0009
+        },
+        "rho_dp": {
+          "mean": 0.4813,
+          "std": 0.413
+        },
+        "top5_dp": {
+          "mean": 0.6,
+          "std": 0.3098
+        }
+      }
+    },
+    {
+      "dataset": "ecg",
+      "epsilon": 5.25,
+      "m": 512,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 24.67,
+      "offline_preencode_sec": 3.87,
+      "timings": {
+        "enc": {
+          "mean": 0.3687,
+          "std": 0.0031
+        },
+        "exp": {
+          "mean": 4.7308,
+          "std": 0.1239
+        },
+        "nn": {
+          "mean": 36.5409,
+          "std": 0.2312
+        },
+        "hsic": {
+          "mean": 12.6815,
+          "std": 0.0804
+        },
+        "pack": {
+          "mean": 0.3096,
+          "std": 0.0036
+        },
+        "dec": {
+          "mean": 0.2335,
+          "std": 0.0022
+        },
+        "total": {
+          "mean": 54.8652,
+          "std": 0.3617
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.018,
+          "std": 0.0024
+        },
+        "rho_clean": {
+          "mean": 0.8423,
+          "std": 0.2972
+        },
+        "tau_clean": {
+          "mean": 0.7725,
+          "std": 0.2888
+        },
+        "top5_clean": {
+          "mean": 0.84,
+          "std": 0.2939
+        },
+        "mae_clean": {
+          "mean": 0.0004,
+          "std": 0.0006
+        },
+        "rho_dp": {
+          "mean": 0.3874,
+          "std": 0.4311
+        },
+        "top5_dp": {
+          "mean": 0.6,
+          "std": 0.2828
+        }
+      }
+    },
+    {
+      "dataset": "ecg",
+      "epsilon": 5.25,
+      "m": 64,
+      "n_samples": 5,
+      "ind_cpad": true,
+      "ring_dim": 65536,
+      "depth": 20,
+      "final_level": 18,
+      "upload_mb": 22.02,
+      "download_mb": 3.15,
+      "offline_setup_sec": 14.69,
+      "offline_preencode_sec": 1.98,
+      "timings": {
+        "enc": {
+          "mean": 0.2531,
+          "std": 0.0027
+        },
+        "exp": {
+          "mean": 2.1536,
+          "std": 0.0354
+        },
+        "nn": {
+          "mean": 18.6239,
+          "std": 0.0673
+        },
+        "hsic": {
+          "mean": 1.2816,
+          "std": 0.0354
+        },
+        "pack": {
+          "mean": 0.2222,
+          "std": 0.0016
+        },
+        "dec": {
+          "mean": 0.4065,
+          "std": 0.0055
+        },
+        "total": {
+          "mean": 22.941,
+          "std": 0.0871
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0935,
+          "std": 0.0462
+        },
+        "rho_clean": {
+          "mean": 0.6879,
+          "std": 0.1488
+        },
+        "tau_clean": {
+          "mean": 0.5346,
+          "std": 0.1508
+        },
+        "top5_clean": {
+          "mean": 0.68,
+          "std": 0.098
+        },
+        "mae_clean": {
+          "mean": 0.0009,
+          "std": 0.0007
+        },
+        "rho_dp": {
+          "mean": 0.5133,
+          "std": 0.3305
+        },
+        "top5_dp": {
+          "mean": 0.52,
+          "std": 0.204
+        }
+      }
+    },
+    {
+      "dataset": "heloc",
+      "epsilon": 5.22,
+      "m": 64,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 20.54,
+      "offline_preencode_sec": 2.85,
+      "timings": {
+        "enc": {
+          "mean": 0.3672,
+          "std": 0.0255
+        },
+        "exp": {
+          "mean": 3.175,
+          "std": 0.1401
+        },
+        "nn": {
+          "mean": 36.7793,
+          "std": 0.2174
+        },
+        "hsic": {
+          "mean": 10.6385,
+          "std": 0.0908
+        },
+        "pack": {
+          "mean": 0.2975,
+          "std": 0.0022
+        },
+        "dec": {
+          "mean": 0.2144,
+          "std": 0.0032
+        },
+        "total": {
+          "mean": 51.4718,
+          "std": 0.2907
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0075,
+          "std": 0.001
+        },
+        "rho_clean": {
+          "mean": 0.9964,
+          "std": 0.0028
+        },
+        "tau_clean": {
+          "mean": 0.9771,
+          "std": 0.016
+        },
+        "top5_clean": {
+          "mean": 0.98,
+          "std": 0.06
+        },
+        "mae_clean": {
+          "mean": 0.0002,
+          "std": 0.0001
+        },
+        "rho_dp": {
+          "mean": 0.9671,
+          "std": 0.0204
+        },
+        "top5_dp": {
+          "mean": 0.96,
+          "std": 0.08
+        }
+      }
+    },
+    {
+      "dataset": "heloc",
+      "epsilon": 5.22,
+      "m": 512,
+      "n_samples": 10,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 24.61,
+      "offline_preencode_sec": 3.85,
+      "timings": {
+        "enc": {
+          "mean": 0.3743,
+          "std": 0.0071
+        },
+        "exp": {
+          "mean": 4.6948,
+          "std": 0.0415
+        },
+        "nn": {
+          "mean": 36.0193,
+          "std": 0.2028
+        },
+        "hsic": {
+          "mean": 12.6885,
+          "std": 0.1153
+        },
+        "pack": {
+          "mean": 0.3116,
+          "std": 0.006
+        },
+        "dec": {
+          "mean": 0.2366,
+          "std": 0.0023
+        },
+        "total": {
+          "mean": 54.3251,
+          "std": 0.2364
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0075,
+          "std": 0.0016
+        },
+        "rho_clean": {
+          "mean": 0.9963,
+          "std": 0.0027
+        },
+        "tau_clean": {
+          "mean": 0.9755,
+          "std": 0.0139
+        },
+        "top5_clean": {
+          "mean": 0.98,
+          "std": 0.06
+        },
+        "mae_clean": {
+          "mean": 0.0001,
+          "std": 0.0001
+        },
+        "rho_dp": {
+          "mean": 0.9143,
+          "std": 0.0389
+        },
+        "top5_dp": {
+          "mean": 0.96,
+          "std": 0.08
+        }
+      }
+    },
+    {
+      "dataset": "heloc",
+      "epsilon": 5.22,
+      "m": 64,
+      "n_samples": 5,
+      "ind_cpad": true,
+      "ring_dim": 65536,
+      "depth": 20,
+      "final_level": 18,
+      "upload_mb": 22.02,
+      "download_mb": 3.15,
+      "offline_setup_sec": 14.93,
+      "offline_preencode_sec": 2.0,
+      "timings": {
+        "enc": {
+          "mean": 0.2553,
+          "std": 0.0016
+        },
+        "exp": {
+          "mean": 2.1675,
+          "std": 0.0516
+        },
+        "nn": {
+          "mean": 18.7364,
+          "std": 0.0297
+        },
+        "hsic": {
+          "mean": 1.2737,
+          "std": 0.0143
+        },
+        "pack": {
+          "mean": 0.2229,
+          "std": 0.0026
+        },
+        "dec": {
+          "mean": 0.4069,
+          "std": 0.0021
+        },
+        "total": {
+          "mean": 23.0628,
+          "std": 0.0727
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.1464,
+          "std": 0.0302
+        },
+        "rho_clean": {
+          "mean": 0.8968,
+          "std": 0.0414
+        },
+        "tau_clean": {
+          "mean": 0.7534,
+          "std": 0.0462
+        },
+        "top5_clean": {
+          "mean": 0.88,
+          "std": 0.098
+        },
+        "mae_clean": {
+          "mean": 0.0035,
+          "std": 0.0006
+        },
+        "rho_dp": {
+          "mean": 0.898,
+          "std": 0.0397
+        },
+        "top5_dp": {
+          "mean": 0.88,
+          "std": 0.098
+        }
+      }
+    }
+  ],
+  "total_script_sec": 2511.3
+}

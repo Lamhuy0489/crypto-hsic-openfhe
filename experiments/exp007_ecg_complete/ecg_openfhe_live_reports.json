@@ -1,0 +1,131 @@
+{
+  "experiment": "EXP-007C_ecg_openfhe_128bit",
+  "runs": [
+    {
+      "mode": "ECG_1ct_QFF_m64",
+      "m": 64,
+      "ind_cpad": false,
+      "enforced_single_point_mask": true,
+      "ring_dim": 65536,
+      "depth": 30,
+      "hsic_level": 28,
+      "upload_cts": 1,
+      "upload_mb": 32.51,
+      "download_cts": 1,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 27.92,
+        "offline_preencode": 11.24,
+        "client_encrypt_1ct": 1.47,
+        "server_expand": 4.85,
+        "server_nn_sigmoid": 43.65,
+        "server_hsic": 9.49,
+        "server_pack_dp": 0.39,
+        "client_decrypt": 0.08,
+        "online_total_1_beat": 59.92
+      },
+      "fidelity": {
+        "prob_rmse": 0.019238178431458808,
+        "p0_exact": 0.8570025378447409,
+        "p0_he": 0.8494002580496167,
+        "p0_he_dp": 0.9335795602978685,
+        "clean_spearman_vs_rbf": 0.9938080495356036,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0015955374376501572,
+        "dp_spearman_vs_rbf": 0.9896800825593396,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "pre_rr",
+        "power_hf",
+        "std",
+        "p2p",
+        "hjorth_mob"
+      ]
+    },
+    {
+      "mode": "ECG_1ct_QFF_m512",
+      "m": 512,
+      "ind_cpad": false,
+      "enforced_single_point_mask": true,
+      "ring_dim": 65536,
+      "depth": 30,
+      "hsic_level": 28,
+      "upload_cts": 1,
+      "upload_mb": 32.51,
+      "download_cts": 1,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 31.85,
+        "offline_preencode": 35.06,
+        "client_encrypt_1ct": 20.12,
+        "server_expand": 15.85,
+        "server_nn_sigmoid": 43.04,
+        "server_hsic": 11.55,
+        "server_pack_dp": 0.5,
+        "client_decrypt": 0.09,
+        "online_total_1_beat": 91.16
+      },
+      "fidelity": {
+        "prob_rmse": 0.01932408729375864,
+        "p0_exact": 0.8570025378447409,
+        "p0_he": 0.8493993634924948,
+        "p0_he_dp": 0.8908574528647294,
+        "clean_spearman_vs_rbf": 0.9958720330237358,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0008850684328254833,
+        "dp_spearman_vs_rbf": 0.9649122807017543,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "pre_rr",
+        "power_hf",
+        "power_lf",
+        "p2p",
+        "std"
+      ]
+    },
+    {
+      "mode": "ECG_1ct_INDCPAD",
+      "m": 64,
+      "ind_cpad": true,
+      "enforced_single_point_mask": false,
+      "ring_dim": 65536,
+      "depth": 20,
+      "hsic_level": 19,
+      "upload_cts": 1,
+      "upload_mb": 22.02,
+      "download_cts": 2,
+      "download_mb": 5.25,
+      "timings_sec": {
+        "offline_setup": 13.99,
+        "offline_preencode": 5.23,
+        "client_encrypt_1ct": 0.63,
+        "server_expand": 5.48,
+        "server_nn_sigmoid": 25.61,
+        "server_hsic": 0.95,
+        "server_pack_dp": 0.13,
+        "client_decrypt": 0.26,
+        "online_total_1_beat": 33.05
+      },
+      "fidelity": {
+        "prob_rmse": 0.027704980700926404,
+        "p0_exact": 0.8570025378447409,
+        "p0_he": 0.827461300697041,
+        "p0_he_dp": 0.9116406111736828,
+        "clean_spearman_vs_rbf": 0.977296181630547,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0011906868336638158,
+        "dp_spearman_vs_rbf": 0.9731682146542827,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "pre_rr",
+        "power_hf",
+        "std",
+        "p2p",
+        "hjorth_mob"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "experiment": "EXP-011C_heloc_openfhe_128bit",
+  "runs": [
+    {
+      "mode": "HELOC_1ct_QFF_m64",
+      "m": 64,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 21.24,
+        "offline_preencode": 9.34,
+        "client_encrypt_1ct": 0.98,
+        "server_expand": 4.46,
+        "server_nn_sigmoid": 39.44,
+        "server_hsic": 9.5,
+        "server_pack_dp": 0.27,
+        "client_decrypt": 0.18,
+        "online_total": 54.84
+      },
+      "fidelity": {
+        "prob_rmse": 0.007971569133750639,
+        "clean_spearman_vs_rbf": 1.0,
+        "clean_kendall": 1.0,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 9.397850922155239e-05,
+        "dp_spearman_vs_rbf": 0.9871541501976285,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "AverageMInFile",
+        "NumInqLast6M",
+        "NetFractionInstallBurden",
+        "MSinceMostRecentDelq",
+        "ExternalRiskEstimate"
+      ]
+    },
+    {
+      "mode": "HELOC_1ct_QFF_m512",
+      "m": 512,
+      "ind_cpad": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "timings_sec": {
+        "offline_setup": 19.73,
+        "offline_preencode": 5.14,
+        "client_encrypt_1ct": 1.23,
+        "server_expand": 6.19,
+        "server_nn_sigmoid": 36.24,
+        "server_hsic": 11.14,
+        "server_pack_dp": 0.29,
+        "client_decrypt": 0.2,
+        "online_total": 55.29
+      },
+      "fidelity": {
+        "prob_rmse": 0.0067045280937517975,
+        "clean_spearman_vs_rbf": 0.991106719367589,
+        "clean_kendall": 0.9446640316205535,
+        "clean_top5_overlap": 0.8,
+        "clean_scale_mae": 7.074120423350339e-05,
+        "dp_spearman_vs_rbf": 0.9397233201581027,
+        "dp_top5_overlap": 0.8
+      },
+      "top5_features": [
+        "AverageMInFile",
+        "NumInqLast6M",
+        "MSinceMostRecentDelq",
+        "NumInqLast6Mexcl7days",
+        "PercentInstallTrades"
+      ]
+    },
+    {
+      "mode": "HELOC_1ct_INDCPAD",
+      "m": 64,
+      "ind_cpad": true,
+      "ring_dim": 65536,
+      "depth": 20,
+      "final_level": 18,
+      "upload_mb": 22.02,
+      "download_mb": 3.15,
+      "timings_sec": {
+        "offline_setup": 10.95,
+        "offline_preencode": 1.88,
+        "client_encrypt_1ct": 0.23,
+        "server_expand": 2.16,
+        "server_nn_sigmoid": 18.04,
+        "server_hsic": 1.16,
+        "server_pack_dp": 0.22,
+        "client_decrypt": 0.34,
+        "online_total": 22.15
+      },
+      "fidelity": {
+        "prob_rmse": 0.14069372721010362,
+        "clean_spearman_vs_rbf": 0.9308300395256918,
+        "clean_kendall": 0.8023715415019763,
+        "clean_top5_overlap": 1.0,
+        "clean_scale_mae": 0.0039178157913894755,
+        "dp_spearman_vs_rbf": 0.874505928853755,
+        "dp_top5_overlap": 1.0
+      },
+      "top5_features": [
+        "AverageMInFile",
+        "NumInqLast6M",
+        "NetFractionInstallBurden",
+        "MSinceMostRecentDelq",
+        "ExternalRiskEstimate"
+      ]
+    }
+  ]
+}

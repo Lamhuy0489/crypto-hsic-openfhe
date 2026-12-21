@@ -1,0 +1,607 @@
+{
+  "experiment": "EXP-001_mimic_arch_search",
+  "dataset": "/home/antigravity/hsic-he-research/data/mimic_icu_mortality_cfe_12671.csv",
+  "seeds": [
+    42,
+    102,
+    202,
+    302,
+    402
+  ],
+  "split": "70/15/15 stratified, leak-free (fit-on-train-only, no SMOTE)",
+  "clip_val": 4.5,
+  "aggregate": {
+    "A1_SquareMLP_Legacy": {
+      "test_auroc_mean": 0.9524020102558508,
+      "test_auroc_std": 0.004241611488327204,
+      "test_f1_mean": 0.8593008605138621,
+      "test_f1_std": 0.005273581548370815,
+      "test_acc_mean": 0.8839558127301419,
+      "cheb7_prob_rmse_mean": 0.28827764446041365,
+      "cheb15_prob_rmse_mean": 0.28827764446041365,
+      "cheb15_auroc_mean": 0.9523189315003726,
+      "cheb15_agree_mean": 0.753603366649132,
+      "max_bn_fold_err": 4.307876571374436e-05,
+      "time_sec": 24.12
+    },
+    "A2_DeepSiLU_BN_Small": {
+      "test_auroc_mean": 0.9623024748604369,
+      "test_auroc_std": 0.004079528205009981,
+      "test_f1_mean": 0.8730688397345702,
+      "test_f1_std": 0.004973737084238551,
+      "test_acc_mean": 0.8944765912677537,
+      "cheb7_prob_rmse_mean": 0.4120186893823252,
+      "cheb15_prob_rmse_mean": 0.06088293397900997,
+      "cheb15_auroc_mean": 0.9608379702871274,
+      "cheb15_agree_mean": 0.9782219884271436,
+      "max_bn_fold_err": 4.471196803024213e-06,
+      "time_sec": 32.53
+    },
+    "A3_DeepSiLU_BN_Med": {
+      "test_auroc_mean": 0.9623838488534904,
+      "test_auroc_std": 0.004045761015388288,
+      "test_f1_mean": 0.8728856850513746,
+      "test_f1_std": 0.005072078680494429,
+      "test_acc_mean": 0.8947922146238823,
+      "cheb7_prob_rmse_mean": 0.5140850199156114,
+      "cheb15_prob_rmse_mean": 0.07022576119162767,
+      "cheb15_auroc_mean": 0.9608979779244631,
+      "cheb15_agree_mean": 0.9752761704366124,
+      "max_bn_fold_err": 3.34194724871395e-06,
+      "time_sec": 32.68
+    },
+    "A4_ResNetTab_SiLU_BN": {
+      "test_auroc_mean": 0.9612864364555488,
+      "test_auroc_std": 0.004032662242754244,
+      "test_f1_mean": 0.8699049203758047,
+      "test_f1_std": 0.009449088869485677,
+      "test_acc_mean": 0.893740136770121,
+      "cheb7_prob_rmse_mean": 0.48215865648717704,
+      "cheb15_prob_rmse_mean": 0.058452499463363186,
+      "cheb15_auroc_mean": 0.9602358481988617,
+      "cheb15_agree_mean": 0.9769594950026301,
+      "max_bn_fold_err": 3.646095287024309e-06,
+      "time_sec": 35.37
+    },
+    "A5_DeepGELU_BN_Small": {
+      "test_auroc_mean": 0.9617801356536285,
+      "test_auroc_std": 0.004012314226633369,
+      "test_f1_mean": 0.8742046878464776,
+      "test_f1_std": 0.004743293743762906,
+      "test_acc_mean": 0.8957390846922673,
+      "cheb7_prob_rmse_mean": 0.47011442316780866,
+      "cheb15_prob_rmse_mean": 0.07917089621519935,
+      "cheb15_auroc_mean": 0.9590013729020057,
+      "cheb15_agree_mean": 0.961388742766965,
+      "max_bn_fold_err": 3.4993788187165364e-06,
+      "time_sec": 25.5
+    }
+  },
+  "winner_arch": "A3_DeepSiLU_BN_Med",
+  "canonical_checkpoint": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/best_checkpoint.pt",
+  "hsic_preview": {
+    "n_patients": 30,
+    "m": 64,
+    "vs_exact_rbf_gold": {
+      "linear": {
+        "spearman_mean": 0.6075171886936593,
+        "kendall_mean": 0.44598930481283433,
+        "top5_overlap_mean": 0.6266666666666668
+      },
+      "poly2": {
+        "spearman_mean": 0.6135676088617265,
+        "kendall_mean": 0.45121806298276895,
+        "top5_overlap_mean": 0.4666666666666666
+      },
+      "qff_rbf": {
+        "spearman_mean": 0.8617366946778713,
+        "kendall_mean": 0.6951871657754012,
+        "top5_overlap_mean": 0.68
+      }
+    },
+    "qff_rbf_on_cheb15_spearman_mean": 0.7605805958747134
+  },
+  "all_runs": [
+    {
+      "arch": "A1_SquareMLP_Legacy",
+      "seed": 42,
+      "val_auroc": 0.948336606477188,
+      "test_exact": {
+        "auroc": 0.950638604004146,
+        "auprc": 0.937856322998417,
+        "acc": 0.8811152025249869,
+        "f1": 0.8596273291925466,
+        "brier": 0.08718319982290268
+      },
+      "fold_max_err": 2.4589955884835035e-05,
+      "cheb7_auroc": 0.9505584801702035,
+      "cheb7_rmse": 0.3193291885833286,
+      "cheb7_agree": 0.6154655444502893,
+      "cheb15_auroc": 0.9505584801702035,
+      "cheb15_rmse": 0.3193291885833286,
+      "cheb15_agree": 0.6154655444502893,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A1_SquareMLP_Legacy_seed42.pt"
+    },
+    {
+      "arch": "A1_SquareMLP_Legacy",
+      "seed": 102,
+      "val_auroc": 0.9504925626897969,
+      "test_exact": {
+        "auroc": 0.9481536286436456,
+        "auprc": 0.9334220832325232,
+        "acc": 0.8784850078905839,
+        "f1": 0.8523961661341853,
+        "brier": 0.08769597858190536
+      },
+      "fold_max_err": 2.1169548283239692e-05,
+      "cheb7_auroc": 0.9481081683123305,
+      "cheb7_rmse": 0.32063850194558585,
+      "cheb7_agree": 0.742766964755392,
+      "cheb15_auroc": 0.9481081683123305,
+      "cheb15_rmse": 0.32063850194558585,
+      "cheb15_agree": 0.742766964755392,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A1_SquareMLP_Legacy_seed102.pt"
+    },
+    {
+      "arch": "A1_SquareMLP_Legacy",
+      "seed": 202,
+      "val_auroc": 0.9406356263524449,
+      "test_exact": {
+        "auroc": 0.9518336424635863,
+        "auprc": 0.9453179595570526,
+        "acc": 0.8837453971593898,
+        "f1": 0.8589661774090619,
+        "brier": 0.08278011530637741
+      },
+      "fold_max_err": 4.307876571374436e-05,
+      "cheb7_auroc": 0.9518336424635864,
+      "cheb7_rmse": 0.2218963968871266,
+      "cheb7_agree": 0.8279852709100474,
+      "cheb15_auroc": 0.9518336424635864,
+      "cheb15_rmse": 0.2218963968871266,
+      "cheb15_agree": 0.8279852709100474,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A1_SquareMLP_Legacy_seed202.pt"
+    },
+    {
+      "arch": "A1_SquareMLP_Legacy",
+      "seed": 302,
+      "val_auroc": 0.9527996745040279,
+      "test_exact": {
+        "auroc": 0.9508534040696088,
+        "auprc": 0.9374707478646871,
+        "acc": 0.8837453971593898,
+        "f1": 0.856957928802589,
+        "brier": 0.08512955158948898
+      },
+      "fold_max_err": 2.9415302392976628e-05,
+      "cheb7_auroc": 0.9507994199261725,
+      "cheb7_rmse": 0.2193982402153546,
+      "cheb7_agree": 0.9968437664387164,
+      "cheb15_auroc": 0.9507994199261725,
+      "cheb15_rmse": 0.2193982402153546,
+      "cheb15_agree": 0.9968437664387164,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A1_SquareMLP_Legacy_seed302.pt"
+    },
+    {
+      "arch": "A1_SquareMLP_Legacy",
+      "seed": 402,
+      "val_auroc": 0.9458192406306257,
+      "test_exact": {
+        "auroc": 0.960530772098267,
+        "auprc": 0.9485346628784727,
+        "acc": 0.8926880589163598,
+        "f1": 0.8685567010309279,
+        "brier": 0.07785958051681519
+      },
+      "fold_max_err": 2.7427421656511797e-05,
+      "cheb7_auroc": 0.9602949466295709,
+      "cheb7_rmse": 0.3601258946706728,
+      "cheb7_agree": 0.5849552866912151,
+      "cheb15_auroc": 0.9602949466295709,
+      "cheb15_rmse": 0.3601258946706728,
+      "cheb15_agree": 0.5849552866912151,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A1_SquareMLP_Legacy_seed402.pt"
+    },
+    {
+      "arch": "A2_DeepSiLU_BN_Small",
+      "seed": 42,
+      "val_auroc": 0.9613121215427418,
+      "test_exact": {
+        "auroc": 0.9589595493971961,
+        "auprc": 0.9500097597828209,
+        "acc": 0.893740136770121,
+        "f1": 0.8718274111675127,
+        "brier": 0.0778789147734642
+      },
+      "fold_max_err": 2.8404718666052986e-06,
+      "cheb7_auroc": 0.9318481443092758,
+      "cheb7_rmse": 0.3872815554940123,
+      "cheb7_agree": 0.65176223040505,
+      "cheb15_auroc": 0.9570411234157075,
+      "cheb15_rmse": 0.044436357136885346,
+      "cheb15_agree": 0.98211467648606,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A2_DeepSiLU_BN_Small_seed42.pt"
+    },
+    {
+      "arch": "A2_DeepSiLU_BN_Small",
+      "seed": 102,
+      "val_auroc": 0.9599971814594586,
+      "test_exact": {
+        "auroc": 0.957178640917935,
+        "auprc": 0.9459350618352338,
+        "acc": 0.8874276696475539,
+        "f1": 0.8652392947103275,
+        "brier": 0.07968253642320633
+      },
+      "fold_max_err": 4.044856261486984e-06,
+      "cheb7_auroc": 0.9304604676958884,
+      "cheb7_rmse": 0.5262954359127079,
+      "cheb7_agree": 0.4687006838506049,
+      "cheb15_auroc": 0.9570388503991417,
+      "cheb15_rmse": 0.09605695804662527,
+      "cheb15_agree": 0.97317201472909,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A2_DeepSiLU_BN_Small_seed102.pt"
+    },
+    {
+      "arch": "A2_DeepSiLU_BN_Small",
+      "seed": 202,
+      "val_auroc": 0.9530951666575747,
+      "test_exact": {
+        "auroc": 0.9637021984616223,
+        "auprc": 0.9553396814028814,
+        "acc": 0.8926880589163598,
+        "f1": 0.8713745271122321,
+        "brier": 0.07411962002515793
+      },
+      "fold_max_err": 4.471196803024213e-06,
+      "cheb7_auroc": 0.9524143981961342,
+      "cheb7_rmse": 0.23824653494388456,
+      "cheb7_agree": 0.8342977380326144,
+      "cheb15_auroc": 0.9614916898514355,
+      "cheb15_rmse": 0.0488012006559227,
+      "cheb15_agree": 0.9768542872172541,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A2_DeepSiLU_BN_Small_seed202.pt"
+    },
+    {
+      "arch": "A2_DeepSiLU_BN_Small",
+      "seed": 302,
+      "val_auroc": 0.9595709908533813,
+      "test_exact": {
+        "auroc": 0.9627657156365356,
+        "auprc": 0.9532472006342187,
+        "acc": 0.8990005260389269,
+        "f1": 0.8783269961977186,
+        "brier": 0.07325387001037598
+      },
+      "fold_max_err": 2.9067995512832567e-06,
+      "cheb7_auroc": 0.9151880693906497,
+      "cheb7_rmse": 0.46645793838800786,
+      "cheb7_agree": 0.5728563913729616,
+      "cheb15_auroc": 0.9604142799992725,
+      "cheb15_rmse": 0.06217251728624278,
+      "cheb15_agree": 0.9763282482903735,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A2_DeepSiLU_BN_Small_seed302.pt"
+    },
+    {
+      "arch": "A2_DeepSiLU_BN_Small",
+      "seed": 402,
+      "val_auroc": 0.9568354154165075,
+      "test_exact": {
+        "auroc": 0.9689062698888948,
+        "auprc": 0.9588746283997664,
+        "acc": 0.8995265649658075,
+        "f1": 0.8785759694850604,
+        "brier": 0.06872651726007462
+      },
+      "fold_max_err": 2.043124814221642e-06,
+      "cheb7_auroc": 0.9328391795319405,
+      "cheb7_rmse": 0.44181198217301354,
+      "cheb7_agree": 0.5912677538137823,
+      "cheb15_auroc": 0.9682039077700798,
+      "cheb15_rmse": 0.052947636769373724,
+      "cheb15_agree": 0.9826407154129405,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A2_DeepSiLU_BN_Small_seed402.pt"
+    },
+    {
+      "arch": "A3_DeepSiLU_BN_Med",
+      "seed": 42,
+      "val_auroc": 0.9610654992453584,
+      "test_exact": {
+        "auroc": 0.9608586547378757,
+        "auprc": 0.9519792639448716,
+        "acc": 0.8953182535507628,
+        "f1": 0.8749214330609679,
+        "brier": 0.07599612325429916
+      },
+      "fold_max_err": 2.56103075280123e-06,
+      "cheb7_auroc": 0.8823554816067499,
+      "cheb7_rmse": 0.6061391139244529,
+      "cheb7_agree": 0.4224092582851131,
+      "cheb15_auroc": 0.9600346862327934,
+      "cheb15_rmse": 0.08767407104285785,
+      "cheb15_agree": 0.9495002630194634,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A3_DeepSiLU_BN_Med_seed42.pt"
+    },
+    {
+      "arch": "A3_DeepSiLU_BN_Med",
+      "seed": 102,
+      "val_auroc": 0.9602767624970451,
+      "test_exact": {
+        "auroc": 0.9559398468896042,
+        "auprc": 0.944441741778494,
+        "acc": 0.8874276696475539,
+        "f1": 0.8635204081632653,
+        "brier": 0.08152105659246445
+      },
+      "fold_max_err": 2.6152306755733434e-06,
+      "cheb7_auroc": 0.8779049151710218,
+      "cheb7_rmse": 0.5809719162183582,
+      "cheb7_agree": 0.44345081536033665,
+      "cheb15_auroc": 0.9551999799974542,
+      "cheb15_rmse": 0.09694250320524977,
+      "cheb15_agree": 0.979484481851657,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A3_DeepSiLU_BN_Med_seed102.pt"
+    },
+    {
+      "arch": "A3_DeepSiLU_BN_Med",
+      "seed": 202,
+      "val_auroc": 0.953964595493972,
+      "test_exact": {
+        "auroc": 0.9655785736366447,
+        "auprc": 0.9579108334163982,
+        "acc": 0.8953182535507628,
+        "f1": 0.8718609143593046,
+        "brier": 0.0716957151889801
+      },
+      "fold_max_err": 2.661691189231874e-06,
+      "cheb7_auroc": 0.937001072863819,
+      "cheb7_rmse": 0.33726678678731487,
+      "cheb7_agree": 0.7422409258285113,
+      "cheb15_auroc": 0.9646750495517612,
+      "cheb15_rmse": 0.06248254998788759,
+      "cheb15_agree": 0.9668595476065229,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A3_DeepSiLU_BN_Med_seed202.pt"
+    },
+    {
+      "arch": "A3_DeepSiLU_BN_Med",
+      "seed": 302,
+      "val_auroc": 0.9595471241794411,
+      "test_exact": {
+        "auroc": 0.9619087883912498,
+        "auprc": 0.9524881676825667,
+        "acc": 0.8968963703314046,
+        "f1": 0.8764186633039092,
+        "brier": 0.07429081946611404
+      },
+      "fold_max_err": 2.7828595712264814e-06,
+      "cheb7_auroc": 0.9223798938046659,
+      "cheb7_rmse": 0.4176240830184802,
+      "cheb7_agree": 0.6112572330352446,
+      "cheb15_auroc": 0.9584572127361664,
+      "cheb15_rmse": 0.05269118267309411,
+      "cheb15_agree": 0.9926354550236718,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A3_DeepSiLU_BN_Med_seed302.pt"
+    },
+    {
+      "arch": "A3_DeepSiLU_BN_Med",
+      "seed": 402,
+      "val_auroc": 0.9568814440019638,
+      "test_exact": {
+        "auroc": 0.9676333806120779,
+        "auprc": 0.9579406389758278,
+        "acc": 0.8990005260389269,
+        "f1": 0.8777070063694268,
+        "brier": 0.07098512351512909
+      },
+      "fold_max_err": 3.34194724871395e-06,
+      "cheb7_auroc": 0.7754714236357355,
+      "cheb7_rmse": 0.628423199629451,
+      "cheb7_agree": 0.4229352972119937,
+      "cheb15_auroc": 0.9661229611041406,
+      "cheb15_rmse": 0.051338499049048976,
+      "cheb15_agree": 0.9879011046817464,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A3_DeepSiLU_BN_Med_seed402.pt"
+    },
+    {
+      "arch": "A4_ResNetTab_SiLU_BN",
+      "seed": 42,
+      "val_auroc": 0.9604165530158383,
+      "test_exact": {
+        "auroc": 0.9598369337915734,
+        "auprc": 0.9506808221215204,
+        "acc": 0.8942661756970016,
+        "f1": 0.8702388637830859,
+        "brier": 0.07740448415279388
+      },
+      "fold_max_err": 2.3121088794653133e-06,
+      "cheb7_auroc": 0.8889551852053897,
+      "cheb7_rmse": 0.552676686412238,
+      "cheb7_agree": 0.4844818516570226,
+      "cheb15_auroc": 0.958487898459804,
+      "cheb15_rmse": 0.0720298427445883,
+      "cheb15_agree": 0.9626512361914782,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A4_ResNetTab_SiLU_BN_seed42.pt"
+    },
+    {
+      "arch": "A4_ResNetTab_SiLU_BN",
+      "seed": 102,
+      "val_auroc": 0.9593232320477151,
+      "test_exact": {
+        "auroc": 0.9551715672903826,
+        "auprc": 0.9428098629104754,
+        "acc": 0.8811152025249869,
+        "f1": 0.8528645833333334,
+        "brier": 0.08330761641263962
+      },
+      "fold_max_err": 3.646095287024309e-06,
+      "cheb7_auroc": 0.9249552215736548,
+      "cheb7_rmse": 0.5599278294156983,
+      "cheb7_agree": 0.43240399789584427,
+      "cheb15_auroc": 0.9544771607295474,
+      "cheb15_rmse": 0.07003507504019395,
+      "cheb15_agree": 0.9658074697527617,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A4_ResNetTab_SiLU_BN_seed102.pt"
+    },
+    {
+      "arch": "A4_ResNetTab_SiLU_BN",
+      "seed": 202,
+      "val_auroc": 0.95254736966523,
+      "test_exact": {
+        "auroc": 0.9625645536704671,
+        "auprc": 0.9542756829627514,
+        "acc": 0.8942661756970016,
+        "f1": 0.8699029126213592,
+        "brier": 0.07445860654115677
+      },
+      "fold_max_err": 1.9353480977812865e-06,
+      "cheb7_auroc": 0.9452748531631299,
+      "cheb7_rmse": 0.4342132707760225,
+      "cheb7_agree": 0.5644397685428721,
+      "cheb15_auroc": 0.9621235884567125,
+      "cheb15_rmse": 0.04736900230145291,
+      "cheb15_agree": 0.9889531825355077,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A4_ResNetTab_SiLU_BN_seed202.pt"
+    },
+    {
+      "arch": "A4_ResNetTab_SiLU_BN",
+      "seed": 302,
+      "val_auroc": 0.958985689087702,
+      "test_exact": {
+        "auroc": 0.9612337024712236,
+        "auprc": 0.950694190501107,
+        "acc": 0.9016307206733298,
+        "f1": 0.8811188811188811,
+        "brier": 0.07534827291965485
+      },
+      "fold_max_err": 3.0405453141924e-06,
+      "cheb7_auroc": 0.9428665921117232,
+      "cheb7_rmse": 0.3543407081176593,
+      "cheb7_agree": 0.7017359284587059,
+      "cheb15_auroc": 0.9589902351208336,
+      "cheb15_rmse": 0.04712223516626393,
+      "cheb15_agree": 0.9763282482903735,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A4_ResNetTab_SiLU_BN_seed302.pt"
+    },
+    {
+      "arch": "A4_ResNetTab_SiLU_BN",
+      "seed": 402,
+      "val_auroc": 0.9557136817413124,
+      "test_exact": {
+        "auroc": 0.9676254250540977,
+        "auprc": 0.9570083134570047,
+        "acc": 0.8974224092582851,
+        "f1": 0.8753993610223643,
+        "brier": 0.07080730050802231
+      },
+      "fold_max_err": 2.333781068841745e-06,
+      "cheb7_auroc": 0.946975069554307,
+      "cheb7_rmse": 0.5096347877142671,
+      "cheb7_agree": 0.46764860599684377,
+      "cheb15_auroc": 0.9671003582274107,
+      "cheb15_rmse": 0.055706342064316836,
+      "cheb15_agree": 0.99105733824303,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A4_ResNetTab_SiLU_BN_seed402.pt"
+    },
+    {
+      "arch": "A5_DeepGELU_BN_Small",
+      "seed": 42,
+      "val_auroc": 0.9611700580073828,
+      "test_exact": {
+        "auroc": 0.9586038223046569,
+        "auprc": 0.9489596785776758,
+        "acc": 0.8926880589163598,
+        "f1": 0.8685567010309279,
+        "brier": 0.07799483835697174
+      },
+      "fold_max_err": 2.8574142341142306e-06,
+      "cheb7_auroc": 0.9273373429345553,
+      "cheb7_rmse": 0.3810272231301787,
+      "cheb7_agree": 0.6628090478695423,
+      "cheb15_auroc": 0.9576821140872475,
+      "cheb15_rmse": 0.05166673646801234,
+      "cheb15_agree": 0.9810625986322988,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A5_DeepGELU_BN_Small_seed42.pt"
+    },
+    {
+      "arch": "A5_DeepGELU_BN_Small",
+      "seed": 102,
+      "val_auroc": 0.9592027621697308,
+      "test_exact": {
+        "auroc": 0.9568240503336788,
+        "auprc": 0.9461578855697668,
+        "acc": 0.8916359810625987,
+        "f1": 0.8696202531645569,
+        "brier": 0.07968105375766754
+      },
+      "fold_max_err": 2.7040077537066054e-06,
+      "cheb7_auroc": 0.9376977524412198,
+      "cheb7_rmse": 0.4965529437335409,
+      "cheb7_agree": 0.5270910047343503,
+      "cheb15_auroc": 0.9553045387594785,
+      "cheb15_rmse": 0.06694683561768736,
+      "cheb15_agree": 0.9684376643871646,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A5_DeepGELU_BN_Small_seed102.pt"
+    },
+    {
+      "arch": "A5_DeepGELU_BN_Small",
+      "seed": 202,
+      "val_auroc": 0.9530690269670685,
+      "test_exact": {
+        "auroc": 0.9639317731347626,
+        "auprc": 0.9552188052765535,
+        "acc": 0.8942661756970016,
+        "f1": 0.8738229755178908,
+        "brier": 0.07408668100833893
+      },
+      "fold_max_err": 3.4993788187165364e-06,
+      "cheb7_auroc": 0.8978472260105832,
+      "cheb7_rmse": 0.48154003202965684,
+      "cheb7_agree": 0.5602314571278275,
+      "cheb15_auroc": 0.9619667503136763,
+      "cheb15_rmse": 0.04621294823592644,
+      "cheb15_agree": 0.98211467648606,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A5_DeepGELU_BN_Small_seed202.pt"
+    },
+    {
+      "arch": "A5_DeepGELU_BN_Small",
+      "seed": 302,
+      "val_auroc": 0.9588640827014348,
+      "test_exact": {
+        "auroc": 0.961355308857491,
+        "auprc": 0.9514485340356423,
+        "acc": 0.8995265649658075,
+        "f1": 0.8782664117272148,
+        "brier": 0.07494374364614487
+      },
+      "fold_max_err": 2.3352063749371155e-06,
+      "cheb7_auroc": 0.9234470750822832,
+      "cheb7_rmse": 0.4071660586960014,
+      "cheb7_agree": 0.6543924250394529,
+      "cheb15_auroc": 0.9554727419853436,
+      "cheb15_rmse": 0.09251110583889015,
+      "cheb15_agree": 0.9647553918990005,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A5_DeepGELU_BN_Small_seed302.pt"
+    },
+    {
+      "arch": "A5_DeepGELU_BN_Small",
+      "seed": 402,
+      "val_auroc": 0.9557409579401014,
+      "test_exact": {
+        "auroc": 0.9681857236375538,
+        "auprc": 0.9581954685979458,
+        "acc": 0.9005786428195687,
+        "f1": 0.8807570977917981,
+        "brier": 0.06973149627447128
+      },
+      "fold_max_err": 2.2789706566328505e-06,
+      "cheb7_auroc": 0.9086349626316076,
+      "cheb7_rmse": 0.5842858582496655,
+      "cheb7_agree": 0.4266175697001578,
+      "cheb15_auroc": 0.9645807193642828,
+      "cheb15_rmse": 0.1385168549154804,
+      "cheb15_agree": 0.9105733824302998,
+      "ckpt_path": "/home/antigravity/hsic-he-research/experiments/exp001_mimic_arch_search/checkpoints/A5_DeepGELU_BN_Small_seed402.pt"
+    }
+  ],
+  "total_time_sec": 151.15
+}

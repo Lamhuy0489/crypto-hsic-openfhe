@@ -1,0 +1,560 @@
+{
+  "hardware": {
+    "cpu_cores": 4,
+    "platform": "Kaggle CPU Node (30 GB RAM)"
+  },
+  "dp_sgd_mimic": {
+    "epsilon": 5.08,
+    "delta": 1e-05,
+    "test_auroc": 0.9442
+  },
+  "ind_cpad_qff_ring131072": {
+    "m": 64,
+    "n_patients": 1,
+    "ind_cpad_noise_flooding": true,
+    "ring_dim": 131072,
+    "depth": 30,
+    "final_level": 29,
+    "upload_mb": 65.02,
+    "download_mb": 4.2,
+    "offline_setup_sec": 32.06,
+    "offline_preencode_sec": 13.33,
+    "timings": {
+      "enc": {
+        "mean": 0.8399,
+        "std": 0.0
+      },
+      "exp": {
+        "mean": 7.9993,
+        "std": 0.0
+      },
+      "inf": {
+        "mean": 111.4124,
+        "std": 0.0
+      },
+      "hsic": {
+        "mean": 26.6045,
+        "std": 0.0
+      },
+      "pack": {
+        "mean": 0.6499,
+        "std": 0.0
+      },
+      "dec": {
+        "mean": 0.6792,
+        "std": 0.0
+      },
+      "total": {
+        "mean": 148.1853,
+        "std": 0.0
+      }
+    },
+    "fidelity": {
+      "rmse": {
+        "mean": 0.0186,
+        "std": 0.0
+      },
+      "rho_clean": {
+        "mean": 0.985,
+        "std": 0.0
+      },
+      "tau_clean": {
+        "mean": 0.918,
+        "std": 0.0
+      },
+      "top5_clean": {
+        "mean": 0.8,
+        "std": 0.0
+      },
+      "mae_clean": {
+        "mean": 0.0003,
+        "std": 0.0
+      },
+      "rho_dp": {
+        "mean": 0.9209,
+        "std": 0.0
+      }
+    }
+  },
+  "multi_m_sweep_N1": [
+    {
+      "m": 32,
+      "n_patients": 1,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 15.59,
+      "offline_preencode_sec": 4.9,
+      "timings": {
+        "enc": {
+          "mean": 0.305,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 2.6648,
+          "std": 0.0
+        },
+        "inf": {
+          "mean": 44.9932,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 8.5791,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.2666,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.1713,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 56.9801,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0157,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.9878,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.9287,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0004,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.9679,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "m": 64,
+      "n_patients": 1,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 16.66,
+      "offline_preencode_sec": 5.32,
+      "timings": {
+        "enc": {
+          "mean": 0.307,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 3.17,
+          "std": 0.0
+        },
+        "inf": {
+          "mean": 45.0899,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 9.2288,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.2659,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.1731,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 58.2347,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0186,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.985,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.918,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0003,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.9209,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "m": 128,
+      "n_patients": 1,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 17.92,
+      "offline_preencode_sec": 6.14,
+      "timings": {
+        "enc": {
+          "mean": 0.3103,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 3.7246,
+          "std": 0.0
+        },
+        "inf": {
+          "mean": 44.9733,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 9.7497,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.275,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.1795,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 59.2123,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0189,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.9896,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.9323,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0002,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.7901,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "m": 256,
+      "n_patients": 1,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 18.82,
+      "offline_preencode_sec": 7.87,
+      "timings": {
+        "enc": {
+          "mean": 0.3207,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 4.1704,
+          "std": 0.0
+        },
+        "inf": {
+          "mean": 45.0083,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 10.4164,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.2781,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.1903,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 60.3841,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0203,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.9722,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.8824,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0002,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.695,
+          "std": 0.0
+        }
+      }
+    },
+    {
+      "m": 512,
+      "n_patients": 1,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 19.95,
+      "offline_preencode_sec": 11.37,
+      "timings": {
+        "enc": {
+          "mean": 0.3446,
+          "std": 0.0
+        },
+        "exp": {
+          "mean": 4.7724,
+          "std": 0.0
+        },
+        "inf": {
+          "mean": 44.9243,
+          "std": 0.0
+        },
+        "hsic": {
+          "mean": 11.0831,
+          "std": 0.0
+        },
+        "pack": {
+          "mean": 0.3012,
+          "std": 0.0
+        },
+        "dec": {
+          "mean": 0.2143,
+          "std": 0.0
+        },
+        "total": {
+          "mean": 61.64,
+          "std": 0.0
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0211,
+          "std": 0.0
+        },
+        "rho_clean": {
+          "mean": 0.9905,
+          "std": 0.0
+        },
+        "tau_clean": {
+          "mean": 0.9501,
+          "std": 0.0
+        },
+        "top5_clean": {
+          "mean": 0.8,
+          "std": 0.0
+        },
+        "mae_clean": {
+          "mean": 0.0002,
+          "std": 0.0
+        },
+        "rho_dp": {
+          "mean": 0.7986,
+          "std": 0.0
+        }
+      }
+    }
+  ],
+  "multi_patient_N5": [
+    {
+      "m": 64,
+      "n_patients": 5,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 16.71,
+      "offline_preencode_sec": 5.36,
+      "timings": {
+        "enc": {
+          "mean": 0.3069,
+          "std": 0.0019
+        },
+        "exp": {
+          "mean": 3.1652,
+          "std": 0.0276
+        },
+        "inf": {
+          "mean": 45.0258,
+          "std": 0.1356
+        },
+        "hsic": {
+          "mean": 9.2264,
+          "std": 0.0203
+        },
+        "pack": {
+          "mean": 0.266,
+          "std": 0.0007
+        },
+        "dec": {
+          "mean": 0.1804,
+          "std": 0.0047
+        },
+        "total": {
+          "mean": 58.1707,
+          "std": 0.1508
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.031,
+          "std": 0.0131
+        },
+        "rho_clean": {
+          "mean": 0.9631,
+          "std": 0.0173
+        },
+        "tau_clean": {
+          "mean": 0.8617,
+          "std": 0.0451
+        },
+        "top5_clean": {
+          "mean": 0.84,
+          "std": 0.08
+        },
+        "mae_clean": {
+          "mean": 0.0003,
+          "std": 0.0002
+        },
+        "rho_dp": {
+          "mean": 0.6919,
+          "std": 0.3324
+        }
+      }
+    },
+    {
+      "m": 256,
+      "n_patients": 5,
+      "ind_cpad_noise_flooding": false,
+      "ring_dim": 65536,
+      "depth": 30,
+      "final_level": 29,
+      "upload_mb": 32.51,
+      "download_mb": 2.1,
+      "offline_setup_sec": 19.0,
+      "offline_preencode_sec": 7.99,
+      "timings": {
+        "enc": {
+          "mean": 0.3458,
+          "std": 0.0096
+        },
+        "exp": {
+          "mean": 4.2228,
+          "std": 0.044
+        },
+        "inf": {
+          "mean": 45.2767,
+          "std": 0.1187
+        },
+        "hsic": {
+          "mean": 10.5873,
+          "std": 0.1499
+        },
+        "pack": {
+          "mean": 0.2867,
+          "std": 0.0053
+        },
+        "dec": {
+          "mean": 0.2,
+          "std": 0.0044
+        },
+        "total": {
+          "mean": 60.9193,
+          "std": 0.2535
+        }
+      },
+      "fidelity": {
+        "rmse": {
+          "mean": 0.0325,
+          "std": 0.0152
+        },
+        "rho_clean": {
+          "mean": 0.9692,
+          "std": 0.0162
+        },
+        "tau_clean": {
+          "mean": 0.8766,
+          "std": 0.0441
+        },
+        "top5_clean": {
+          "mean": 0.92,
+          "std": 0.098
+        },
+        "mae_clean": {
+          "mean": 0.0002,
+          "std": 0.0001
+        },
+        "rho_dp": {
+          "mean": 0.6458,
+          "std": 0.3066
+        }
+      }
+    }
+  ],
+  "total_script_sec": 1280.4
+}

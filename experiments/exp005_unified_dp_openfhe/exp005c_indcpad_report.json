@@ -1,0 +1,55 @@
+{
+  "mode": "coalition_indcpad",
+  "ind_cpad_noise_flooding": true,
+  "dp_sgd_train": {
+    "enabled": true,
+    "noise_multiplier": 1.35,
+    "clip_norm": 1.0,
+    "batch_size": 256,
+    "n_train": 8869,
+    "total_steps": 1360,
+    "delta": 1e-05,
+    "epsilon_total_conservative": 5.077610676437057,
+    "epsilon_at_best_step": 5.077610676437057
+  },
+  "crypto_params": {
+    "security_level": "HEStd_128_classic",
+    "ring_dim": 65536,
+    "depth": 20,
+    "infer_level": 17,
+    "hsic_level": 19,
+    "upload_cts": 2,
+    "download_cts": 2,
+    "dp_sigma_p": 0.05,
+    "dp_sigma_hsic": 0.0003
+  },
+  "fidelity": {
+    "prob_rmse_64": 0.03868450264892539,
+    "p0_exact": 0.017066868171600698,
+    "p0_he": 0.024533933006786555,
+    "p0_he_dp": 0.08542019237940086,
+    "clean_spearman_vs_rbf": 0.952635599694423,
+    "clean_kendall_vs_rbf": 0.8288770053475937,
+    "clean_top5_overlap": 0.8,
+    "clean_abs_scale_mae_vs_rbf": 0.00030960495430606614,
+    "dp_spearman_vs_rbf": 0.8789915966386553,
+    "dp_top5_overlap": 0.8
+  },
+  "timings_sec": {
+    "offline_setup": 22.32,
+    "offline_preencode": 13.55,
+    "online_encrypt_2cts": 1.37,
+    "online_server_nn_sigmoid": 31.23,
+    "online_server_hsic": 0.94,
+    "online_pack_dp": 0.12,
+    "online_decrypt": 0.26,
+    "online_total_1_patient": 33.92
+  },
+  "top5_features": [
+    "Creatinine_Max",
+    "WBC_Mean",
+    "Hemoglobin_Max",
+    "Glucose_Mean",
+    "SysBP_Mean"
+  ]
+}

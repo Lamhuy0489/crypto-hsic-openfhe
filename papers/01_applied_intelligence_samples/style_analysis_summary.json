@@ -1,0 +1,160 @@
+[
+  {
+    "file": "apin_2023_privacy_beta_liouville_PMC9838479.xml",
+    "doi": "10.1007/s10489-022-04378-3",
+    "title": "Cross-collection latent Beta-Liouville allocation model training with privacy protection and applications",
+    "abstract_words": 205,
+    "keywords": [
+      "Cross-collection model",
+      "Beta-Liouville prior",
+      "Topic correlation",
+      "Comparative text mining",
+      "Image classification",
+      "Differential privacy"
+    ],
+    "top_sections": [
+      "Introduction",
+      "Related works and background",
+      "The model",
+      "Experimental results",
+      "Conclusion"
+    ],
+    "back_matter": [
+      "Acknowledgements",
+      "Declarations",
+      "Conflict of Interests",
+      "References"
+    ],
+    "n_figs": 12,
+    "n_tabs": 9,
+    "n_refs": 57
+  },
+  {
+    "file": "apin_2025_pretopomd_clustering.pdf",
+    "arxiv": "2512.03071v1",
+    "doi": "10.1007/s10489-025-06770-1",
+    "pages": 33,
+    "abstract_words": 138,
+    "headings": [
+      "3 LI-PARAD Laboratory EA 7432, Versailles University, 55 Avenue de",
+      "1 Introduction",
+      "2 Literature review",
+      "3 Theory of Pretopology",
+      "4 Results and Discussions",
+      "5 Conclusion"
+    ],
+    "declarations": [
+      "Funding",
+      "Conflict of interest",
+      "Competing interests",
+      "Data availability",
+      "Code availability"
+    ],
+    "n_figs": 20,
+    "n_tabs": 7,
+    "n_refs_est": 36
+  },
+  {
+    "file": "apin_2024_xai_cognitive_decline.pdf",
+    "arxiv": "2411.02036v1",
+    "doi": "10.1007/s10489-024-05808-0",
+    "pages": 32,
+    "abstract_words": 200,
+    "headings": [
+      "1 Information Technologies Group, atlanTTic, University of Vigo,",
+      "1 Introduction",
+      "2 Related work",
+      "3 Methodology",
+      "4 Evaluation and discussion",
+      "5 Conclusions",
+      "6 Declarations"
+    ],
+    "declarations": [
+      "Funding",
+      "Competing interests",
+      "Data availability"
+    ],
+    "n_figs": 6,
+    "n_tabs": 7,
+    "n_refs_est": 0
+  },
+  {
+    "file": "apin_2024_xai_feature_boosting.pdf",
+    "arxiv": "2406.01624v2",
+    "doi": "10.1007/s10489-024-05536-5",
+    "pages": 36,
+    "abstract_words": 254,
+    "headings": [
+      "2 Concordia Institute for Information Systems Engineering, Concordia",
+      "1 Introduction",
+      "2 Background",
+      "3 Proposed Framework",
+      "4 Experiments and results",
+      "5 Discussion",
+      "6 Conclusion",
+      "7 Declarations"
+    ],
+    "declarations": [
+      "Funding",
+      "Competing interests",
+      "Data availability",
+      "Code availability",
+      "Ethical"
+    ],
+    "n_figs": 14,
+    "n_tabs": 10,
+    "n_refs_est": 57
+  },
+  {
+    "file": "apin_2024_privacy_fairness_trees.pdf",
+    "arxiv": "2312.08413v1",
+    "doi": "10.1007/s10489-024-05953-6",
+    "pages": 52,
+    "abstract_words": 209,
+    "headings": [
+      "2 Responsible AI Team, Dutch Central Government Audit Service, Korte",
+      "1 Introduction",
+      "2 Preliminaries",
+      "3 Related Work",
+      "4 Proposed Method",
+      "5 Evaluation"
+    ],
+    "declarations": [
+      "Funding",
+      "Conflict of interest",
+      "Competing interests",
+      "Code availability"
+    ],
+    "n_figs": 2,
+    "n_tabs": 12,
+    "n_refs_est": 46
+  },
+  {
+    "file": "apin_2025_personalized_fl_sgd.pdf",
+    "arxiv": "2202.09848v2",
+    "doi": "10.1007/s10489-025-06989-y",
+    "pages": 26,
+    "abstract_words": 229,
+    "headings": [],
+    "declarations": [
+      "Data availability"
+    ],
+    "n_figs": 12,
+    "n_tabs": 7,
+    "n_refs_est": 51
+  },
+  {
+    "file": "apin_2023_dataset_ip_protection.pdf",
+    "arxiv": "2109.07921v1",
+    "doi": "10.1007/s10489-022-03926-1",
+    "pages": 8,
+    "abstract_words": 0,
+    "headings": [
+      "2. David,"
+    ],
+    "declarations": [],
+    "n_figs": 4,
+    "n_tabs": 1,
+    "n_refs_est": 0
+  }
+]
