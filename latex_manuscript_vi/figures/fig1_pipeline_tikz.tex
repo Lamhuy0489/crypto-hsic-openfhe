@@ -41,8 +41,8 @@
 
 \node[qwhite=q1slate, text width=4.8cm, minimum height=1.12cm, right=9mm of off1] (off2) {%
     \textbf{HE-Aware Pre-Encoding}\\[1pt]
-    \footnotesize $|z_h|{\le}3.5,\; |y|{\le}5.5$\\[2.5pt]
-    \footnotesize Fused $\widetilde{\text{Diag}}_r = W_1 \odot \tilde{B}$
+    \footnotesize $|z^{(\ell)}|{\le}3.5,\; |y|{\le}5.5$\\[2.5pt]
+    \footnotesize Fused $\widetilde{\text{Diag}}_{g,s} = W_1 \odot \tilde{B}$
 };
 
 \begin{pgfonlayer}{background}
@@ -61,7 +61,7 @@
 
 \node[qbox=q1teal, text width=4.8cm, minimum height=1.18cm, right=9mm of cli1] (cli2) {%
     \textbf{(6) IND-CPA$^{\text{D}}$ Decryption}\\
-    \footnotesize Noise Flooding $\mapsto (\hat{p}_0,\, \widehat{\text{HSIC}}_{1..d})$
+    \footnotesize Noise Flooding $\mapsto (p_0,\, \widehat{\text{HSIC}}_{1..d})$
 };
 
 \begin{pgfonlayer}{background}
@@ -73,12 +73,12 @@
 % ==================== ROW 3–5: HONEST-BUT-CURIOUS SERVER ======================
 \node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, below=13.5mm of cli1] (srv2) {%
     \textbf{(2) Masking \& 0-Depth Fusion}\\
-    \footnotesize Enforced $m_{\text{single}}$ $\bullet$ $\log_2 m$ rot. $\bullet$ $\widetilde{\text{Diag}}_r$
+    \footnotesize Enforced $m_{\text{single}}$ $\bullet$ $\log_2 m$ rot. $\bullet$ $\widetilde{\text{Diag}}_{g,s}$
 };
 
 \node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, right=9mm of srv2] (srv3) {%
     \textbf{(3) Encrypted NN Inference}\\
-    \footnotesize Block-SIMD BSGS $\bullet$ $\text{ChebSiLU}_{15}/\text{Sig}_{15}$
+    \footnotesize Block-SIMD BSGS $\bullet$ $\text{SiLU}_{15}/\text{ChebSigmoid}_{15}$
 };
 
 \node[qbox=q1amber, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv2] (boot) {%
@@ -92,8 +92,8 @@
 };
 
 \node[qbox=q1teal, text width=10.55cm, minimum height=1.02cm, below=7.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
-    \textbf{(5) Perturbation Erasure \& Single-Ciphertext Packing (Opt. Output Noise)}\\
-    \footnotesize Erase $m{-}1$ masked predictions $\bullet$ Pack $(p_0, \widehat{\text{HSIC}}_{1..d})$ into 1 Ct ($2.10\text{ MB}$, $-93.5\%$ bandwidth)
+    \textbf{(5) Perturbation Erasure \& Single-Ciphertext Packing (Opt. Output Noise $\sigma_{\text{out}}$)}\\
+    \footnotesize Erase $m{-}1$ masked predictions $\bullet$ Pack $(p_0, \widehat{\text{HSIC}}_{1..d})$ into 1 Ct $\llbracket c_{\text{out}} \rrbracket$ ($2.10\text{ MB}$)
 };
 
 \begin{pgfonlayer}{background}
@@ -108,7 +108,7 @@
 
 % Offline -> Server (Left channel, zero collisions)
 \draw[qarr, dashed, draw=q1slate] (off1.west) -- ++(-8mm, 0) |- (srv2.west)
-    node[pos=0.25, qlbl, rotate=90, anchor=south] {$\theta_{\text{DP}},\; \widetilde{\text{Diag}}_r,\; \tilde{b}_k$};
+    node[pos=0.25, qlbl, rotate=90, anchor=south] {$\theta,\; \widetilde{\text{Diag}}_{g,s},\; \tilde{\beta}_1,\; \bar{b}_k$};
 
 % Server main flow
 \draw[qarr, draw=q1blue] (srv2.east) -- (srv3.west);
@@ -116,7 +116,7 @@
 
 % Optional Bootstrapping loop routed cleanly in horizontal corridor
 \draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.8mm) -| (boot.north)
-    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($\sim 38$ virtual lvls)};
+    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($\sim 36\text{--}38$ virtual lvls)};
 
 % HSIC -> Packing (straight vertical)
 \draw[qarr, draw=q1teal] (srv4.south) -- (srv4.south |- srv5.north);
