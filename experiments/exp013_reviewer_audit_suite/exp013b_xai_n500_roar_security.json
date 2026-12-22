@@ -1,0 +1,874 @@
+{
+  "MIMIC-IV": {
+    "faithfulness_n500": {
+      "n_eval": 500,
+      "n_pos": 250,
+      "n_neg": 250,
+      "metrics": {
+        "Gauss_HSIC": {
+          "comp": {
+            "mean": 0.2341,
+            "ci95": [
+              0.2066,
+              0.2624
+            ]
+          },
+          "suff": {
+            "mean": 0.1932,
+            "ci95": [
+              0.1654,
+              0.2182
+            ]
+          },
+          "del": {
+            "mean": 0.8311,
+            "ci95": [
+              0.8082,
+              0.8534
+            ]
+          },
+          "ins": {
+            "mean": 0.6952,
+            "ci95": [
+              0.6637,
+              0.7289
+            ]
+          }
+        },
+        "LIME": {
+          "comp": {
+            "mean": 0.2393,
+            "ci95": [
+              0.2105,
+              0.27
+            ]
+          },
+          "suff": {
+            "mean": 0.2236,
+            "ci95": [
+              0.1964,
+              0.2516
+            ]
+          },
+          "del": {
+            "mean": 0.8287,
+            "ci95": [
+              0.8061,
+              0.8499
+            ]
+          },
+          "ins": {
+            "mean": 0.663,
+            "ci95": [
+              0.63,
+              0.698
+            ]
+          }
+        },
+        "KernelSHAP": {
+          "comp": {
+            "mean": 0.3277,
+            "ci95": [
+              0.2966,
+              0.3605
+            ]
+          },
+          "suff": {
+            "mean": 0.098,
+            "ci95": [
+              0.0823,
+              0.1141
+            ]
+          },
+          "del": {
+            "mean": 0.769,
+            "ci95": [
+              0.7442,
+              0.7927
+            ]
+          },
+          "ins": {
+            "mean": 0.7784,
+            "ci95": [
+              0.7542,
+              0.8041
+            ]
+          }
+        },
+        "Crypto_HSIC": {
+          "comp": {
+            "mean": 0.341,
+            "ci95": [
+              0.3084,
+              0.3747
+            ]
+          },
+          "suff": {
+            "mean": 0.084,
+            "ci95": [
+              0.0707,
+              0.0978
+            ]
+          },
+          "del": {
+            "mean": 0.7708,
+            "ci95": [
+              0.746,
+              0.7933
+            ]
+          },
+          "ins": {
+            "mean": 0.7754,
+            "ci95": [
+              0.7511,
+              0.7999
+            ]
+          }
+        }
+      },
+      "wilcoxon_p": {
+        "Gauss_HSIC": {
+          "comp": 3.4406761793260384e-22,
+          "suff": 6.157089891405863e-20,
+          "del": 1.1357752184619399e-10,
+          "ins": 3.3323365529477433e-10
+        },
+        "LIME": {
+          "comp": 4.875470167815193e-21,
+          "suff": 2.1949233706870388e-29,
+          "del": 1.5346570840728152e-10,
+          "ins": 4.881018324195449e-11
+        },
+        "KernelSHAP": {
+          "comp": 0.0007265567990119435,
+          "suff": 0.0005441191164777578,
+          "del": 0.8040456836070111,
+          "ins": 0.8705169247933293
+        }
+      }
+    },
+    "roar_top5": {
+      "baseline_auroc": 0.9547,
+      "Crypto_HSIC": {
+        "auroc_after_drop5": 0.9362,
+        "auroc_drop": 0.0185
+      },
+      "KernelSHAP": {
+        "auroc_after_drop5": 0.9362,
+        "auroc_drop": 0.0185
+      },
+      "LIME": {
+        "auroc_after_drop5": 0.9444,
+        "auroc_drop": 0.0103
+      },
+      "Gauss_HSIC": {
+        "auroc_after_drop5": 0.9362,
+        "auroc_drop": 0.0185
+      },
+      "Random_5": {
+        "auroc_after_drop5": 0.9543,
+        "auroc_drop": 0.0003
+      }
+    },
+    "output_attribute_inversion": {
+      "age_gt_med": {
+        "majority": 0.5067,
+        "acc": 0.58,
+        "norm_adv_pct": 14.9,
+        "auroc": 0.5925
+      }
+    },
+    "extraction_equal_budget": {
+      "leaked_64x_Q50_3200pairs": {
+        "agree_pct": 92.2,
+        "auroc": 0.9255
+      },
+      "masked_Q50_50pairs": {
+        "agree_pct": 86.6,
+        "auroc": 0.8789
+      },
+      "masked_equal_budget_Q3200_3200pairs": {
+        "agree_pct": 97.8,
+        "auroc": 0.9443
+      },
+      "masked_opt025_Q3200_3200pairs": {
+        "agree_pct": 95.8,
+        "auroc": 0.9359
+      },
+      "repeated_query_averaging_Q50_opt025": {
+        "K1": {
+          "agree_pct": 85.5,
+          "auroc": 0.8776
+        },
+        "K10": {
+          "agree_pct": 85.3,
+          "auroc": 0.8658
+        },
+        "K50": {
+          "agree_pct": 87.2,
+          "auroc": 0.8845
+        }
+      }
+    }
+  },
+  "Leipzig ECG": {
+    "faithfulness_n500": {
+      "n_eval": 500,
+      "n_pos": 97,
+      "n_neg": 403,
+      "metrics": {
+        "Gauss_HSIC": {
+          "comp": {
+            "mean": 0.0801,
+            "ci95": [
+              0.0606,
+              0.1015
+            ]
+          },
+          "suff": {
+            "mean": 0.0242,
+            "ci95": [
+              0.017,
+              0.0322
+            ]
+          },
+          "del": {
+            "mean": 0.9291,
+            "ci95": [
+              0.9094,
+              0.9477
+            ]
+          },
+          "ins": {
+            "mean": 0.9527,
+            "ci95": [
+              0.9399,
+              0.9636
+            ]
+          }
+        },
+        "LIME": {
+          "comp": {
+            "mean": 0.0778,
+            "ci95": [
+              0.0586,
+              0.0989
+            ]
+          },
+          "suff": {
+            "mean": 0.0246,
+            "ci95": [
+              0.0175,
+              0.0325
+            ]
+          },
+          "del": {
+            "mean": 0.9291,
+            "ci95": [
+              0.9091,
+              0.9478
+            ]
+          },
+          "ins": {
+            "mean": 0.9548,
+            "ci95": [
+              0.9425,
+              0.9657
+            ]
+          }
+        },
+        "KernelSHAP": {
+          "comp": {
+            "mean": 0.0797,
+            "ci95": [
+              0.0599,
+              0.1014
+            ]
+          },
+          "suff": {
+            "mean": 0.0191,
+            "ci95": [
+              0.0132,
+              0.0254
+            ]
+          },
+          "del": {
+            "mean": 0.9242,
+            "ci95": [
+              0.9049,
+              0.9428
+            ]
+          },
+          "ins": {
+            "mean": 0.9591,
+            "ci95": [
+              0.948,
+              0.9692
+            ]
+          }
+        },
+        "Crypto_HSIC": {
+          "comp": {
+            "mean": 0.0798,
+            "ci95": [
+              0.0601,
+              0.1014
+            ]
+          },
+          "suff": {
+            "mean": 0.0148,
+            "ci95": [
+              0.0107,
+              0.0193
+            ]
+          },
+          "del": {
+            "mean": 0.9282,
+            "ci95": [
+              0.9083,
+              0.9468
+            ]
+          },
+          "ins": {
+            "mean": 0.9589,
+            "ci95": [
+              0.9489,
+              0.9682
+            ]
+          }
+        }
+      },
+      "wilcoxon_p": {
+        "Gauss_HSIC": {
+          "comp": 0.035164226608664556,
+          "suff": 8.630588906964905e-05,
+          "del": 0.018741732763788408,
+          "ins": 0.00020297871886492804
+        },
+        "LIME": {
+          "comp": 0.13674873445070912,
+          "suff": 1.586813457147507e-05,
+          "del": 0.2601258152150997,
+          "ins": 0.011510480441286622
+        },
+        "KernelSHAP": {
+          "comp": 0.04966871769282322,
+          "suff": 0.8987748441751282,
+          "del": 0.15232739688536398,
+          "ins": 0.25732918990293996
+        }
+      }
+    },
+    "roar_top5": {
+      "baseline_auroc": 0.9854,
+      "Crypto_HSIC": {
+        "auroc_after_drop5": 0.9567,
+        "auroc_drop": 0.0286
+      },
+      "KernelSHAP": {
+        "auroc_after_drop5": 0.9567,
+        "auroc_drop": 0.0286
+      },
+      "LIME": {
+        "auroc_after_drop5": 0.9779,
+        "auroc_drop": 0.0075
+      },
+      "Gauss_HSIC": {
+        "auroc_after_drop5": 0.9777,
+        "auroc_drop": 0.0076
+      },
+      "Random_5": {
+        "auroc_after_drop5": 0.9774,
+        "auroc_drop": 0.008
+      }
+    },
+    "output_attribute_inversion": {
+      "age_gt_med": {
+        "majority": 0.52,
+        "acc": 0.9,
+        "norm_adv_pct": 79.2,
+        "auroc": 0.9738
+      },
+      "gender_M": {
+        "majority": 0.8333,
+        "acc": 0.9467,
+        "norm_adv_pct": 68.0,
+        "auroc": 0.9904
+      }
+    },
+    "extraction_equal_budget": {
+      "leaked_64x_Q50_3200pairs": {
+        "agree_pct": 98.8,
+        "auroc": 0.5747
+      },
+      "masked_Q50_50pairs": {
+        "agree_pct": 98.8,
+        "auroc": 0.5274
+      },
+      "masked_equal_budget_Q3200_3200pairs": {
+        "agree_pct": 98.8,
+        "auroc": 0.6334
+      },
+      "masked_opt025_Q3200_3200pairs": {
+        "agree_pct": 98.8,
+        "auroc": 0.765
+      },
+      "repeated_query_averaging_Q50_opt025": {
+        "K1": {
+          "agree_pct": 98.8,
+          "auroc": 0.4765
+        },
+        "K10": {
+          "agree_pct": 98.8,
+          "auroc": 0.5779
+        },
+        "K50": {
+          "agree_pct": 98.8,
+          "auroc": 0.5374
+        }
+      }
+    }
+  },
+  "UCI Adult": {
+    "faithfulness_n500": {
+      "n_eval": 500,
+      "n_pos": 250,
+      "n_neg": 250,
+      "metrics": {
+        "Gauss_HSIC": {
+          "comp": {
+            "mean": 0.2695,
+            "ci95": [
+              0.2405,
+              0.2997
+            ]
+          },
+          "suff": {
+            "mean": 0.1427,
+            "ci95": [
+              0.1233,
+              0.1624
+            ]
+          },
+          "del": {
+            "mean": 0.7835,
+            "ci95": [
+              0.7575,
+              0.8081
+            ]
+          },
+          "ins": {
+            "mean": 0.7562,
+            "ci95": [
+              0.7256,
+              0.7825
+            ]
+          }
+        },
+        "LIME": {
+          "comp": {
+            "mean": 0.1923,
+            "ci95": [
+              0.1703,
+              0.2157
+            ]
+          },
+          "suff": {
+            "mean": 0.2652,
+            "ci95": [
+              0.237,
+              0.295
+            ]
+          },
+          "del": {
+            "mean": 0.8342,
+            "ci95": [
+              0.8109,
+              0.8552
+            ]
+          },
+          "ins": {
+            "mean": 0.673,
+            "ci95": [
+              0.6351,
+              0.7049
+            ]
+          }
+        },
+        "KernelSHAP": {
+          "comp": {
+            "mean": 0.3244,
+            "ci95": [
+              0.2915,
+              0.3604
+            ]
+          },
+          "suff": {
+            "mean": 0.066,
+            "ci95": [
+              0.0566,
+              0.0767
+            ]
+          },
+          "del": {
+            "mean": 0.7306,
+            "ci95": [
+              0.6999,
+              0.7591
+            ]
+          },
+          "ins": {
+            "mean": 0.8081,
+            "ci95": [
+              0.784,
+              0.8284
+            ]
+          }
+        },
+        "Crypto_HSIC": {
+          "comp": {
+            "mean": 0.3218,
+            "ci95": [
+              0.2899,
+              0.3575
+            ]
+          },
+          "suff": {
+            "mean": 0.0697,
+            "ci95": [
+              0.0597,
+              0.0805
+            ]
+          },
+          "del": {
+            "mean": 0.7374,
+            "ci95": [
+              0.7072,
+              0.7661
+            ]
+          },
+          "ins": {
+            "mean": 0.8033,
+            "ci95": [
+              0.7791,
+              0.8242
+            ]
+          }
+        }
+      },
+      "wilcoxon_p": {
+        "Gauss_HSIC": {
+          "comp": 3.0193471096128387e-15,
+          "suff": 5.89944127539721e-29,
+          "del": 1.5501852313249333e-14,
+          "ins": 4.354937121383498e-17
+        },
+        "LIME": {
+          "comp": 3.4437272361313334e-21,
+          "suff": 5.64070111867791e-54,
+          "del": 1.7960331997287853e-28,
+          "ins": 8.973613372354523e-30
+        },
+        "KernelSHAP": {
+          "comp": 0.16280401334691452,
+          "suff": 0.7123419319364468,
+          "del": 0.18091063422357911,
+          "ins": 0.12104737131509785
+        }
+      }
+    },
+    "roar_top5": {
+      "baseline_auroc": 0.9113,
+      "Crypto_HSIC": {
+        "auroc_after_drop5": 0.8743,
+        "auroc_drop": 0.037
+      },
+      "KernelSHAP": {
+        "auroc_after_drop5": 0.8743,
+        "auroc_drop": 0.037
+      },
+      "LIME": {
+        "auroc_after_drop5": 0.9009,
+        "auroc_drop": 0.0104
+      },
+      "Gauss_HSIC": {
+        "auroc_after_drop5": 0.8691,
+        "auroc_drop": 0.0422
+      },
+      "Random_5": {
+        "auroc_after_drop5": 0.9063,
+        "auroc_drop": 0.005
+      }
+    },
+    "output_attribute_inversion": {
+      "sex_M": {
+        "majority": 0.7267,
+        "acc": 0.8267,
+        "norm_adv_pct": 36.6,
+        "auroc": 0.893
+      },
+      "race_W": {
+        "majority": 0.8867,
+        "acc": 0.8867,
+        "norm_adv_pct": 0.0,
+        "auroc": 0.5741
+      },
+      "age_gt40": {
+        "majority": 0.5067,
+        "acc": 0.6933,
+        "norm_adv_pct": 37.8,
+        "auroc": 0.7457
+      }
+    },
+    "extraction_equal_budget": {
+      "leaked_64x_Q50_3200pairs": {
+        "agree_pct": 96.6,
+        "auroc": 0.8859
+      },
+      "masked_Q50_50pairs": {
+        "agree_pct": 93.9,
+        "auroc": 0.8747
+      },
+      "masked_equal_budget_Q3200_3200pairs": {
+        "agree_pct": 99.1,
+        "auroc": 0.8927
+      },
+      "masked_opt025_Q3200_3200pairs": {
+        "agree_pct": 98.4,
+        "auroc": 0.8897
+      },
+      "repeated_query_averaging_Q50_opt025": {
+        "K1": {
+          "agree_pct": 81.5,
+          "auroc": 0.7662
+        },
+        "K10": {
+          "agree_pct": 92.6,
+          "auroc": 0.8593
+        },
+        "K50": {
+          "agree_pct": 93.7,
+          "auroc": 0.872
+        }
+      }
+    }
+  },
+  "FICO HELOC": {
+    "faithfulness_n500": {
+      "n_eval": 500,
+      "n_pos": 250,
+      "n_neg": 250,
+      "metrics": {
+        "Gauss_HSIC": {
+          "comp": {
+            "mean": 0.213,
+            "ci95": [
+              0.1922,
+              0.2342
+            ]
+          },
+          "suff": {
+            "mean": 0.1313,
+            "ci95": [
+              0.1172,
+              0.1454
+            ]
+          },
+          "del": {
+            "mean": 0.8083,
+            "ci95": [
+              0.7901,
+              0.8261
+            ]
+          },
+          "ins": {
+            "mean": 0.6634,
+            "ci95": [
+              0.6504,
+              0.6767
+            ]
+          }
+        },
+        "LIME": {
+          "comp": {
+            "mean": 0.2138,
+            "ci95": [
+              0.1956,
+              0.2327
+            ]
+          },
+          "suff": {
+            "mean": 0.1024,
+            "ci95": [
+              0.0898,
+              0.1154
+            ]
+          },
+          "del": {
+            "mean": 0.7939,
+            "ci95": [
+              0.7787,
+              0.8102
+            ]
+          },
+          "ins": {
+            "mean": 0.7319,
+            "ci95": [
+              0.7137,
+              0.7489
+            ]
+          }
+        },
+        "KernelSHAP": {
+          "comp": {
+            "mean": 0.2949,
+            "ci95": [
+              0.2746,
+              0.3158
+            ]
+          },
+          "suff": {
+            "mean": 0.0654,
+            "ci95": [
+              0.0576,
+              0.0746
+            ]
+          },
+          "del": {
+            "mean": 0.7284,
+            "ci95": [
+              0.7098,
+              0.7476
+            ]
+          },
+          "ins": {
+            "mean": 0.7948,
+            "ci95": [
+              0.7808,
+              0.8098
+            ]
+          }
+        },
+        "Crypto_HSIC": {
+          "comp": {
+            "mean": 0.3008,
+            "ci95": [
+              0.2822,
+              0.3214
+            ]
+          },
+          "suff": {
+            "mean": 0.0671,
+            "ci95": [
+              0.0587,
+              0.0758
+            ]
+          },
+          "del": {
+            "mean": 0.735,
+            "ci95": [
+              0.7175,
+              0.7527
+            ]
+          },
+          "ins": {
+            "mean": 0.7882,
+            "ci95": [
+              0.7711,
+              0.8044
+            ]
+          }
+        }
+      },
+      "wilcoxon_p": {
+        "Gauss_HSIC": {
+          "comp": 1.1026770197622367e-15,
+          "suff": 1.0603459537013569e-20,
+          "del": 7.876812358805635e-32,
+          "ins": 9.853461717763255e-44
+        },
+        "LIME": {
+          "comp": 3.2862553979539977e-15,
+          "suff": 1.5053480417670345e-09,
+          "del": 3.1804351372051246e-17,
+          "ins": 1.1177927143190843e-20
+        },
+        "KernelSHAP": {
+          "comp": 0.19484707207197405,
+          "suff": 0.7882059789625756,
+          "del": 0.47799970619244336,
+          "ins": 0.8859260254558129
+        }
+      }
+    },
+    "roar_top5": {
+      "baseline_auroc": 0.8012,
+      "Crypto_HSIC": {
+        "auroc_after_drop5": 0.7906,
+        "auroc_drop": 0.0105
+      },
+      "KernelSHAP": {
+        "auroc_after_drop5": 0.7906,
+        "auroc_drop": 0.0105
+      },
+      "LIME": {
+        "auroc_after_drop5": 0.7828,
+        "auroc_drop": 0.0183
+      },
+      "Gauss_HSIC": {
+        "auroc_after_drop5": 0.7906,
+        "auroc_drop": 0.0105
+      },
+      "Random_5": {
+        "auroc_after_drop5": 0.7937,
+        "auroc_drop": 0.0075
+      }
+    },
+    "output_attribute_inversion": {
+      "ext_risk_hi": {
+        "majority": 0.5067,
+        "acc": 0.92,
+        "norm_adv_pct": 83.8,
+        "auroc": 0.9774
+      },
+      "oldest_hi": {
+        "majority": 0.5133,
+        "acc": 0.7,
+        "norm_adv_pct": 38.4,
+        "auroc": 0.7299
+      }
+    },
+    "extraction_equal_budget": {
+      "leaked_64x_Q50_3200pairs": {
+        "agree_pct": 97.8,
+        "auroc": 0.8
+      },
+      "masked_Q50_50pairs": {
+        "agree_pct": 91.4,
+        "auroc": 0.7908
+      },
+      "masked_equal_budget_Q3200_3200pairs": {
+        "agree_pct": 99.0,
+        "auroc": 0.8042
+      },
+      "masked_opt025_Q3200_3200pairs": {
+        "agree_pct": 97.8,
+        "auroc": 0.8047
+      },
+      "repeated_query_averaging_Q50_opt025": {
+        "K1": {
+          "agree_pct": 84.1,
+          "auroc": 0.7512
+        },
+        "K10": {
+          "agree_pct": 92.0,
+          "auroc": 0.7862
+        },
+        "K50": {
+          "agree_pct": 91.1,
+          "auroc": 0.7889
+        }
+      }
+    }
+  }
+}
