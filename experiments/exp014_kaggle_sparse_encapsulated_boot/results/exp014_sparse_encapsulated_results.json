@@ -1,0 +1,209 @@
+{
+  "experiment": "EXP-014_sparse_encapsulated_boot_and_unified_indcpad",
+  "hardware": {
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.20GHz",
+    "cpu_cores": 4,
+    "ram_gb": 31.3,
+    "is_kaggle": true
+  },
+  "dp_sgd_deep4L": {
+    "epsilon_mironov": 5.08,
+    "delta": 1e-05,
+    "test_auroc": 0.9492
+  },
+  "runs": {
+    "deep4L_sparse_encapsulated_m64": {
+      "config_name": "R1_Deep4L_SE_m64",
+      "crypto_params": {
+        "security_level": "HEStd_128_classic",
+        "secret_key_dist": "SPARSE_ENCAPSULATED",
+        "ind_cpad_noise_flooding": false,
+        "enforce_single_point_mask": true,
+        "ring_dim": 65536,
+        "scaling_mod_size": 44,
+        "first_mod_size": 52,
+        "num_large_digits": 3,
+        "m": 64,
+        "batch_size": 4096,
+        "periodic_boot_slots": 64,
+        "level_budget": [
+          3,
+          3
+        ],
+        "bootstrap_depth": 16,
+        "physical_depth": 27,
+        "upload_mb": 29.36,
+        "download_mb": 5.25
+      },
+      "bootstrapping_telemetry": {
+        "boot1_level_before": 25,
+        "boot1_level_after": 15,
+        "boot1_time_sec": 20.69,
+        "boot1_rmse_logit": 0.002535149140037066,
+        "boot2_level_before": 19,
+        "boot2_level_after": 15,
+        "boot2_time_sec": 20.51,
+        "boot2_rmse_prob": 0.0002864236094156385,
+        "final_hsic_level": 23
+      },
+      "fidelity": {
+        "p0_he": 0.027162,
+        "p0_exact": 0.024524,
+        "final_prob_rmse": 0.012702088481424024,
+        "spearman_vs_exact_rbf": 0.986555,
+        "spearman_with_opt_noise": 0.933384,
+        "kendall_vs_exact_rbf": 0.910873,
+        "top5_overlap": 1.0,
+        "abs_scale_mae": 0.00015671155329199317
+      },
+      "timings_sec": {
+        "offline_setup_keygen": 28.82,
+        "offline_preencode_4L": 8.91,
+        "online_encrypt_1ct": 0.38,
+        "online_mask_expand": 3.26,
+        "online_deep4L_nn": 54.95,
+        "online_boot1_y": 20.69,
+        "online_sigmoid": 2.21,
+        "online_boot2_p": 20.51,
+        "online_qff_hsic": 12.85,
+        "online_pack": 0.36,
+        "online_decrypt": 0.06,
+        "online_total": 115.29
+      },
+      "memory_gb": {
+        "rss_after_setup": 5.65,
+        "rss_end": 6.24,
+        "vm_hwm_peak": 7.0
+      }
+    },
+    "deep4L_sparse_encapsulated_m512_fullpack": {
+      "config_name": "R2_Deep4L_SE_m512_FullPack",
+      "crypto_params": {
+        "security_level": "HEStd_128_classic",
+        "secret_key_dist": "SPARSE_ENCAPSULATED",
+        "ind_cpad_noise_flooding": false,
+        "enforce_single_point_mask": true,
+        "ring_dim": 65536,
+        "scaling_mod_size": 44,
+        "first_mod_size": 52,
+        "num_large_digits": 3,
+        "m": 512,
+        "batch_size": 32768,
+        "periodic_boot_slots": 512,
+        "level_budget": [
+          3,
+          3
+        ],
+        "bootstrap_depth": 16,
+        "physical_depth": 27,
+        "upload_mb": 29.36,
+        "download_mb": 5.25
+      },
+      "bootstrapping_telemetry": {
+        "boot1_level_before": 25,
+        "boot1_level_after": 15,
+        "boot1_time_sec": 21.49,
+        "boot1_rmse_logit": 0.0037523874650021443,
+        "boot2_level_before": 19,
+        "boot2_level_after": 15,
+        "boot2_time_sec": 21.41,
+        "boot2_rmse_prob": 0.0005041544024681143,
+        "final_hsic_level": 23
+      },
+      "fidelity": {
+        "p0_he": 0.026824,
+        "p0_exact": 0.024524,
+        "final_prob_rmse": 0.012083673912976673,
+        "spearman_vs_exact_rbf": 0.988694,
+        "spearman_with_opt_noise": 0.789763,
+        "kendall_vs_exact_rbf": 0.935829,
+        "top5_overlap": 1.0,
+        "abs_scale_mae": 0.00010289776586579381
+      },
+      "timings_sec": {
+        "offline_setup_keygen": 40.34,
+        "offline_preencode_4L": 18.57,
+        "online_encrypt_1ct": 0.41,
+        "online_mask_expand": 4.94,
+        "online_deep4L_nn": 54.49,
+        "online_boot1_y": 21.49,
+        "online_sigmoid": 2.27,
+        "online_boot2_p": 21.41,
+        "online_qff_hsic": 15.38,
+        "online_pack": 0.41,
+        "online_decrypt": 0.08,
+        "online_total": 120.88
+      },
+      "memory_gb": {
+        "rss_after_setup": 8.74,
+        "rss_end": 9.53,
+        "vm_hwm_peak": 10.12
+      }
+    },
+    "deep4L_sparse_encapsulated_indcpad_unified_m64": {
+      "config_name": "R3_Deep4L_SE_INDCPAD_Unified_m64",
+      "crypto_params": {
+        "security_level": "HEStd_128_classic",
+        "secret_key_dist": "SPARSE_ENCAPSULATED",
+        "ind_cpad_noise_flooding": true,
+        "enforce_single_point_mask": true,
+        "ring_dim": 131072,
+        "scaling_mod_size": 44,
+        "first_mod_size": 52,
+        "num_large_digits": 2,
+        "m": 64,
+        "batch_size": 4096,
+        "periodic_boot_slots": 64,
+        "level_budget": [
+          3,
+          3
+        ],
+        "bootstrap_depth": 16,
+        "physical_depth": 27,
+        "upload_mb": 58.72,
+        "download_mb": 10.49
+      },
+      "bootstrapping_telemetry": {
+        "boot1_level_before": 25,
+        "boot1_level_after": 15,
+        "boot1_time_sec": 45.58,
+        "boot1_rmse_logit": 1.8174413568285533e-05,
+        "boot2_level_before": 19,
+        "boot2_level_after": 15,
+        "boot2_time_sec": 46.44,
+        "boot2_rmse_prob": 2.451981594731184e-07,
+        "final_hsic_level": 23
+      },
+      "fidelity": {
+        "p0_he": 0.027419,
+        "p0_exact": 0.024524,
+        "final_prob_rmse": 0.01270842656624145,
+        "spearman_vs_exact_rbf": 0.987777,
+        "spearman_with_opt_noise": 0.933384,
+        "kendall_vs_exact_rbf": 0.918004,
+        "top5_overlap": 1.0,
+        "abs_scale_mae": 0.00015687409259428238
+      },
+      "timings_sec": {
+        "offline_setup_keygen": 44.35,
+        "offline_preencode_4L": 17.1,
+        "online_encrypt_1ct": 0.63,
+        "online_mask_expand": 6.14,
+        "online_deep4L_nn": 120.86,
+        "online_boot1_y": 45.58,
+        "online_sigmoid": 5.23,
+        "online_boot2_p": 46.44,
+        "online_qff_hsic": 32.73,
+        "online_pack": 0.76,
+        "online_decrypt": 0.24,
+        "online_total": 258.6
+      },
+      "memory_gb": {
+        "rss_after_setup": 9.67,
+        "rss_end": 10.82,
+        "vm_hwm_peak": 12.03
+      }
+    }
+  },
+  "total_script_sec": 684.6
+}

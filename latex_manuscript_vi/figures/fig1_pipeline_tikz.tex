@@ -83,7 +83,7 @@
 
 \node[qbox=q1amber, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv2] (boot) {%
     \textbf{Periodic Sparse Bootstrapping}\\
-    \footnotesize Optional ($4$L, $m{=}64$): $2\times$ refresh ($64$ slots)
+    \footnotesize 4L ($m{=}64/512$, SE): $2\times$ refresh ($m$ slots)
 };
 
 \node[qbox=q1teal, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv3] (srv4) {%
@@ -116,7 +116,7 @@
 
 % Optional Bootstrapping loop routed cleanly in horizontal corridor
 \draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.8mm) -| (boot.north)
-    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($\sim 36\text{--}38$ virtual lvls)};
+    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($37$ virtual lvls)};
 
 % HSIC -> Packing (straight vertical)
 \draw[qarr, draw=q1teal] (srv4.south) -- (srv4.south |- srv5.north);

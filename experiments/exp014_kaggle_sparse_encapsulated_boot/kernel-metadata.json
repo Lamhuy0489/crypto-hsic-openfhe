@@ -1,0 +1,21 @@
+{
+  "id": "lamhuy8904/crypto-hsic-exp014-sparse-encapsulated-boot",
+  "title": "Crypto HSIC EXP014 Sparse Encapsulated Boot",
+  "code_file": "run_exp014_kaggle.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": ["openfhe", "bootstrapping", "sparse-encapsulated", "ind-cpad", "hsic"],
+  "dataset_sources": [
+    "lamhuy8904/mimic-full"
+  ],
+  "kernel_sources": [
+    "lamhuy8904/homomorphic-cryptographic-engine-compilation"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:dafd4ce5668bbf1ad422e4c109e0f18c9623c3a7c7f48b0235f13142755c40b9"
+}
