@@ -1,8 +1,6 @@
 % ==============================================================================
-% Figure 1: End-to-End Crypto-HSIC System Architecture (Native LaTeX TikZ)
-% Styled after Q1 Springer Applied Intelligence & NeurIPS visual guidelines:
-%   - Restrained 2-hue palette (Steel Blue + Muted Teal + Neutral Slate)
-%   - Concise node labels (no paragraph walls), 100% English, crisp vector math
+% Figure 1: End-to-End Crypto-HSIC Architecture (Native LaTeX TikZ)
+% Conceptual step names only (no library API calls or raw level counts)
 % ==============================================================================
 \begin{tikzpicture}[
     font=\sffamily,
@@ -34,15 +32,14 @@
 ]
 
 % ==================== ROW 1: OFFLINE PREPARATION ==============================
-\node[qwhite=q1slate, text width=4.8cm, minimum height=1.12cm] (off1) at (0, 0) {%
-    \textbf{Strictly No-BN DP-SGD}\\
-    \footnotesize $\varepsilon \in [3.86, 5.25],\; \delta{=}10^{-5}$ (Mironov RDP)
+\node[qwhite=q1slate, text width=4.8cm, minimum height=1.10cm] (off1) at (0, 0) {%
+    \textbf{Differentially Private Training}\\
+    \footnotesize MLP without batch norm, bounded activations
 };
 
-\node[qwhite=q1slate, text width=4.8cm, minimum height=1.12cm, right=9mm of off1] (off2) {%
-    \textbf{HE-Aware Pre-Encoding}\\[1pt]
-    \footnotesize $|z^{(\ell)}|{\le}3.5,\; |y|{\le}5.5$\\[2.5pt]
-    \footnotesize Fused $\widetilde{\text{Diag}}_{g,s} = W_1 \odot \tilde{B}$
+\node[qwhite=q1slate, text width=4.8cm, minimum height=1.10cm, right=9mm of off1] (off2) {%
+    \textbf{Plaintext Pre-Encoding}\\
+    \footnotesize Fused first-layer weights \& binary masks $\tilde{B}$
 };
 
 \begin{pgfonlayer}{background}
@@ -54,75 +51,69 @@
 \draw[qarr] (off1.east) -- (off2.west);
 
 % ==================== ROW 2: TRUSTED CLIENT ===================================
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.18cm, below=12mm of off1] (cli1) {%
-    \textbf{(1) Single-Point Encryption}\\
-    \footnotesize $x_0 \in \mathbb{R}^d \;\mapsto\; \llbracket c_{\text{in}} \rrbracket$ (1 Ct, $32.5\text{ MB}$)
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.12cm, below=11.5mm of off1] (cli1) {%
+    \textbf{(1) Query Encryption}\\
+    \footnotesize Pack single query $x_0$ into one ciphertext $\llbracket c_{\text{in}} \rrbracket$
 };
 
-\node[qbox=q1teal, text width=4.8cm, minimum height=1.18cm, right=9mm of cli1] (cli2) {%
-    \textbf{(6) IND-CPA$^{\text{D}}$ Decryption}\\
-    \footnotesize Noise Flooding $\mapsto (p_0,\, \widehat{\text{HSIC}}_{1..d})$
+\node[qbox=q1teal, text width=4.8cm, minimum height=1.12cm, right=9mm of cli1] (cli2) {%
+    \textbf{(6) Noise-Flooded Decryption}\\
+    \footnotesize Recover prediction $p_0$ and scores $\widehat{\mathrm{HSIC}}$
 };
 
 \begin{pgfonlayer}{background}
     \node[qzone, draw=q1blue!45, fill=q1blue!3, fit=(cli1)(cli2), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_cli) {};
     \node[zhead, text=q1blue] at ([xshift=6pt, yshift=-6pt]z_cli.north west)
-        {Trusted Client (Holds Secret Key $sk$)};
+        {Client (Holds Secret Key $sk$)};
 \end{pgfonlayer}
 
-% ==================== ROW 3–5: HONEST-BUT-CURIOUS SERVER ======================
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, below=13.5mm of cli1] (srv2) {%
-    \textbf{(2) Masking \& 0-Depth Fusion}\\
-    \footnotesize Enforced $m_{\text{single}}$ $\bullet$ $\log_2 m$ rot. $\bullet$ $\widetilde{\text{Diag}}_{g,s}$
+% ==================== ROW 3–5: SERVER =========================================
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.16cm, below=13mm of cli1] (srv2) {%
+    \textbf{(2) Filter, Replicate \& Mask Fusion}\\
+    \footnotesize Filter slots, replicate $m$ copies, fuse layer~1
 };
 
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.22cm, right=9mm of srv2] (srv3) {%
-    \textbf{(3) Encrypted NN Inference}\\
-    \footnotesize Block-SIMD BSGS $\bullet$ $\text{SiLU}_{15}/\text{ChebSigmoid}_{15}$
+\node[qbox=q1blue, text width=4.8cm, minimum height=1.16cm, right=9mm of srv2] (srv3) {%
+    \textbf{(3) Encrypted Neural Inference}\\
+    \footnotesize BSGS linear layers \& polynomial activations
 };
 
-\node[qbox=q1amber, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv2] (boot) {%
-    \textbf{Periodic Sparse Bootstrapping}\\
-    \footnotesize 4L ($m{=}64/512$, SE): $2\times$ refresh ($m$ slots)
+\node[qbox=q1amber, text width=4.8cm, minimum height=1.08cm, below=11mm of srv2] (boot) {%
+    \textbf{Slot-Periodic Bootstrapping}\\
+    \footnotesize Optional refresh for deeper networks
 };
 
-\node[qbox=q1teal, text width=4.8cm, minimum height=1.14cm, below=11.5mm of srv3] (srv4) {%
-    \textbf{(4) Sym-QFF-RBF HSIC ($D{=}4$)}\\
-    \footnotesize Exact binary RBF $\bullet$ 2 positive GH nodes
+\node[qbox=q1teal, text width=4.8cm, minimum height=1.08cm, below=11mm of srv3] (srv4) {%
+    \textbf{(4) Encrypted HSIC Attribution}\\
+    \footnotesize Binary kernel reduction \& symmetric QFF
 };
 
-\node[qbox=q1teal, text width=10.55cm, minimum height=1.02cm, below=7.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
-    \textbf{(5) Perturbation Erasure \& Single-Ciphertext Packing (Opt. Output Noise $\sigma_{\text{out}}$)}\\
-    \footnotesize Erase $m{-}1$ masked predictions $\bullet$ Pack $(p_0, \widehat{\text{HSIC}}_{1..d})$ into 1 Ct $\llbracket c_{\text{out}} \rrbracket$ ($2.10\text{ MB}$)
+\node[qbox=q1teal, text width=10.55cm, minimum height=0.98cm, below=7.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
+    \textbf{(5) Perturbation Erasure \& Output Packing (Optional Output Noise $\sigma_{\text{out}}$)}\\
+    \footnotesize Discard $m{-}1$ perturbed predictions and pack $(p_0, \widehat{\mathrm{HSIC}}_{1..d})$ into one ciphertext $\llbracket c_{\text{out}} \rrbracket$
 };
 
 \begin{pgfonlayer}{background}
     \node[qzone, fit=(srv2)(srv3)(boot)(srv4)(srv5), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_srv) {};
     \node[zhead, anchor=east] at ([xshift=-6pt, yshift=-6pt]z_srv.north east)
-        {Honest-but-Curious Server (OpenFHE v1.5.1, 128-bit CKKS)};
+        {Semi-Honest Server (128-bit CKKS)};
 \end{pgfonlayer}
 
-% ==================== CLEAN ORTHOGONAL CONNECTORS =============================
-% Client -> Server (1-Ct Upload)
-\draw[qarr, draw=q1blue] (cli1.south) -- node[qlbl, text=q1blue, yshift=1pt] {1-Ct upload ($32.5\text{ MB}$)} (srv2.north);
+% ==================== ORTHOGONAL CONNECTORS ===================================
+\draw[qarr, draw=q1blue] (cli1.south) -- node[qlbl, text=q1blue, yshift=1pt] {Encrypted query $\llbracket c_{\text{in}} \rrbracket$} (srv2.north);
 
-% Offline -> Server (Left channel, zero collisions)
 \draw[qarr, dashed, draw=q1slate] (off1.west) -- ++(-8mm, 0) |- (srv2.west)
-    node[pos=0.25, qlbl, rotate=90, anchor=south] {$\theta,\; \widetilde{\text{Diag}}_{g,s},\; \tilde{\beta}_1,\; \bar{b}_k$};
+    node[pos=0.25, qlbl, rotate=90, anchor=south] {Model $\theta$, fused plaintexts, $\bar{b}_k$};
 
-% Server main flow
 \draw[qarr, draw=q1blue] (srv2.east) -- (srv3.west);
 \draw[qarr, draw=q1blue] ([xshift=9mm]srv3.south) -- ([xshift=9mm]srv4.north);
 
-% Optional Bootstrapping loop routed cleanly in horizontal corridor
-\draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.8mm) -| (boot.north)
-    node[pos=0.27, qlbl, text=q1amber] {Depth refresh ($37$ virtual lvls)};
+\draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.5mm) -| (boot.north)
+    node[pos=0.27, qlbl, text=q1amber] {Ciphertext refresh};
 
-% HSIC -> Packing (straight vertical)
 \draw[qarr, draw=q1teal] (srv4.south) -- (srv4.south |- srv5.north);
 
-% Server -> Client (Right channel, zero collisions)
 \draw[qarr, draw=q1teal] (srv5.east) -- ++(8mm, 0) |- (cli2.east)
-    node[pos=0.27, qlbl, text=q1teal, rotate=90, anchor=north] {1-Ct return ($2.10\text{ MB}$)};
+    node[pos=0.27, qlbl, text=q1teal, rotate=90, anchor=north] {Encrypted output $\llbracket c_{\text{out}} \rrbracket$};
 
 \end{tikzpicture}

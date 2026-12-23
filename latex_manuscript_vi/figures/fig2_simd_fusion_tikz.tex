@@ -1,13 +1,13 @@
 % ==============================================================================
-% Figure 2: Single-Ciphertext Block-SIMD Packing & 0-Depth Layer-1 BSGS Fusion
-% Styled with restrained Q1 Springer/IEEE palette (100% English, pure TikZ)
+% Figure 2: Single-Ciphertext Packing and First-Layer Mask Fusion (TikZ)
+% Conceptual steps only (Proposition 2), no raw depth numbers or API jargon
 % ==============================================================================
 \begin{tikzpicture}[
     font=\sffamily,
     >=Stealth,
     slot/.style={
         rectangle, draw=q1slate!75, line width=0.55pt, minimum height=5.8mm,
-        font=\sffamily\fontsize{6.5}{7.5}\selectfont, align=center, inner sep=1.5pt,
+        font=\sffamily\fontsize{6.6}{7.6}\selectfont, align=center, inner sep=1.5pt,
         text=black!90
     },
     steplbl/.style={
@@ -18,27 +18,27 @@
 ]
 
 % (a) Uploaded single-point ciphertext
-\node[steplbl] at (0, 0) {(a) Client upload $\llbracket c_{\text{in}} \rrbracket$ ($N/2 = 32{,}768$ SIMD slots; single point $x_0$ only):};
-\node[slot, fill=q1blue!22, minimum width=2.40cm, anchor=west] (c0) at (0.15, -0.60) {\textbf{Block 0:} $x_0 \in \mathbb{R}^{N_{\text{blk}}}$};
-\node[slot, fill=q1bg,      minimum width=2.55cm, anchor=west] (c1) at (c0.east) {Block 1: $\mathbf{0}$ (masked)};
-\node[slot, fill=q1bg,      minimum width=2.55cm, anchor=west] (c2) at (c1.east) {Block 2: $\mathbf{0}$};
+\node[steplbl] at (0, 0) {(a) Encrypted query $\llbracket c_{\text{in}} \rrbracket$ sent by the client (single query $x_0$ in slot block 0):};
+\node[slot, fill=q1blue!22, minimum width=2.40cm, anchor=west] (c0) at (0.15, -0.60) {\textbf{Copy 0:} $x_0$};
+\node[slot, fill=q1bg,      minimum width=2.55cm, anchor=west] (c1) at (c0.east) {Copy 1: $\mathbf{0}$ (filtered)};
+\node[slot, fill=q1bg,      minimum width=2.55cm, anchor=west] (c2) at (c1.east) {Copy 2: $\mathbf{0}$};
 \node[slot, fill=white,     minimum width=0.70cm, anchor=west] (cd) at (c2.east) {$\cdots$};
-\node[slot, fill=q1bg,      minimum width=2.95cm, anchor=west] (cm) at (cd.east) {Block $m{-}1$: $\mathbf{0}$};
+\node[slot, fill=q1bg,      minimum width=2.95cm, anchor=west] (cm) at (cd.east) {Copy $m{-}1$: $\mathbf{0}$};
 
 \draw[qarr, draw=q1blue] (5.725, -0.94) -- node[right=3pt, font=\sffamily\fontsize{7.1}{8.5}\selectfont, text=q1blue]
-    {Single-point mask $m_{\text{single}}$ ($\Delta L{=}1$) $+$ $\log_2 m$ rotate-and-add ($\Delta L{=}0$)} (5.725, -1.58);
+    {Slot filtering $+$ $\log_2 m$ rotate-and-add replications} (5.725, -1.58);
 
 % (b) Replicated ciphertext
-\node[steplbl] at (0, -1.82) {(b) Replicated ciphertext $\llbracket X_{\text{rep}} \rrbracket$ packing $m \in \{32,\dots,512\}$ copies in parallel:};
-\node[slot, fill=q1blue!12, minimum width=2.40cm, anchor=west] (r0) at (0.15, -2.42) {Block 0: $x_0$};
-\node[slot, fill=q1blue!12, minimum width=2.55cm, anchor=west] (r1) at (r0.east) {Block 1: $x_0$};
-\node[slot, fill=q1blue!12, minimum width=2.55cm, anchor=west] (r2) at (r1.east) {Block 2: $x_0$};
+\node[steplbl] at (0, -1.82) {(b) Replicated ciphertext $\llbracket X_{\text{rep}} \rrbracket$ holding $m$ parallel copies of $x_0$:};
+\node[slot, fill=q1blue!12, minimum width=2.40cm, anchor=west] (r0) at (0.15, -2.42) {Copy 0: $x_0$};
+\node[slot, fill=q1blue!12, minimum width=2.55cm, anchor=west] (r1) at (r0.east) {Copy 1: $x_0$};
+\node[slot, fill=q1blue!12, minimum width=2.55cm, anchor=west] (r2) at (r1.east) {Copy 2: $x_0$};
 \node[slot, fill=white,     minimum width=0.70cm, anchor=west] (rd) at (r2.east) {$\cdots$};
-\node[slot, fill=q1blue!12, minimum width=2.95cm, anchor=west] (rm) at (rd.east) {Block $m{-}1$: $x_0$};
+\node[slot, fill=q1blue!12, minimum width=2.95cm, anchor=west] (rm) at (rd.east) {Copy $m{-}1$: $x_0$};
 
 % Pre-encoded fused BSGS plaintext diagonals
 \node[font=\sffamily\bfseries\fontsize{7.3}{8.6}\selectfont, text=q1slate, anchor=west] at (0.15, -3.02)
-    {$\odot_{\text{pt}}$ \enspace Pre-encoded fused BSGS diagonals $\widetilde{\text{Diag}}_{g,s} = W_1 \odot \tilde{B}$ and fused bias $\tilde{\beta}_1$ (Plaintext, Theorem~2)};
+    {$\odot_{\text{pt}}$ \enspace Pre-encoded fused BSGS diagonals $\widetilde{\text{Diag}}_{g,s} = W_1 \odot \tilde{B}$ and fused bias $\tilde{\beta}_1$ (Proposition~2)};
 
 \node[slot, fill=q1amber!14, minimum width=2.40cm, anchor=west] (d0) at (0.15, -3.56) {$W_1 \odot \tilde{b}^{(0)}$ ($\mathbf{1}$)};
 \node[slot, fill=q1amber!14, minimum width=2.55cm, anchor=west] (d1) at (d0.east) {$W_1 \odot \tilde{b}^{(1)}$};
@@ -47,10 +47,10 @@
 \node[slot, fill=q1amber!14, minimum width=2.95cm, anchor=west] (dm) at (dd.east) {$W_1 \odot \tilde{b}^{(m-1)}$};
 
 \draw[qarr, draw=q1teal] (5.725, -3.90) -- node[right=3pt, font=\sffamily\fontsize{7.1}{8.5}\selectfont, text=q1teal]
-    {Exactly \textbf{1 multiplicative level} (\textbf{0 extra depth} for coalition masks) $\bullet$ $O(1)$ NN cost in $m$} (5.725, -4.54);
+    {Single BSGS matrix product (no extra multiplicative depth for masking)} (5.725, -4.54);
 
 % (c) Parallel Layer-1 pre-activations
-\node[steplbl] at (0, -4.78) {(c) Parallel Layer-1 pre-activations $\llbracket Z_1 \rrbracket$ for all $m$ coalitions inside 1 ciphertext:};
+\node[steplbl] at (0, -4.78) {(c) First-layer pre-activations $\llbracket Z_1 \rrbracket$ for all $m$ perturbed samples in one ciphertext:};
 \node[slot, fill=q1teal!14, minimum width=2.40cm, anchor=west] (z0) at (0.15, -5.38) {$W_1 x_0 + \beta_1$ (orig.)};
 \node[slot, fill=q1teal!14, minimum width=2.55cm, anchor=west] (z1) at (z0.east) {$W_1(\tilde{b}^{(1)}{\odot}x_0){+}\tilde{\beta}_1^{(1)}$};
 \node[slot, fill=q1teal!14, minimum width=2.55cm, anchor=west] (z2) at (z1.east) {$W_1(\tilde{b}^{(2)}{\odot}x_0){+}\tilde{\beta}_1^{(2)}$};
@@ -58,6 +58,6 @@
 \node[slot, fill=q1teal!14, minimum width=2.95cm, anchor=west] (zm) at (zd.east) {$W_1(\tilde{b}^{(m-1)}{\odot}x_0){+}\tilde{\beta}_1^{(m-1)}$};
 
 \node[font=\sffamily\fontsize{6.6}{7.8}\selectfont, text=q1slate, anchor=west] at (0.15, -5.92)
-    {where $\tilde{\beta}_1^{(c)} = W_1((\mathbf{1}-\tilde{b}^{(c)}) \odot x_{\text{base}}) + \beta_1$ absorbs the baseline offset offline at 0 multiplicative depth (Theorem~2).};
+    {where $\tilde{\beta}_1^{(c)} = W_1((\mathbf{1}-\tilde{b}^{(c)}) \odot x_{\text{base}}) + \beta_1$ absorbs the baseline offset offline (Proposition~2).};
 
 \end{tikzpicture}
