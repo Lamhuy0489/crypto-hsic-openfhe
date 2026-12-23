@@ -1,0 +1,253 @@
+{
+  "mimic": {
+    "name": "MIMIC-IV",
+    "n_blk": 64,
+    "b_step": 8,
+    "g_step": 8,
+    "feature_names": [
+      "anchor_age",
+      "BUN_Mean",
+      "BUN_Min",
+      "BUN_Max",
+      "Creatinine_Mean",
+      "Creatinine_Min",
+      "Creatinine_Max",
+      "Glucose_Mean",
+      "Glucose_Min",
+      "Glucose_Max",
+      "Hemoglobin_Mean",
+      "Hemoglobin_Min",
+      "Hemoglobin_Max",
+      "Potassium_Mean",
+      "Potassium_Min",
+      "Potassium_Max",
+      "Sodium_Mean",
+      "Sodium_Min",
+      "Sodium_Max",
+      "WBC_Mean",
+      "WBC_Min",
+      "WBC_Max",
+      "HeartRate_Mean",
+      "HeartRate_Min",
+      "HeartRate_Max",
+      "RespRate_Mean",
+      "RespRate_Min",
+      "RespRate_Max",
+      "SpO2_Mean",
+      "SpO2_Min",
+      "SpO2_Max",
+      "SysBP_Mean",
+      "SysBP_Min",
+      "SysBP_Max",
+      "DiasBP_Mean",
+      "DiasBP_Min",
+      "DiasBP_Max",
+      "gender_M",
+      "race_group_Black",
+      "race_group_Hispanic",
+      "race_group_Other",
+      "race_group_White"
+    ],
+    "bounds": [
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      },
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -11.0,
+        "safe_b": 11.0
+      }
+    ],
+    "bounds_4l": [
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -8.0,
+        "safe_b": 8.0
+      },
+      {
+        "safe_a": -8.0,
+        "safe_b": 8.0
+      },
+      {
+        "safe_a": -11.0,
+        "safe_b": 11.0
+      }
+    ],
+    "all_features_masked": true,
+    "n_queries": 20,
+    "pos_queries": 3
+  },
+  "ecg": {
+    "name": "Leipzig ECG",
+    "n_blk": 32,
+    "b_step": 4,
+    "g_step": 8,
+    "feature_names": [
+      "age",
+      "gender_M",
+      "hjorth_comp",
+      "power_vhf",
+      "spectral_entropy",
+      "power_lf",
+      "entropy",
+      "kurtosis",
+      "std",
+      "pre_rr",
+      "post_rr",
+      "form_factor",
+      "peak_freq",
+      "power_vlf",
+      "hjorth_mob",
+      "iqr",
+      "power_hf",
+      "p2p",
+      "mad",
+      "total_power"
+    ],
+    "bounds": [
+      {
+        "safe_a": -11.0,
+        "safe_b": 11.0
+      },
+      {
+        "safe_a": -15.0,
+        "safe_b": 15.0
+      },
+      {
+        "safe_a": -14.0,
+        "safe_b": 14.0
+      }
+    ],
+    "bounds_4l": null,
+    "all_features_masked": true,
+    "n_queries": 20,
+    "pos_queries": 13
+  },
+  "adult": {
+    "name": "UCI Adult",
+    "n_blk": 64,
+    "b_step": 8,
+    "g_step": 8,
+    "feature_names": [
+      "age",
+      "education-num",
+      "capital-gain",
+      "capital-loss",
+      "hours-per-week",
+      "native_country_US",
+      "workclass_Local-gov",
+      "workclass_Private",
+      "workclass_Self-emp-inc",
+      "workclass_Self-emp-not-inc",
+      "workclass_State-gov",
+      "workclass_Without-pay",
+      "marital-status_Married-AF-spouse",
+      "marital-status_Married-civ-spouse",
+      "marital-status_Married-spouse-absent",
+      "marital-status_Never-married",
+      "marital-status_Separated",
+      "marital-status_Widowed",
+      "occupation_Armed-Forces",
+      "occupation_Craft-repair",
+      "occupation_Exec-managerial",
+      "occupation_Farming-fishing",
+      "occupation_Handlers-cleaners",
+      "occupation_Machine-op-inspct",
+      "occupation_Other-service",
+      "occupation_Priv-house-serv",
+      "occupation_Prof-specialty",
+      "occupation_Protective-serv",
+      "occupation_Sales",
+      "occupation_Tech-support",
+      "occupation_Transport-moving",
+      "relationship_Not-in-family",
+      "relationship_Other-relative",
+      "relationship_Own-child",
+      "relationship_Unmarried",
+      "relationship_Wife",
+      "race_Asian-Pac-Islander",
+      "race_Black",
+      "race_Other",
+      "race_White",
+      "sex_Male"
+    ],
+    "bounds": [
+      {
+        "safe_a": -8.0,
+        "safe_b": 8.0
+      },
+      {
+        "safe_a": -7.0,
+        "safe_b": 7.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      }
+    ],
+    "bounds_4l": null,
+    "all_features_masked": true,
+    "n_queries": 20,
+    "pos_queries": 5
+  },
+  "heloc": {
+    "name": "FICO HELOC",
+    "n_blk": 32,
+    "b_step": 4,
+    "g_step": 8,
+    "feature_names": [
+      "ExternalRiskEstimate",
+      "MSinceOldestTradeOpen",
+      "MSinceMostRecentTradeOpen",
+      "AverageMInFile",
+      "NumSatisfactoryTrades",
+      "NumTrades60Ever2DerogPubRec",
+      "NumTrades90Ever2DerogPubRec",
+      "PercentTradesNeverDelq",
+      "MSinceMostRecentDelq",
+      "MaxDelq2PublicRecLast12M",
+      "MaxDelqEver",
+      "NumTotalTrades",
+      "NumTradesOpeninLast12M",
+      "PercentInstallTrades",
+      "MSinceMostRecentInqexcl7days",
+      "NumInqLast6M",
+      "NumInqLast6Mexcl7days",
+      "NetFractionRevolvingBurden",
+      "NetFractionInstallBurden",
+      "NumRevolvingTradesWBalance",
+      "NumInstallTradesWBalance",
+      "NumBank2NatlTradesWHighUtilization",
+      "PercentTradesWBalance"
+    ],
+    "bounds": [
+      {
+        "safe_a": -9.0,
+        "safe_b": 9.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      },
+      {
+        "safe_a": -10.0,
+        "safe_b": 10.0
+      }
+    ],
+    "bounds_4l": null,
+    "all_features_masked": true,
+    "n_queries": 20,
+    "pos_queries": 10
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "MIMIC-IV": {
+    "tau_star": 0.1,
+    "target_pos_frac_pct": 13.5,
+    "q50_leaked64": {
+      "agree_pct": 74.4,
+      "auroc": 0.6381
+    },
+    "q50_only_p0": {
+      "agree_pct": 53.4,
+      "auroc": 0.567
+    },
+    "q50_noisy_025": {
+      "agree_pct": 47.1,
+      "auroc": 0.5381
+    },
+    "q50_repeat50x_avg": {
+      "agree_pct": 52.9,
+      "auroc": 0.5613
+    },
+    "q3200_only_p0": {
+      "agree_pct": 80.1,
+      "auroc": 0.8446
+    },
+    "q3200_noisy_025": {
+      "agree_pct": 44.5,
+      "auroc": 0.7624
+    }
+  },
+  "Leipzig ECG": {
+    "tau_star": 0.05,
+    "target_pos_frac_pct": 86.7,
+    "q50_leaked64": {
+      "agree_pct": 74.5,
+      "auroc": 0.8148
+    },
+    "q50_only_p0": {
+      "agree_pct": 75.6,
+      "auroc": 0.7825
+    },
+    "q50_noisy_025": {
+      "agree_pct": 74.9,
+      "auroc": 0.7269
+    },
+    "q50_repeat50x_avg": {
+      "agree_pct": 75.5,
+      "auroc": 0.7803
+    },
+    "q3200_only_p0": {
+      "agree_pct": 90.2,
+      "auroc": 0.8679
+    },
+    "q3200_noisy_025": {
+      "agree_pct": 86.8,
+      "auroc": 0.7637
+    }
+  },
+  "UCI Adult": {
+    "tau_star": 0.11,
+    "target_pos_frac_pct": 30.0,
+    "q50_leaked64": {
+      "agree_pct": 94.2,
+      "auroc": 0.9825
+    },
+    "q50_only_p0": {
+      "agree_pct": 68.8,
+      "auroc": 0.9335
+    },
+    "q50_noisy_025": {
+      "agree_pct": 63.5,
+      "auroc": 0.9298
+    },
+    "q50_repeat50x_avg": {
+      "agree_pct": 68.0,
+      "auroc": 0.9322
+    },
+    "q3200_only_p0": {
+      "agree_pct": 97.4,
+      "auroc": 0.9971
+    },
+    "q3200_noisy_025": {
+      "agree_pct": 52.9,
+      "auroc": 0.9899
+    }
+  },
+  "FICO HELOC": {
+    "tau_star": 0.07,
+    "target_pos_frac_pct": 68.9,
+    "q50_leaked64": {
+      "agree_pct": 93.9,
+      "auroc": 0.9886
+    },
+    "q50_only_p0": {
+      "agree_pct": 78.2,
+      "auroc": 0.8521
+    },
+    "q50_noisy_025": {
+      "agree_pct": 77.4,
+      "auroc": 0.8353
+    },
+    "q50_repeat50x_avg": {
+      "agree_pct": 78.1,
+      "auroc": 0.8495
+    },
+    "q3200_only_p0": {
+      "agree_pct": 95.0,
+      "auroc": 0.9941
+    },
+    "q3200_noisy_025": {
+      "agree_pct": 79.7,
+      "auroc": 0.9825
+    }
+  }
+}

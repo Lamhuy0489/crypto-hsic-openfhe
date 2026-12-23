@@ -4,7 +4,9 @@
 
 # 1. Credentialed / Third-Party Datasets (MUST NOT be committed — see data/README.md)
 data/*.csv
+data/**/*.csv
 data/*.parquet
+data/**/*.parquet
 data/*.tsv
 experiments/**/eval_bundle_dataset/*.npz
 *.npz
@@ -28,6 +30,7 @@ experiments/**/checkpoints/
 *.out
 *.synctex.gz
 *.toc
+*.zip
 latex_manuscript_vi/*.zip
 
 # 5. Python, Caches, Wheels & Archives

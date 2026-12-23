@@ -1,0 +1,481 @@
+{
+  "dataset": "Leipzig Heart Center ECG-Database v1.0.0 (39 subjects, 113,846 beats)",
+  "split_meta": {
+    "train_subjects": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      10,
+      12,
+      13,
+      15,
+      16,
+      17,
+      18,
+      20,
+      23,
+      24,
+      25,
+      26,
+      28,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "val_subjects": [
+      3,
+      9,
+      19,
+      22,
+      27,
+      109
+    ],
+    "test_subjects": [
+      5,
+      11,
+      14,
+      21,
+      29,
+      100
+    ],
+    "n_beats": {
+      "train": 84780,
+      "val": 19918,
+      "test": 9148
+    },
+    "pos_rate_pct": {
+      "train": 65.93,
+      "val": 74.63,
+      "test": 64.88
+    },
+    "selected_18_waveform": [
+      "hjorth_comp",
+      "power_vhf",
+      "spectral_entropy",
+      "power_lf",
+      "entropy",
+      "kurtosis",
+      "std",
+      "pre_rr",
+      "post_rr",
+      "form_factor",
+      "peak_freq",
+      "power_vlf",
+      "hjorth_mob",
+      "iqr",
+      "power_hf",
+      "p2p",
+      "mad",
+      "total_power"
+    ],
+    "feature_names_20": [
+      "age",
+      "gender_M",
+      "hjorth_comp",
+      "power_vhf",
+      "spectral_entropy",
+      "power_lf",
+      "entropy",
+      "kurtosis",
+      "std",
+      "pre_rr",
+      "post_rr",
+      "form_factor",
+      "peak_freq",
+      "power_vlf",
+      "hjorth_mob",
+      "iqr",
+      "power_hf",
+      "p2p",
+      "mad",
+      "total_power"
+    ]
+  },
+  "outer_subject_disjoint_results": {
+    "Square_NonDP": {
+      "auroc_mean": 0.5608,
+      "auroc_std": 0.0737,
+      "cheb15_agree_mean": 100.0,
+      "cheb15_rmse_mean": 0.3311,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -6.46,
+              5.52,
+              -8.0,
+              8.0
+            ],
+            [
+              -29.56,
+              29.94,
+              -32.0,
+              32.0
+            ],
+            [
+              -56.16,
+              666.03,
+              -668.0,
+              668.0
+            ]
+          ],
+          "exact_auroc": 0.6335004618715407,
+          "exact_auprc": 0.7593983291134813,
+          "cheb15_auroc": 0.7010336850269454,
+          "cheb15_agree_pct": 100.0,
+          "cheb15_rmse": 0.3238795801301154,
+          "val_auroc": 0.7263468385467227,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -7.21,
+              6.99,
+              -9.0,
+              9.0
+            ],
+            [
+              -41.98,
+              33.72,
+              -44.0,
+              44.0
+            ],
+            [
+              -109.44,
+              836.1,
+              -838.0,
+              838.0
+            ]
+          ],
+          "exact_auroc": 0.5890636475501929,
+          "exact_auprc": 0.7064824496557045,
+          "cheb15_auroc": 0.6392587925369531,
+          "cheb15_agree_pct": 100.0,
+          "cheb15_rmse": 0.35533153138433354,
+          "val_auroc": 0.8171409164437854,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -6.44,
+              6.37,
+              -8.0,
+              8.0
+            ],
+            [
+              -41.1,
+              37.94,
+              -43.0,
+              43.0
+            ],
+            [
+              -46.11,
+              732.36,
+              -734.0,
+              734.0
+            ]
+          ],
+          "exact_auroc": 0.4598385455464597,
+          "exact_auprc": 0.6199076480479597,
+          "cheb15_auroc": 0.5138865618324462,
+          "cheb15_agree_pct": 100.0,
+          "cheb15_rmse": 0.31396116051716305,
+          "val_auroc": 0.8210882972146775,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        }
+      ]
+    },
+    "SiLU_NonDP": {
+      "auroc_mean": 0.9516,
+      "auroc_std": 0.041,
+      "cheb15_agree_mean": 97.45,
+      "cheb15_rmse_mean": 0.0306,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -7.76,
+              9.61,
+              -12.0,
+              12.0
+            ],
+            [
+              -10.1,
+              6.71,
+              -12.0,
+              12.0
+            ],
+            [
+              -9.85,
+              8.8,
+              -12.0,
+              12.0
+            ]
+          ],
+          "exact_auroc": 0.8942050132792985,
+          "exact_auprc": 0.9549962603070423,
+          "cheb15_auroc": 0.9285886029034848,
+          "cheb15_agree_pct": 94.65456930476607,
+          "cheb15_rmse": 0.05147265765233714,
+          "val_auroc": 0.5971285004582106,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -8.94,
+              7.33,
+              -11.0,
+              11.0
+            ],
+            [
+              -13.45,
+              7.18,
+              -15.0,
+              15.0
+            ],
+            [
+              -10.6,
+              10.83,
+              -13.0,
+              13.0
+            ]
+          ],
+          "exact_auroc": 0.9875554527717667,
+          "exact_auprc": 0.9926651685451222,
+          "cheb15_auroc": 0.9904665676061681,
+          "cheb15_agree_pct": 98.80848272846524,
+          "cheb15_rmse": 0.02458075591623212,
+          "val_auroc": 0.6200623009286894,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -7.77,
+              6.96,
+              -10.0,
+              10.0
+            ],
+            [
+              -10.01,
+              6.57,
+              -12.0,
+              12.0
+            ],
+            [
+              -11.44,
+              9.35,
+              -13.0,
+              13.0
+            ]
+          ],
+          "exact_auroc": 0.9731706517672126,
+          "exact_auprc": 0.9863042407470319,
+          "cheb15_auroc": 0.9771075330815653,
+          "cheb15_agree_pct": 98.87407083515522,
+          "cheb15_rmse": 0.015869742232522178,
+          "val_auroc": 0.6460762936086364,
+          "n_train": 84780,
+          "steps": 0,
+          "q": 0.00604,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        }
+      ]
+    },
+    "SiLU_DPSGD": {
+      "auroc_mean": 0.9465,
+      "auroc_std": 0.0185,
+      "cheb15_agree_mean": 96.32,
+      "cheb15_rmse_mean": 0.0369,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -8.59,
+              9.27,
+              -11.0,
+              11.0
+            ],
+            [
+              -13.13,
+              6.03,
+              -15.0,
+              15.0
+            ],
+            [
+              -11.72,
+              8.3,
+              -14.0,
+              14.0
+            ]
+          ],
+          "exact_auroc": 0.9615617210096619,
+          "exact_auprc": 0.9783539399127634,
+          "cheb15_auroc": 0.960827367547225,
+          "cheb15_agree_pct": 99.4971578487101,
+          "cheb15_rmse": 0.023841302391877126,
+          "val_auroc": 0.6491051896649634,
+          "n_train": 84780,
+          "steps": 3300,
+          "q": 0.00604,
+          "sigma_dp": 1.15,
+          "eps_renyi": 1.9617,
+          "eps_balle": 1.639
+        },
+        {
+          "bounds": [
+            [
+              -8.51,
+              8.95,
+              -11.0,
+              11.0
+            ],
+            [
+              -10.03,
+              7.08,
+              -12.0,
+              12.0
+            ],
+            [
+              -11.64,
+              9.23,
+              -14.0,
+              14.0
+            ]
+          ],
+          "exact_auroc": 0.9576232402536976,
+          "exact_auprc": 0.9772989510936033,
+          "cheb15_auroc": 0.923204358032645,
+          "cheb15_agree_pct": 99.15828596414516,
+          "cheb15_rmse": 0.019696264229217872,
+          "val_auroc": 0.7313953359109218,
+          "n_train": 84780,
+          "steps": 3300,
+          "q": 0.00604,
+          "sigma_dp": 1.15,
+          "eps_renyi": 1.9617,
+          "eps_balle": 1.639
+        },
+        {
+          "bounds": [
+            [
+              -7.31,
+              7.18,
+              -9.0,
+              9.0
+            ],
+            [
+              -11.47,
+              7.34,
+              -13.0,
+              13.0
+            ],
+            [
+              -13.46,
+              10.23,
+              -15.0,
+              15.0
+            ]
+          ],
+          "exact_auroc": 0.9204391070291263,
+          "exact_auprc": 0.9653351272441902,
+          "cheb15_auroc": 0.9143665778583266,
+          "cheb15_agree_pct": 90.30389156099695,
+          "cheb15_rmse": 0.0672780217056004,
+          "val_auroc": 0.7343721902691877,
+          "n_train": 84780,
+          "steps": 3300,
+          "q": 0.00604,
+          "sigma_dp": 1.15,
+          "eps_renyi": 1.9617,
+          "eps_balle": 1.639
+        }
+      ]
+    }
+  },
+  "group_cv5_results": {
+    "20f_NonDP": {
+      "mean": 0.8973,
+      "std": 0.1448,
+      "folds": [
+        0.9752,
+        0.9688,
+        0.9707,
+        0.6078,
+        0.9641
+      ]
+    },
+    "20f_DPSGD": {
+      "mean": 0.8662,
+      "std": 0.1478,
+      "folds": [
+        0.9627,
+        0.8675,
+        0.9771,
+        0.5803,
+        0.9435
+      ]
+    },
+    "18f_NonDP": {
+      "mean": 0.8816,
+      "std": 0.1512,
+      "folds": [
+        0.9768,
+        0.9437,
+        0.9365,
+        0.5808,
+        0.9701
+      ]
+    },
+    "18f_DPSGD": {
+      "mean": 0.9117,
+      "std": 0.0863,
+      "folds": [
+        0.9814,
+        0.9285,
+        0.9426,
+        0.7429,
+        0.9632
+      ]
+    }
+  },
+  "elapsed_s": 493.0
+}

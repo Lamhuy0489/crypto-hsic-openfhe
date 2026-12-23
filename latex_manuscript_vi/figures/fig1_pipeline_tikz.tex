@@ -1,6 +1,6 @@
 % ==============================================================================
 % Figure 1: End-to-End Crypto-HSIC Architecture (Native LaTeX TikZ)
-% Conceptual step names only (no library API calls or raw level counts)
+% Uses unified binary mask notation S and s_bar_k, >= 8.5pt rendered print size
 % ==============================================================================
 \begin{tikzpicture}[
     font=\sffamily,
@@ -8,108 +8,108 @@
     node distance=6mm and 6mm,
     qbox/.style={
         rectangle, rounded corners=2.5pt, draw=#1, fill=#1!7,
-        line width=0.7pt, align=center, inner xsep=5pt, inner ysep=4.5pt,
-        text=black!90, font=\sffamily\fontsize{7.8}{9.6}\selectfont
+        line width=0.8pt, align=center, inner xsep=4.5pt, inner ysep=5pt,
+        text=black!90, font=\sffamily\fontsize{9.6}{11.4}\selectfont
     },
     qwhite/.style={
         rectangle, rounded corners=2.5pt, draw=#1, fill=white,
-        line width=0.7pt, align=center, inner xsep=5pt, inner ysep=4.5pt,
-        text=black!90, font=\sffamily\fontsize{7.8}{9.6}\selectfont
+        line width=0.8pt, align=center, inner xsep=4.5pt, inner ysep=5pt,
+        text=black!90, font=\sffamily\fontsize{9.6}{11.4}\selectfont
     },
     qzone/.style={
         rectangle, rounded corners=4pt, draw=q1slate!55, fill=q1bg,
-        densely dashed, line width=0.65pt
+        densely dashed, line width=0.7pt
     },
     zhead/.style={
-        font=\sffamily\bfseries\fontsize{7.2}{8.5}\selectfont,
+        font=\sffamily\bfseries\fontsize{9.4}{11.0}\selectfont,
         text=q1slate, anchor=west
     },
-    qarr/.style={-{Stealth[length=4.5pt,width=3.2pt]}, line width=0.8pt, draw=q1slate!85!black},
+    qarr/.style={-{Stealth[length=5.2pt,width=3.6pt]}, line width=0.9pt, draw=q1slate!85!black},
     qlbl/.style={
-        font=\sffamily\fontsize{6.9}{8.2}\selectfont,
-        text=black!80, fill=white, inner sep=1.6pt, rounded corners=1.2pt, align=center
+        font=\sffamily\fontsize{9.2}{10.8}\selectfont,
+        text=black!85, fill=white, inner sep=2pt, rounded corners=1.2pt, align=center
     }
 ]
 
 % ==================== ROW 1: OFFLINE PREPARATION ==============================
-\node[qwhite=q1slate, text width=4.8cm, minimum height=1.10cm] (off1) at (0, 0) {%
+\node[qwhite=q1slate, text width=5.45cm, minimum height=1.35cm] (off1) at (0, 0) {%
     \textbf{Differentially Private Training}\\
-    \footnotesize MLP without batch norm, bounded activations
+    No-BN MLP, bounded activations
 };
 
-\node[qwhite=q1slate, text width=4.8cm, minimum height=1.10cm, right=9mm of off1] (off2) {%
+\node[qwhite=q1slate, text width=5.45cm, minimum height=1.35cm, right=7mm of off1] (off2) {%
     \textbf{Plaintext Pre-Encoding}\\
-    \footnotesize Fused first-layer weights \& binary masks $\tilde{B}$
+    Fused layer-1 weights \& mask $S$
 };
 
 \begin{pgfonlayer}{background}
-    \node[qzone, fit=(off1)(off2), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_off) {};
-    \node[zhead] at ([xshift=6pt, yshift=-6pt]z_off.north west)
+    \node[qzone, fit=(off1)(off2), inner xsep=8pt, inner ysep=12pt, yshift=5pt] (z_off) {};
+    \node[zhead] at ([xshift=6pt, yshift=-7.5pt]z_off.north west)
         {Offline Phase (Model Owner)};
 \end{pgfonlayer}
 
 \draw[qarr] (off1.east) -- (off2.west);
 
 % ==================== ROW 2: TRUSTED CLIENT ===================================
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.12cm, below=11.5mm of off1] (cli1) {%
+\node[qbox=q1blue, text width=5.45cm, minimum height=1.35cm, below=13.5mm of off1] (cli1) {%
     \textbf{(1) Query Encryption}\\
-    \footnotesize Pack single query $x_0$ into one ciphertext $\llbracket c_{\text{in}} \rrbracket$
+    Pack record $x_0$ into $\llbracket c_{\text{in}} \rrbracket$
 };
 
-\node[qbox=q1teal, text width=4.8cm, minimum height=1.12cm, right=9mm of cli1] (cli2) {%
+\node[qbox=q1teal, text width=5.45cm, minimum height=1.35cm, right=7mm of cli1] (cli2) {%
     \textbf{(6) Noise-Flooded Decryption}\\
-    \footnotesize Recover prediction $p_0$ and scores $\widehat{\mathrm{HSIC}}$
+    Recover $p_0$ and scores $\widehat{\mathrm{HSIC}}$
 };
 
 \begin{pgfonlayer}{background}
-    \node[qzone, draw=q1blue!45, fill=q1blue!3, fit=(cli1)(cli2), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_cli) {};
-    \node[zhead, text=q1blue] at ([xshift=6pt, yshift=-6pt]z_cli.north west)
+    \node[qzone, draw=q1blue!45, fill=q1blue!3, fit=(cli1)(cli2), inner xsep=8pt, inner ysep=12pt, yshift=5pt] (z_cli) {};
+    \node[zhead, text=q1blue] at ([xshift=6pt, yshift=-7.5pt]z_cli.north west)
         {Client (Holds Secret Key $sk$)};
 \end{pgfonlayer}
 
-% ==================== ROW 3–5: SERVER =========================================
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.16cm, below=13mm of cli1] (srv2) {%
-    \textbf{(2) Filter, Replicate \& Mask Fusion}\\
-    \footnotesize Filter slots, replicate $m$ copies, fuse layer~1
+% ==================== ROW 3-5: SERVER =========================================
+\node[qbox=q1blue, text width=5.45cm, minimum height=1.38cm, below=15.5mm of cli1] (srv2) {%
+    \textbf{(2) Filter, Replicate \& Fuse}\\
+    Filter slots, replicate $m\times$, fuse layer~1
 };
 
-\node[qbox=q1blue, text width=4.8cm, minimum height=1.16cm, right=9mm of srv2] (srv3) {%
+\node[qbox=q1blue, text width=5.45cm, minimum height=1.38cm, right=7mm of srv2] (srv3) {%
     \textbf{(3) Encrypted Neural Inference}\\
-    \footnotesize BSGS linear layers \& polynomial activations
+    BSGS linear layers \& Chebyshev acts
 };
 
-\node[qbox=q1amber, text width=4.8cm, minimum height=1.08cm, below=11mm of srv2] (boot) {%
+\node[qbox=q1amber, text width=5.45cm, minimum height=1.30cm, below=13.5mm of srv2] (boot) {%
     \textbf{Slot-Periodic Bootstrapping}\\
-    \footnotesize Optional refresh for deeper networks
+    Optional refresh for deeper networks
 };
 
-\node[qbox=q1teal, text width=4.8cm, minimum height=1.08cm, below=11mm of srv3] (srv4) {%
+\node[qbox=q1teal, text width=5.45cm, minimum height=1.30cm, below=13.5mm of srv3] (srv4) {%
     \textbf{(4) Encrypted HSIC Attribution}\\
-    \footnotesize Binary kernel reduction \& symmetric QFF
+    Binary kernel \& QFF ($D{=}4$)
 };
 
-\node[qbox=q1teal, text width=10.55cm, minimum height=0.98cm, below=7.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
-    \textbf{(5) Perturbation Erasure \& Output Packing (Optional Output Noise $\sigma_{\text{out}}$)}\\
-    \footnotesize Discard $m{-}1$ perturbed predictions and pack $(p_0, \widehat{\mathrm{HSIC}}_{1..d})$ into one ciphertext $\llbracket c_{\text{out}} \rrbracket$
+\node[qbox=q1teal, text width=11.65cm, minimum height=1.25cm, below=8.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
+    \textbf{(5) Perturbation Erasure \& Output Packing (Optional Noise $\sigma_{\text{out}}$)}\\
+    Discard $m{-}1$ perturbed outputs; pack $(p_0, \widehat{\mathrm{HSIC}}_{1..d})$ into $\llbracket c_{\text{out}} \rrbracket$
 };
 
 \begin{pgfonlayer}{background}
-    \node[qzone, fit=(srv2)(srv3)(boot)(srv4)(srv5), inner xsep=9pt, inner ysep=10pt, yshift=3.5pt] (z_srv) {};
-    \node[zhead, anchor=east] at ([xshift=-6pt, yshift=-6pt]z_srv.north east)
+    \node[qzone, fit=(srv2)(srv3)(boot)(srv4)(srv5), inner xsep=8pt, inner ysep=12pt, yshift=5pt] (z_srv) {};
+    \node[zhead, anchor=east] at ([xshift=-6pt, yshift=-7.5pt]z_srv.north east)
         {Semi-Honest Server (128-bit CKKS)};
 \end{pgfonlayer}
 
 % ==================== ORTHOGONAL CONNECTORS ===================================
-\draw[qarr, draw=q1blue] (cli1.south) -- node[qlbl, text=q1blue, yshift=1pt] {Encrypted query $\llbracket c_{\text{in}} \rrbracket$} (srv2.north);
+\draw[qarr, draw=q1blue] (cli1.south) -- node[qlbl, text=q1blue, yshift=1.5pt] {Encrypted query $\llbracket c_{\text{in}} \rrbracket$} (srv2.north);
 
 \draw[qarr, dashed, draw=q1slate] (off1.west) -- ++(-8mm, 0) |- (srv2.west)
-    node[pos=0.25, qlbl, rotate=90, anchor=south] {Model $\theta$, fused plaintexts, $\bar{b}_k$};
+    node[pos=0.25, qlbl, rotate=90, anchor=south] {Model $\theta$, fused plaintexts, $\bar{s}_k$};
 
 \draw[qarr, draw=q1blue] (srv2.east) -- (srv3.west);
-\draw[qarr, draw=q1blue] ([xshift=9mm]srv3.south) -- ([xshift=9mm]srv4.north);
+\draw[qarr, draw=q1blue] ([xshift=11mm]srv3.south) -- ([xshift=11mm]srv4.north);
 
-\draw[qarr, <->, draw=q1amber] ([xshift=-11mm]srv3.south) -- ++(0, -5.5mm) -| (boot.north)
-    node[pos=0.27, qlbl, text=q1amber] {Ciphertext refresh};
+\draw[qarr, <->, draw=q1amber] ([xshift=-12mm]srv3.south) -- ++(0, -6.8mm) -| (boot.north)
+    node[pos=0.26, qlbl, text=q1amber] {Ciphertext refresh};
 
 \draw[qarr, draw=q1teal] (srv4.south) -- (srv4.south |- srv5.north);
 

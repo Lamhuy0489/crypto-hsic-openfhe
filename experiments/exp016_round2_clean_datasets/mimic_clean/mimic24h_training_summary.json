@@ -1,0 +1,487 @@
+{
+  "dataset": "Official PhysioNet MIMIC-IV v2.2 (Adult first ICU stay >= 24h, alive@24h, [intime, intime+24h])",
+  "n_total": 39521,
+  "n_train": 27664,
+  "n_val": 5928,
+  "n_test": 5929,
+  "n_features_encoded": 42,
+  "feature_names": [
+    "anchor_age",
+    "BUN_Mean",
+    "BUN_Min",
+    "BUN_Max",
+    "Creatinine_Mean",
+    "Creatinine_Min",
+    "Creatinine_Max",
+    "Glucose_Mean",
+    "Glucose_Min",
+    "Glucose_Max",
+    "Hemoglobin_Mean",
+    "Hemoglobin_Min",
+    "Hemoglobin_Max",
+    "Potassium_Mean",
+    "Potassium_Min",
+    "Potassium_Max",
+    "Sodium_Mean",
+    "Sodium_Min",
+    "Sodium_Max",
+    "WBC_Mean",
+    "WBC_Min",
+    "WBC_Max",
+    "HeartRate_Mean",
+    "HeartRate_Min",
+    "HeartRate_Max",
+    "RespRate_Mean",
+    "RespRate_Min",
+    "RespRate_Max",
+    "SpO2_Mean",
+    "SpO2_Min",
+    "SpO2_Max",
+    "SysBP_Mean",
+    "SysBP_Min",
+    "SysBP_Max",
+    "DiasBP_Mean",
+    "DiasBP_Min",
+    "DiasBP_Max",
+    "gender_M",
+    "race_group_Black",
+    "race_group_Hispanic",
+    "race_group_Other",
+    "race_group_White"
+  ],
+  "pos_rate_pct": 9.68,
+  "results": {
+    "Square_NonDP": {
+      "auroc_mean": 0.8246,
+      "auroc_std": 0.0028,
+      "auprc_mean": 0.372,
+      "cheb_agree_mean": 100.0,
+      "cheb_rmse_mean": 0.0469,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -4.05,
+              5.72,
+              -8.0,
+              8.0
+            ],
+            [
+              -11.06,
+              11.2,
+              -13.0,
+              13.0
+            ],
+            [
+              -19.81,
+              46.7,
+              -49.0,
+              49.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8245392465929461,
+          "exact_auprc": 0.36630406747770655,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8245688519310163,
+          "cheb_agree_pct": 100.0,
+          "cheb_rmse": 0.10082541123483083,
+          "val_auroc": 0.8342957949964793,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -4.13,
+              4.11,
+              -6.0,
+              6.0
+            ],
+            [
+              -6.02,
+              7.46,
+              -9.0,
+              9.0
+            ],
+            [
+              -18.79,
+              13.69,
+              -21.0,
+              21.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8212169420613773,
+          "exact_auprc": 0.35842966108442353,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8203931979295784,
+          "cheb_agree_pct": 100.0,
+          "cheb_rmse": 0.019277590643760757,
+          "val_auroc": 0.8093671864729748,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -5.38,
+              4.43,
+              -7.0,
+              7.0
+            ],
+            [
+              -7.29,
+              7.12,
+              -9.0,
+              9.0
+            ],
+            [
+              -20.05,
+              8.9,
+              -22.0,
+              22.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8281816791757353,
+          "exact_auprc": 0.3912368743711672,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8284730152223491,
+          "cheb_agree_pct": 100.0,
+          "cheb_rmse": 0.020671291342101692,
+          "val_auroc": 0.8226920769127645,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        }
+      ]
+    },
+    "SiLU_NonDP": {
+      "auroc_mean": 0.8396,
+      "auroc_std": 0.0013,
+      "auprc_mean": 0.3999,
+      "cheb_agree_mean": 99.36,
+      "cheb_rmse_mean": 0.0089,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -7.78,
+              6.46,
+              -10.0,
+              10.0
+            ],
+            [
+              -8.13,
+              7.38,
+              -10.0,
+              10.0
+            ],
+            [
+              -9.5,
+              6.81,
+              -12.0,
+              12.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8377957687139896,
+          "exact_auprc": 0.3906764718957587,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8374624646606611,
+          "cheb_agree_pct": 99.39281497723056,
+          "cheb_rmse": 0.00898029310592017,
+          "val_auroc": 0.8434278191172968,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -8.11,
+              7.28,
+              -10.0,
+              10.0
+            ],
+            [
+              -8.61,
+              5.74,
+              -11.0,
+              11.0
+            ],
+            [
+              -9.09,
+              7.77,
+              -11.0,
+              11.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.840589894494383,
+          "exact_auprc": 0.4076112816869504,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8415886679875202,
+          "cheb_agree_pct": 99.12295496711081,
+          "cheb_rmse": 0.012184714618398686,
+          "val_auroc": 0.8295686314833157,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        },
+        {
+          "bounds": [
+            [
+              -7.01,
+              7.03,
+              -9.0,
+              9.0
+            ],
+            [
+              -7.47,
+              5.22,
+              -9.0,
+              9.0
+            ],
+            [
+              -8.46,
+              5.34,
+              -10.0,
+              10.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8405306838182427,
+          "exact_auprc": 0.4015173767484783,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8405339371520966,
+          "cheb_agree_pct": 99.56147748355541,
+          "cheb_rmse": 0.005627716892235955,
+          "val_auroc": 0.8301335157276009,
+          "n_train": 27664,
+          "steps": 0,
+          "q": 0.01851,
+          "sigma_dp": 0.0,
+          "eps_renyi": null,
+          "eps_balle": null
+        }
+      ]
+    },
+    "SiLU_DPSGD": {
+      "auroc_mean": 0.8144,
+      "auroc_std": 0.0017,
+      "auprc_mean": 0.3659,
+      "cheb_agree_mean": 99.97,
+      "cheb_rmse_mean": 0.0047,
+      "runs": [
+        {
+          "bounds": [
+            [
+              -7.64,
+              6.65,
+              -10.0,
+              10.0
+            ],
+            [
+              -6.24,
+              6.73,
+              -9.0,
+              9.0
+            ],
+            [
+              -9.47,
+              6.41,
+              -11.0,
+              11.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8139613569004839,
+          "exact_auprc": 0.354103503649689,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8141910422705666,
+          "cheb_agree_pct": 99.94940124810255,
+          "cheb_rmse": 0.006015647594696232,
+          "val_auroc": 0.8229510906561118,
+          "n_train": 27664,
+          "steps": 1620,
+          "q": 0.01851,
+          "sigma_dp": 1.25,
+          "eps_renyi": 3.8773,
+          "eps_balle": 3.3965
+        },
+        {
+          "bounds": [
+            [
+              -6.04,
+              6.28,
+              -8.0,
+              8.0
+            ],
+            [
+              -5.25,
+              5.24,
+              -7.0,
+              7.0
+            ],
+            [
+              -8.28,
+              6.84,
+              -10.0,
+              10.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.8167761413508493,
+          "exact_auprc": 0.37581450061165467,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.8167107493403866,
+          "cheb_agree_pct": 99.98313374936751,
+          "cheb_rmse": 0.0031546069862669816,
+          "val_auroc": 0.8087505645588502,
+          "n_train": 27664,
+          "steps": 1620,
+          "q": 0.01851,
+          "sigma_dp": 1.25,
+          "eps_renyi": 3.8773,
+          "eps_balle": 3.3965
+        },
+        {
+          "bounds": [
+            [
+              -6.85,
+              6.79,
+              -9.0,
+              9.0
+            ],
+            [
+              -5.87,
+              6.35,
+              -8.0,
+              8.0
+            ],
+            [
+              -8.89,
+              6.0,
+              -11.0,
+              11.0
+            ]
+          ],
+          "hidden_dims": [
+            48,
+            24
+          ],
+          "exact_auroc": 0.812579991346132,
+          "exact_auprc": 0.36791144799434217,
+          "cheb_deg": 15,
+          "cheb_auroc": 0.812183735282731,
+          "cheb_agree_pct": 99.96626749873502,
+          "cheb_rmse": 0.005004468778980519,
+          "val_auroc": 0.7995105095802546,
+          "n_train": 27664,
+          "steps": 1620,
+          "q": 0.01851,
+          "sigma_dp": 1.25,
+          "eps_renyi": 3.8773,
+          "eps_balle": 3.3965
+        }
+      ]
+    },
+    "Deep4L_SiLU_DPSGD": {
+      "bounds": [
+        [
+          -6.62,
+          7.35,
+          -9.0,
+          9.0
+        ],
+        [
+          -7.12,
+          6.64,
+          -9.0,
+          9.0
+        ],
+        [
+          -5.77,
+          5.53,
+          -8.0,
+          8.0
+        ],
+        [
+          -4.6,
+          5.82,
+          -8.0,
+          8.0
+        ],
+        [
+          -8.64,
+          9.03,
+          -11.0,
+          11.0
+        ]
+      ],
+      "hidden_dims": [
+        48,
+        32,
+        24,
+        16
+      ],
+      "exact_auroc": 0.812870676725975,
+      "exact_auprc": 0.3570792396104,
+      "cheb_deg": 13,
+      "cheb_auroc": 0.8120220445901938,
+      "cheb_agree_pct": 99.83133749367515,
+      "cheb_rmse": 0.011260884809990782,
+      "val_auroc": 0.8235029591343994,
+      "n_train": 27664,
+      "steps": 1620,
+      "q": 0.01851,
+      "sigma_dp": 1.25,
+      "eps_renyi": 3.8773,
+      "eps_balle": 3.3965
+    }
+  },
+  "elapsed_s": 119.5
+}
