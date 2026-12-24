@@ -96,6 +96,11 @@
 \renewcommand{\floatpagefraction}{0.75}
 \raggedbottom
 
+% Cân bằng lề trái/phải giữa trang chẵn và trang lẻ khi đọc trên màn hình, giữ nguyên khổ chữ chuẩn sn-jnl
+\AtBeginDocument{%
+  \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}%
+  \setlength{\evensidemargin}{\oddsidemargin}}
+
 \begin{document}
 
 \title[Crypto-HSIC: Giải thích đặc trưng trên dữ liệu bảng mã hóa]{Crypto-HSIC: Giải thích đặc trưng trên dữ liệu bảng mã hóa đồng cấu với mạng nơ-ron huấn luyện riêng tư vi phân}
