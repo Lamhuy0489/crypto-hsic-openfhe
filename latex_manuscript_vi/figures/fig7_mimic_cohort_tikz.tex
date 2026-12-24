@@ -1,0 +1,76 @@
+% ==============================================================================
+% Figure 7: MIMIC-IV v2.2 24-Hour Adult First-ICU-Stay Cohort Selection Flowchart
+% Native LaTeX TikZ, drawn at exact 12.2cm sn-jnl width (>= 8.5pt rendered font)
+% ==============================================================================
+\begin{tikzpicture}[
+    font=\sffamily,
+    >=Stealth,
+    mainbox/.style={
+        rectangle, rounded corners=2.5pt, draw=q1blue, fill=q1blue!7,
+        line width=0.8pt, align=center, text width=5.5cm, minimum height=1.05cm,
+        inner sep=4.5pt, text=black!90, font=\sffamily\fontsize{8.8}{10.5}\selectfont
+    },
+    finalbox/.style={
+        rectangle, rounded corners=2.5pt, draw=q1teal, fill=q1teal!10,
+        line width=0.95pt, align=center, text width=5.5cm, minimum height=1.15cm,
+        inner sep=4.5pt, text=black!90, font=\sffamily\fontsize{8.8}{10.5}\selectfont
+    },
+    exbox/.style={
+        rectangle, rounded corners=2.5pt, draw=q1slate!70, fill=q1bg,
+        densely dashed, line width=0.65pt, align=left, text width=4.95cm, minimum height=0.95cm,
+        inner sep=4.5pt, text=black!85, font=\sffamily\fontsize{8.4}{10.0}\selectfont
+    },
+    qarr/.style={-{Stealth[length=4.8pt,width=3.4pt]}, line width=0.85pt, draw=q1slate!85!black}
+]
+
+% Left column: main inclusion flow centered at x = 0 (edges at x = -2.95cm .. +2.95cm)
+\node[mainbox] (s1) at (0, 0) {%
+    \textbf{MIMIC-IV v2.2 ICU Stays}\\
+    $n = 73{,}181$ ICU admissions
+};
+
+\node[mainbox, below=10.5mm of s1] (s2) {%
+    \textbf{First Adult ICU Stay ($\ge 18$ yr)}\\
+    $n = 50{,}920$ unique patients (\texttt{subject\_id})
+};
+
+\node[mainbox, below=10.5mm of s2] (s3) {%
+    \textbf{24-Hour Eligibility Window}\\
+    $n = 40{,}033$ patients ($\text{LOS} \ge 24\text{ h}$, alive at $24\text{ h}$)
+};
+
+\node[finalbox, below=10.5mm of s3] (s4) {%
+    \textbf{Final Cohort (First-24h Vitals \& Labs)}\\
+    $n = 39{,}521$ patients ($3{,}827$ in-hospital deaths, $9.68\%$)
+};
+
+% Right column: exclusion boxes anchored cleanly at x = 3.85cm (zero overlap; total width = 12.1cm!)
+\coordinate (m12) at ($(s1.south)!0.5!(s2.north)$);
+\coordinate (m23) at ($(s2.south)!0.5!(s3.north)$);
+\coordinate (m34) at ($(s3.south)!0.5!(s4.north)$);
+
+\node[exbox, anchor=west] (e1) at (3.85cm, 0 |- m12) {%
+    \textbf{Excluded:} $22{,}261$ stays\\
+    Repeat ICU admissions ($1$ row $= 1$ patient)
+};
+
+\node[exbox, anchor=west] (e2) at (3.85cm, 0 |- m23) {%
+    \textbf{Excluded:} $10{,}887$ patients\\
+    $\text{LOS} < 24\text{ h}$ or death within first $24\text{ h}$
+};
+
+\node[exbox, anchor=west] (e3) at (3.85cm, 0 |- m34) {%
+    \textbf{Excluded:} $512$ patients\\
+    Missing all vitals or all labs in $[0, 24\text{ h}]$
+};
+
+% Orthogonal connectors
+\draw[qarr, draw=q1blue] (s1.south) -- (s2.north);
+\draw[qarr, draw=q1blue] (s2.south) -- (s3.north);
+\draw[qarr, draw=q1teal] (s3.south) -- (s4.north);
+
+\draw[qarr, dashed] (m12) -- (e1.west);
+\draw[qarr, dashed] (m23) -- (e2.west);
+\draw[qarr, dashed] (m34) -- (e3.west);
+
+\end{tikzpicture}

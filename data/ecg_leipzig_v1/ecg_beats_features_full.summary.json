@@ -1,0 +1,358 @@
+{
+  "source_dir": "/Users/huylam/Downloads/leipzig-heart-center-ecg-database-arrhythmias-in-children-and-patients-with-congenital-heart-disease-1.0.0",
+  "output_file": "/Users/huylam/Downloads/cfe-3data-full/Heart ecg/ecg_beats_features_full.csv",
+  "sha256": "e483386f845156e83308131fc3cab0a86d5f3b6373754dc93d6765a1fb834959",
+  "n_rows": 113846,
+  "n_subjects": 39,
+  "n_features_before_encoding": 32,
+  "class_counts": {
+    "0": 37153,
+    "1": 76693
+  },
+  "classifiable_symbols": [
+    "/",
+    "A",
+    "F",
+    "J",
+    "L",
+    "N",
+    "R",
+    "V",
+    "X",
+    "a",
+    "b",
+    "f",
+    "j"
+  ],
+  "normal_definition": "beat_symbol == 'N' and beat_aux is empty",
+  "excluded_annotation_symbols": [
+    "Q",
+    "+",
+    "~"
+  ],
+  "lead": "I (channel 0)",
+  "sampling_rate_hz": 977.0,
+  "window_seconds": [
+    -0.2,
+    0.4
+  ],
+  "age_correction": {
+    "record_id": "x007",
+    "source": ".14.3",
+    "parsed": 14.3
+  },
+  "per_subject": [
+    {
+      "subject_id": 1,
+      "record_id": "x001",
+      "cohort": "child",
+      "n_beats": 15935,
+      "n_abnormal": 5592,
+      "abnormal_rate": 0.35092563539378724
+    },
+    {
+      "subject_id": 2,
+      "record_id": "x002",
+      "cohort": "child",
+      "n_beats": 10278,
+      "n_abnormal": 4233,
+      "abnormal_rate": 0.4118505545826036
+    },
+    {
+      "subject_id": 3,
+      "record_id": "x003",
+      "cohort": "child",
+      "n_beats": 15061,
+      "n_abnormal": 10583,
+      "abnormal_rate": 0.7026757851404289
+    },
+    {
+      "subject_id": 4,
+      "record_id": "x004",
+      "cohort": "child",
+      "n_beats": 14123,
+      "n_abnormal": 14123,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 5,
+      "record_id": "x005",
+      "cohort": "child",
+      "n_beats": 2252,
+      "n_abnormal": 0,
+      "abnormal_rate": 0.0
+    },
+    {
+      "subject_id": 6,
+      "record_id": "x006",
+      "cohort": "child",
+      "n_beats": 14610,
+      "n_abnormal": 5446,
+      "abnormal_rate": 0.37275838466803557
+    },
+    {
+      "subject_id": 7,
+      "record_id": "x007",
+      "cohort": "child",
+      "n_beats": 338,
+      "n_abnormal": 160,
+      "abnormal_rate": 0.47337278106508873
+    },
+    {
+      "subject_id": 8,
+      "record_id": "x008",
+      "cohort": "child",
+      "n_beats": 776,
+      "n_abnormal": 776,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 9,
+      "record_id": "x009",
+      "cohort": "child",
+      "n_beats": 3007,
+      "n_abnormal": 2969,
+      "abnormal_rate": 0.9873628200864649
+    },
+    {
+      "subject_id": 10,
+      "record_id": "x0010",
+      "cohort": "child",
+      "n_beats": 887,
+      "n_abnormal": 869,
+      "abnormal_rate": 0.979706877113867
+    },
+    {
+      "subject_id": 11,
+      "record_id": "x0011",
+      "cohort": "child",
+      "n_beats": 2478,
+      "n_abnormal": 2469,
+      "abnormal_rate": 0.9963680387409201
+    },
+    {
+      "subject_id": 12,
+      "record_id": "x0012",
+      "cohort": "child",
+      "n_beats": 1354,
+      "n_abnormal": 488,
+      "abnormal_rate": 0.3604135893648449
+    },
+    {
+      "subject_id": 13,
+      "record_id": "x0013",
+      "cohort": "child",
+      "n_beats": 356,
+      "n_abnormal": 136,
+      "abnormal_rate": 0.38202247191011235
+    },
+    {
+      "subject_id": 14,
+      "record_id": "x0014",
+      "cohort": "child",
+      "n_beats": 593,
+      "n_abnormal": 592,
+      "abnormal_rate": 0.9983136593591906
+    },
+    {
+      "subject_id": 15,
+      "record_id": "x0015",
+      "cohort": "child",
+      "n_beats": 403,
+      "n_abnormal": 301,
+      "abnormal_rate": 0.7468982630272953
+    },
+    {
+      "subject_id": 16,
+      "record_id": "x0016",
+      "cohort": "child",
+      "n_beats": 1601,
+      "n_abnormal": 874,
+      "abnormal_rate": 0.5459088069956277
+    },
+    {
+      "subject_id": 17,
+      "record_id": "x0017",
+      "cohort": "child",
+      "n_beats": 567,
+      "n_abnormal": 552,
+      "abnormal_rate": 0.9735449735449735
+    },
+    {
+      "subject_id": 18,
+      "record_id": "x0018",
+      "cohort": "child",
+      "n_beats": 888,
+      "n_abnormal": 679,
+      "abnormal_rate": 0.7646396396396397
+    },
+    {
+      "subject_id": 19,
+      "record_id": "x0019",
+      "cohort": "child",
+      "n_beats": 556,
+      "n_abnormal": 313,
+      "abnormal_rate": 0.5629496402877698
+    },
+    {
+      "subject_id": 20,
+      "record_id": "x0020",
+      "cohort": "child",
+      "n_beats": 1533,
+      "n_abnormal": 1418,
+      "abnormal_rate": 0.9249836921069797
+    },
+    {
+      "subject_id": 21,
+      "record_id": "x0021",
+      "cohort": "child",
+      "n_beats": 1598,
+      "n_abnormal": 1089,
+      "abnormal_rate": 0.681476846057572
+    },
+    {
+      "subject_id": 22,
+      "record_id": "x0022",
+      "cohort": "child",
+      "n_beats": 339,
+      "n_abnormal": 45,
+      "abnormal_rate": 0.13274336283185842
+    },
+    {
+      "subject_id": 23,
+      "record_id": "x0023",
+      "cohort": "child",
+      "n_beats": 735,
+      "n_abnormal": 735,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 24,
+      "record_id": "x0024",
+      "cohort": "child",
+      "n_beats": 1527,
+      "n_abnormal": 1137,
+      "abnormal_rate": 0.7445972495088409
+    },
+    {
+      "subject_id": 25,
+      "record_id": "x0025",
+      "cohort": "child",
+      "n_beats": 1716,
+      "n_abnormal": 1485,
+      "abnormal_rate": 0.8653846153846154
+    },
+    {
+      "subject_id": 26,
+      "record_id": "x0026",
+      "cohort": "child",
+      "n_beats": 376,
+      "n_abnormal": 145,
+      "abnormal_rate": 0.38563829787234044
+    },
+    {
+      "subject_id": 27,
+      "record_id": "x0027",
+      "cohort": "child",
+      "n_beats": 134,
+      "n_abnormal": 134,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 28,
+      "record_id": "x0028",
+      "cohort": "child",
+      "n_beats": 619,
+      "n_abnormal": 586,
+      "abnormal_rate": 0.9466882067851373
+    },
+    {
+      "subject_id": 29,
+      "record_id": "x0029",
+      "cohort": "child",
+      "n_beats": 1461,
+      "n_abnormal": 1019,
+      "abnormal_rate": 0.6974674880219028
+    },
+    {
+      "subject_id": 100,
+      "record_id": "x100",
+      "cohort": "adult",
+      "n_beats": 766,
+      "n_abnormal": 766,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 101,
+      "record_id": "x101",
+      "cohort": "adult",
+      "n_beats": 1232,
+      "n_abnormal": 1232,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 102,
+      "record_id": "x102",
+      "cohort": "adult",
+      "n_beats": 2023,
+      "n_abnormal": 2023,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 103,
+      "record_id": "x103",
+      "cohort": "adult",
+      "n_beats": 1681,
+      "n_abnormal": 1681,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 104,
+      "record_id": "x104",
+      "cohort": "adult",
+      "n_beats": 4109,
+      "n_abnormal": 4109,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 105,
+      "record_id": "x105",
+      "cohort": "adult",
+      "n_beats": 1717,
+      "n_abnormal": 1717,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 106,
+      "record_id": "x106",
+      "cohort": "adult",
+      "n_beats": 1321,
+      "n_abnormal": 1321,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 107,
+      "record_id": "x107",
+      "cohort": "adult",
+      "n_beats": 1491,
+      "n_abnormal": 1491,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 108,
+      "record_id": "x108",
+      "cohort": "adult",
+      "n_beats": 2584,
+      "n_abnormal": 2584,
+      "abnormal_rate": 1.0
+    },
+    {
+      "subject_id": 109,
+      "record_id": "x109",
+      "cohort": "adult",
+      "n_beats": 821,
+      "n_abnormal": 821,
+      "abnormal_rate": 1.0
+    }
+  ]
+}

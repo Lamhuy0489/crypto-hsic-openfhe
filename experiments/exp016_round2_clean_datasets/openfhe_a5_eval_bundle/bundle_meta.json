@@ -94,8 +94,6 @@
     "b_step": 4,
     "g_step": 8,
     "feature_names": [
-      "age",
-      "gender_M",
       "hjorth_comp",
       "power_vhf",
       "spectral_entropy",
@@ -104,35 +102,35 @@
       "kurtosis",
       "std",
       "pre_rr",
-      "post_rr",
       "form_factor",
-      "peak_freq",
+      "post_rr",
       "power_vlf",
+      "peak_freq",
       "hjorth_mob",
-      "iqr",
       "power_hf",
+      "iqr",
+      "total_power",
       "p2p",
-      "mad",
-      "total_power"
+      "mad"
     ],
     "bounds": [
       {
-        "safe_a": -11.0,
-        "safe_b": 11.0
+        "safe_a": -13.0,
+        "safe_b": 13.0
       },
       {
-        "safe_a": -15.0,
-        "safe_b": 15.0
+        "safe_a": -13.0,
+        "safe_b": 13.0
       },
       {
-        "safe_a": -14.0,
-        "safe_b": 14.0
+        "safe_a": -16.0,
+        "safe_b": 16.0
       }
     ],
     "bounds_4l": null,
     "all_features_masked": true,
     "n_queries": 20,
-    "pos_queries": 13
+    "pos_queries": 12
   },
   "adult": {
     "name": "UCI Adult",

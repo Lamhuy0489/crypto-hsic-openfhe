@@ -1,0 +1,305 @@
+{
+  "roar_5seed_ecg18": {
+    "top5_names": {
+      "Crypto_HSIC": [
+        "power_vhf",
+        "pre_rr",
+        "power_lf",
+        "p2p",
+        "post_rr"
+      ],
+      "KernelSHAP": [
+        "power_vhf",
+        "power_lf",
+        "pre_rr",
+        "total_power",
+        "std"
+      ],
+      "LIME": [
+        "power_vhf",
+        "power_lf",
+        "pre_rr",
+        "std",
+        "total_power"
+      ]
+    },
+    "overlap_ch_ks": 3,
+    "drops": {
+      "Crypto_HSIC": {
+        "mean": 0.0837,
+        "std": 0.0293
+      },
+      "KernelSHAP": {
+        "mean": 0.0557,
+        "std": 0.0232
+      },
+      "LIME": {
+        "mean": 0.0557,
+        "std": 0.0232
+      },
+      "Random_5": {
+        "mean": 0.0206,
+        "std": 0.0463
+      }
+    }
+  },
+  "mia_10seed_ecg18": {
+    "NonDP": {
+      "loss": {
+        "mean": 0.446,
+        "std": 0.0198,
+        "ci95": [
+          0.4337,
+          0.4582
+        ]
+      },
+      "reference": {
+        "mean": 0.5441,
+        "std": 0.0166,
+        "ci95": [
+          0.5338,
+          0.5544
+        ]
+      },
+      "output_p0_hsic": {
+        "mean": 0.3719,
+        "std": 0.0738,
+        "ci95": [
+          0.3262,
+          0.4176
+        ]
+      }
+    },
+    "DPSGD": {
+      "loss": {
+        "mean": 0.41,
+        "std": 0.0197,
+        "ci95": [
+          0.3978,
+          0.4222
+        ]
+      },
+      "reference": {
+        "mean": 0.5503,
+        "std": 0.0134,
+        "ci95": [
+          0.5419,
+          0.5586
+        ]
+      },
+      "output_p0_hsic": {
+        "mean": 0.3034,
+        "std": 0.0586,
+        "ci95": [
+          0.2671,
+          0.3398
+        ]
+      }
+    }
+  },
+  "extraction_uniform_ecg18": {
+    "tau_star": 0.05,
+    "target_pos_frac_pct": 78.0,
+    "q50_leaked64": {
+      "agree_pct": 85.7,
+      "auroc": 0.9815
+    },
+    "q50_only_p0": {
+      "agree_pct": 81.0,
+      "auroc": 0.9946
+    },
+    "q50_noisy_025": {
+      "agree_pct": 78.1,
+      "auroc": 0.9459
+    },
+    "q50_repeat50x_avg": {
+      "agree_pct": 83.3,
+      "auroc": 0.9943
+    },
+    "q3200_only_p0": {
+      "agree_pct": 91.8,
+      "auroc": 0.997
+    },
+    "q3200_noisy_025": {
+      "agree_pct": 79.0,
+      "auroc": 0.9931
+    }
+  },
+  "stability_all4_with_baselines": {
+    "MIMIC-IV": {
+      "Crypto_HSIC": {
+        "32": {
+          "mean": 0.1548,
+          "std": 0.1566
+        },
+        "64": {
+          "mean": 0.2641,
+          "std": 0.1495
+        },
+        "128": {
+          "mean": 0.3963,
+          "std": 0.1165
+        },
+        "256": {
+          "mean": 0.5294,
+          "std": 0.1147
+        },
+        "512": {
+          "mean": 0.6559,
+          "std": 0.0948
+        },
+        "1024": {
+          "mean": 0.7669,
+          "std": 0.0767
+        }
+      },
+      "KernelSHAP_512": {
+        "mean": 0.7786,
+        "std": 0.1175
+      },
+      "LIME_512": {
+        "mean": 0.879,
+        "std": 0.0556
+      }
+    },
+    "UCI Adult": {
+      "Crypto_HSIC": {
+        "32": {
+          "mean": 0.1719,
+          "std": 0.141
+        },
+        "64": {
+          "mean": 0.2103,
+          "std": 0.1263
+        },
+        "128": {
+          "mean": 0.2917,
+          "std": 0.1166
+        },
+        "256": {
+          "mean": 0.3385,
+          "std": 0.1198
+        },
+        "512": {
+          "mean": 0.4512,
+          "std": 0.1252
+        },
+        "1024": {
+          "mean": 0.551,
+          "std": 0.1082
+        }
+      },
+      "KernelSHAP_512": {
+        "mean": 0.4077,
+        "std": 0.154
+      },
+      "LIME_512": {
+        "mean": 0.725,
+        "std": 0.216
+      }
+    },
+    "FICO HELOC": {
+      "Crypto_HSIC": {
+        "32": {
+          "mean": 0.3226,
+          "std": 0.1729
+        },
+        "64": {
+          "mean": 0.3486,
+          "std": 0.153
+        },
+        "128": {
+          "mean": 0.5196,
+          "std": 0.1539
+        },
+        "256": {
+          "mean": 0.6285,
+          "std": 0.1279
+        },
+        "512": {
+          "mean": 0.7095,
+          "std": 0.1062
+        },
+        "1024": {
+          "mean": 0.8117,
+          "std": 0.0881
+        }
+      },
+      "KernelSHAP_512": {
+        "mean": 0.8038,
+        "std": 0.1408
+      },
+      "LIME_512": {
+        "mean": 0.8668,
+        "std": 0.0891
+      }
+    },
+    "Leipzig ECG": {
+      "Crypto_HSIC": {
+        "32": {
+          "mean": 0.2986,
+          "std": 0.1982
+        },
+        "64": {
+          "mean": 0.4313,
+          "std": 0.1913
+        },
+        "128": {
+          "mean": 0.556,
+          "std": 0.1586
+        },
+        "256": {
+          "mean": 0.6492,
+          "std": 0.1538
+        },
+        "512": {
+          "mean": 0.7232,
+          "std": 0.1277
+        },
+        "1024": {
+          "mean": 0.8188,
+          "std": 0.0929
+        }
+      },
+      "KernelSHAP_512": {
+        "mean": 0.8424,
+        "std": 0.0971
+      },
+      "LIME_512": {
+        "mean": 0.8608,
+        "std": 0.0912
+      }
+    }
+  },
+  "holm_bonferroni_12tests": {
+    "comp": {
+      "UCI Adult__Gaussian_HSIC": 4.208512223720266e-17,
+      "MIMIC-IV__Gaussian_HSIC": 1.0072693146421322e-12,
+      "FICO HELOC__Gaussian_HSIC": 4.1133893857783865e-09,
+      "UCI Adult__LIME": 5.494356165538877e-07,
+      "FICO HELOC__LIME": 7.41504593612054e-07,
+      "Leipzig ECG__Gaussian_HSIC": 0.00198536472817068,
+      "Leipzig ECG__LIME": 0.0031564883756800555,
+      "Leipzig ECG__KernelSHAP": 0.05554183684580494,
+      "MIMIC-IV__KernelSHAP": 0.05554183684580494,
+      "MIMIC-IV__LIME": 0.27230925125409755,
+      "FICO HELOC__KernelSHAP": 1.0,
+      "UCI Adult__KernelSHAP": 1.0
+    },
+    "suff": {
+      "UCI Adult__Gaussian_HSIC": 2.4812890521326653e-45,
+      "UCI Adult__LIME": 7.74076687951268e-17,
+      "MIMIC-IV__Gaussian_HSIC": 3.3583549920307074e-13,
+      "MIMIC-IV__LIME": 8.960510151824061e-08,
+      "Leipzig ECG__Gaussian_HSIC": 2.530869096517563e-07,
+      "FICO HELOC__Gaussian_HSIC": 6.627059169108189e-07,
+      "Leipzig ECG__LIME": 1.0338313586544245e-05,
+      "FICO HELOC__LIME": 0.00010056411867971217,
+      "MIMIC-IV__KernelSHAP": 0.04472973516854484,
+      "UCI Adult__KernelSHAP": 0.14261162878250844,
+      "Leipzig ECG__KernelSHAP": 1.0,
+      "FICO HELOC__KernelSHAP": 1.0
+    }
+  },
+  "elapsed_s": 187.4
+}
