@@ -111,7 +111,7 @@
 %% =============================================================================
 %% Tóm tắt (1 đoạn duy nhất, 150--250 từ, không viết tắt chưa định nghĩa, không trích dẫn)
 %% =============================================================================
-\abstract{Các dịch vụ trí tuệ nhân tạo khả giải trên đám mây giúp chuyên gia hiểu cơ sở của từng dự đoán, nhưng buộc người dùng gửi hồ sơ nhạy cảm tới bên thứ ba. Mã hóa đồng cấu cho phép tính toán trên dữ liệu mã hóa, song các phương pháp giải thích dùng hồi quy có trọng số khó chuyển sang miền mã hóa do cần nghịch đảo ma trận. Bài báo đề xuất Crypto-HSIC, giao thức thực hiện cả suy luận mạng nơ-ron lẫn tính điểm quan trọng của đặc trưng trực tiếp trên bản mã. Phương pháp thay hồi quy bằng tiêu chí độc lập Hilbert--Schmidt giữa mặt nạ nhị phân và đầu ra mô hình, chỉ dùng phép cộng, phép nhân và phép xoay. Máy khách gửi một bản mã duy nhất để máy chủ sinh song song các mẫu nhiễu động; mô hình được huấn luyện ngoại tuyến bằng hạ gradient ngẫu nhiên riêng tư vi phân. Ở cùng ngân sách $512$ lượt gọi bản rõ trên bốn bộ dữ liệu y tế và tài chính, Crypto-HSIC cho độ đủ tốt hơn hồi quy tuyến tính cục bộ có ý nghĩa thống kê trên cả bốn bộ và bám sát xấp xỉ giá trị Shapley. Trên bộ xử lý bốn lõi, mỗi truy vấn mạng hai tầng ẩn tốn $53.6$--$71.5\text{ s}$ ở chế độ chuẩn và khoảng $158\text{ s}$ khi bật nhiễu giải mã.}
+\abstract{Các dịch vụ trí tuệ nhân tạo khả giải trên đám mây giúp chuyên gia hiểu cơ sở của từng dự đoán, nhưng buộc người dùng gửi hồ sơ nhạy cảm tới bên thứ ba. Mã hóa đồng cấu cho phép tính toán trên dữ liệu mã hóa, song các phương pháp giải thích dùng hồi quy có trọng số khó chuyển sang miền mã hóa do cần nghịch đảo ma trận. Bài báo đề xuất Crypto-HSIC, giao thức thực hiện cả suy luận mạng nơ-ron lẫn tính điểm quan trọng của đặc trưng trên bản mã. Phương pháp thay hồi quy bằng tiêu chí độc lập Hilbert--Schmidt giữa mặt nạ nhị phân và đầu ra mô hình, chỉ dùng phép cộng, phép nhân và phép xoay. Máy khách gửi một bản mã duy nhất để máy chủ sinh song song các mẫu nhiễu động, còn mô hình được huấn luyện ngoại tuyến bằng hạ gradient ngẫu nhiên riêng tư vi phân. Ở cùng ngân sách $512$ lượt gọi bản rõ trên bốn bộ dữ liệu y tế và tài chính, Crypto-HSIC cho độ đủ tốt hơn hồi quy tuyến tính cục bộ và bám sát xấp xỉ giá trị Shapley. Khi huấn luyện lại sau khi bỏ đặc trưng, không phương pháp nào tốt nhất trên cả bốn bộ. Trên bộ xử lý bốn lõi, mỗi truy vấn mạng hai tầng ẩn tốn $54$--$71\text{ s}$ ở chế độ chuẩn và khoảng $158\text{ s}$ khi bật nhiễu giải mã.}
 
 \keywords{Trí tuệ nhân tạo khả giải, Mã hóa đồng cấu, Riêng tư vi phân, Tiêu chí độc lập Hilbert--Schmidt, Học máy bảo vệ quyền riêng tư, Dữ liệu bảng}
 
@@ -122,26 +122,26 @@
 %% =============================================================================
 \section{Giới thiệu}\label{sec:intro}
 
-Các mô hình học máy ngày càng được ứng dụng trong các quyết định có rủi ro cao như dự báo tử vong hồi sức tích cực hay chấm điểm tín dụng. Trong những lĩnh vực này, độ chính xác dự báo chưa đủ để tạo niềm tin cho người sử dụng. Bác sĩ và chuyên viên thẩm định cần biết đặc trưng nào chi phối từng dự đoán để đối chiếu với kiến thức chuyên môn và kiểm tra sai lệch \cite{lundberg2017shap,ribeiro2016lime,cognitive2024apin,featureboost2024apin}.
+Bệnh viện dùng học máy để dự báo tử vong hồi sức tích cực, còn ngân hàng dùng để chấm điểm tín dụng. Bác sĩ và chuyên viên thẩm định cần biết đặc trưng nào chi phối từng dự đoán để đối chiếu với kiến thức chuyên môn và kiểm tra sai lệch \cite{lundberg2017shap,ribeiro2016lime,cognitive2024apin,featureboost2024apin}.
 
-Nhiều tổ chức không đủ hạ tầng tự vận hành mô hình nên thuê dịch vụ dự đoán và giải thích đặt trên đám mây. Cách triển khai này phát sinh ba rủi ro về quyền riêng tư. Thứ nhất, máy chủ nhìn thấy toàn bộ hồ sơ nhạy cảm trong truy vấn của máy khách. Thứ hai, đầu ra của mô hình có thể tiết lộ một cá nhân có thuộc tập huấn luyện hay không \cite{shokri2017mia}. Thứ ba, lời giải thích cung cấp thêm thông tin về biên quyết định, làm tăng nguy cơ suy luận thành viên và trích xuất mô hình \cite{shokri2021xai_privacy,milli2019model_recon,tramer2016stealing}.
+Nhiều tổ chức không đủ hạ tầng tự vận hành mô hình nên thuê dịch vụ dự đoán và giải thích đặt trên đám mây. Cách triển khai này phát sinh ba rủi ro về quyền riêng tư. Thứ nhất, máy chủ nhìn thấy hồ sơ nhạy cảm trong truy vấn của máy khách. Thứ hai, đầu ra của mô hình có thể tiết lộ một cá nhân có thuộc tập huấn luyện hay không \cite{shokri2017mia}. Thứ ba, lời giải thích cung cấp thêm thông tin về biên quyết định, làm tăng nguy cơ suy luận thành viên và trích xuất mô hình \cite{shokri2021xai_privacy,milli2019model_recon,tramer2016stealing}.
 
 Mỗi rủi ro trên đã có công cụ xử lý riêng. Lược đồ mã hóa đồng cấu Cheon--Kim--Kim--Song (CKKS) cho phép tính toán gần đúng trên số thực đã mã hóa \cite{cheon2017ckks,lee2022ppml_fhe,albadawi2022openfhe,balla2023heliks}. Hạ gradient ngẫu nhiên riêng tư vi phân (DP-SGD) giới hạn ảnh hưởng của từng bản ghi lên tham số mô hình \cite{abadi2016dpsgd,mironov2019rdp}. Tuy nhiên, khi kết hợp các công cụ này để giải thích dự đoán ngay trên bản mã, hai khó khăn chính xuất hiện.
 
-Khó khăn thứ nhất nằm ở phép tính giải thích. Hai phương pháp hộp đen phổ biến là LIME (Local Interpretable Model-agnostic Explanations) \cite{ribeiro2016lime} và KernelSHAP (xấp xỉ giá trị Shapley bằng hồi quy nhân) \cite{lundberg2017shap} đều yêu cầu giải hồi quy có trọng số, kéo theo phép nghịch đảo ma trận vốn rất tốn kém trên bản mã. Do đó, một số hệ thống phải giải mã dự đoán trước rồi mới tính lời giải thích trên bản rõ \cite{cenitta2025he_xai_ecg}. Các công trình tính lời giải thích trực tiếp trong miền bảo mật hiện nhắm tới những bài toán khác: XorSHAP tính giá trị Shapley cho cây quyết định bằng tính toán đa bên \cite{jetchev2024xorshap}, còn Kim và cộng sự sinh giải thích dạng lập luận trên CKKS phân tầng \cite{kim2026arg_he_xai}.
+Khó khăn thứ nhất nằm ở phép tính giải thích. Hai phương pháp hộp đen phổ biến là LIME (Local Interpretable Model-agnostic Explanations) \cite{ribeiro2016lime} và KernelSHAP (xấp xỉ giá trị Shapley bằng hồi quy nhân) \cite{lundberg2017shap} đều yêu cầu giải hồi quy có trọng số, kéo theo phép nghịch đảo ma trận vốn rất tốn kém trên bản mã. Do đó, một số hệ thống phải giải mã dự đoán trước rồi mới tính lời giải thích trên bản rõ \cite{cenitta2025he_xai_ecg}. Các công trình tính lời giải thích trong miền bảo mật hiện nhắm tới những bài toán khác: XorSHAP tính giá trị Shapley cho cây quyết định bằng tính toán đa bên \cite{jetchev2024xorshap}, còn Kim và cộng sự sinh giải thích dạng lập luận trên CKKS phân tầng \cite{kim2026arg_he_xai}.
 
-Khó khăn thứ hai là sự xung đột giữa huấn luyện riêng tư và xấp xỉ đa thức. Lược đồ CKKS chỉ hỗ trợ phép cộng và phép nhân, nên hàm kích hoạt phi tuyến trong mạng nơ-ron truyền thẳng nhiều tầng (MLP) phải được thay bằng đa thức chỉ chính xác trong một khoảng giới hạn. Trong khi đó, chuẩn hóa theo lô (batch normalization) -- kỹ thuật phổ biến để giữ giá trị nằm trong khoảng -- lại phá vỡ tính độc lập từng mẫu mà DP-SGD yêu cầu \cite{de2022dp_scale}.
+Khó khăn thứ hai là sự xung đột giữa huấn luyện riêng tư và xấp xỉ đa thức. Lược đồ CKKS chỉ hỗ trợ phép cộng và phép nhân, nên hàm kích hoạt phi tuyến trong mạng nơ-ron truyền thẳng nhiều tầng (MLP) phải được thay bằng đa thức chỉ chính xác trong một khoảng giới hạn. Trong khi đó, chuẩn hóa theo lô (batch normalization) -- kỹ thuật phổ biến để giữ giá trị nằm trong khoảng -- lại phá vỡ tính độc lập từng mẫu mà DP-SGD yêu cầu \cite{de2022dp_scale}. Bỏ chuẩn hóa theo lô thì giá trị dễ vượt khoảng xấp xỉ; giữ lại thì mất bảo đảm riêng tư.
 
-Bài báo này đề xuất \textbf{Crypto-HSIC} để giải quyết đồng thời hai khó khăn trên. Thay cho hồi quy có trọng số, chúng tôi đo điểm quan trọng của từng đặc trưng bằng tiêu chí độc lập Hilbert--Schmidt (HSIC) \cite{gretton2005hsic,novello2022hsic_xai} trên mặt nạ nhị phân. Dưới dạng này, HSIC rút gọn thành tổng bình phương của một số ít tích vô hướng, tương thích trực tiếp với số học CKKS. Các đóng góp chính của bài báo gồm:
+Bài báo này đề xuất \textbf{Crypto-HSIC}. Giao thức xử lý khó khăn thứ nhất bằng cách thay hồi quy có trọng số bởi tiêu chí độc lập Hilbert--Schmidt (HSIC) \cite{gretton2005hsic,novello2022hsic_xai} trên mặt nạ nhị phân, nhờ đó phép tính rút gọn thành tổng bình phương của một số ít tích vô hướng. Khó khăn thứ hai được xử lý khi huấn luyện bằng hàm kích hoạt trơn không chuẩn hóa theo lô kết hợp phạt biên (Mục~\ref{sec:method_train}). Các đóng góp chính của bài báo gồm:
 
 \begin{enumerate}
-    \item Chúng tôi đề xuất giao thức Crypto-HSIC thực hiện cả suy luận mạng nơ-ron lẫn tính điểm quan trọng trên bản mã CKKS. Máy khách chỉ gửi một bản mã chứa bản ghi cần giải thích và nhận lại dự đoán cùng điểm quan trọng của toàn bộ đặc trưng.
-    \item Chúng tôi điều chỉnh công thức tính HSIC cho mạch đa thức CKKS. Công thức tận dụng cấu trúc hạng một của nhân trên mặt nạ nhị phân sau định tâm cùng tính đối xứng của cầu phương Gauss--Hermite để giảm một nửa số hàm lượng giác cần đánh giá.
-    \item Chúng tôi gộp mặt nạ vào tầng tuyến tính đầu tiên mà không tăng độ sâu nhân. Nhờ đó, máy chủ xử lý song song tới $512$ mẫu nhiễu động trong một bản mã và ngăn gửi nhiều bản ghi trong một bản mã.
-    \item Chúng tôi đánh giá giao thức trên bốn bộ dữ liệu y tế và tài chính, gồm tập MIMIC-IV v2.2 trích xuất trong $24\text{ giờ}$ đầu và tập Leipzig ECG tách theo bệnh nhân chỉ dùng các đặc trưng dạng sóng. Thí nghiệm bao quát độ chính xác, độ trung thực giải thích ở cùng ngân sách truy vấn, rủi ro riêng tư và hiệu năng trên cùng một máy chủ OpenFHE.
+    \item Đề xuất giao thức Crypto-HSIC thực hiện cả suy luận mạng nơ-ron lẫn tính điểm quan trọng trên bản mã CKKS. Máy khách gửi một bản mã chứa bản ghi cần giải thích và nhận lại dự đoán cùng điểm quan trọng của từng đặc trưng.
+    \item Điều chỉnh công thức tính HSIC cho mạch đa thức CKKS bằng cấu trúc hạng một của nhân trên mặt nạ nhị phân sau định tâm cùng tính đối xứng của cầu phương Gauss--Hermite, giúp giảm một nửa số hàm lượng giác cần đánh giá.
+    \item Gộp mặt nạ vào tầng tuyến tính đầu tiên mà không tăng độ sâu nhân. Nhờ đó, máy chủ xử lý song song tới $512$ mẫu nhiễu động trong một bản mã và ngăn gửi nhiều bản ghi trong cùng một truy vấn.
+    \item Đánh giá giao thức trên bốn bộ dữ liệu y tế và tài chính (MIMIC-IV v2.2 trích trong $24\text{ giờ}$ đầu, Leipzig ECG tách theo bệnh nhân chỉ dùng đặc trưng dạng sóng, UCI Adult và FICO HELOC) về độ chính xác, độ trung thực giải thích, rủi ro riêng tư và hiệu năng trên OpenFHE.
 \end{enumerate}
 
-Phần còn lại của bài báo được tổ chức như sau. Mục~\ref{sec:related} điểm lại các công trình liên quan. Mục~\ref{sec:prelim} trình bày kiến thức nền tảng. Mục~\ref{sec:method} mô tả phương pháp đề xuất. Mục~\ref{sec:experiments} báo cáo kết quả thực nghiệm. Mục~\ref{sec:discussion} thảo luận ý nghĩa và hạn chế, và Mục~\ref{sec:conclusion} kết luận bài báo.
+Mục~\ref{sec:related}--\ref{sec:prelim} trình bày công trình liên quan và kiến thức nền, Mục~\ref{sec:method} mô tả giao thức, Mục~\ref{sec:experiments}--\ref{sec:discussion} báo cáo và thảo luận kết quả, còn Mục~\ref{sec:conclusion} kết luận bài báo.
 
 %% =============================================================================
 %% MỤC 2: CÁC CÔNG TRÌNH LIÊN QUAN
@@ -149,7 +149,7 @@ Phần còn lại của bài báo được tổ chức như sau. Mục~\ref{sec:
 \section{Các công trình liên quan}\label{sec:related}
 
 \subsection{Suy luận mạng nơ-ron trên dữ liệu mã hóa}
-CryptoNets \cite{giladbachrach2016cryptonets} khởi đầu hướng suy luận mạng nơ-ron trên bản mã bằng cách thay hàm kích hoạt bởi hàm bình phương. Cách thay này dễ khiến giá trị trung gian tăng vượt xa khoảng xấp xỉ khi mạng sâu hơn hoặc khi dữ liệu bảng có biên độ rộng. Lược đồ CKKS \cite{cheon2017ckks} mở rộng sang số học gần đúng trên số thực với xử lý song song theo khe, còn bootstrapping \cite{cheon2018bootstrap,bossuat2021bootstrap} làm mới mức độ sâu cho các mạng nhiều tầng.
+CryptoNets \cite{giladbachrach2016cryptonets} khởi đầu hướng suy luận mạng nơ-ron trên bản mã bằng cách thay hàm kích hoạt bởi hàm bình phương. Cách thay này dễ khiến giá trị trung gian tăng vượt xa khoảng xấp xỉ khi mạng sâu hơn hoặc khi dữ liệu bảng có biên độ rộng. Lược đồ CKKS \cite{cheon2017ckks} mở rộng sang số học gần đúng trên số thực với xử lý song song theo khe, còn bootstrapping \cite{cheon2018bootstrap,bossuat2021bootstrap} làm mới mức của bản mã cho các mạng nhiều tầng.
 
 Để tăng tốc phép nhân ma trận--véc-tơ, Halevi và Shoup \cite{halevi2018bsgs} dùng kỹ thuật bước nhỏ--bước lớn (baby-step giant-step, BSGS) nhằm giảm số phép xoay từ $O(d)$ xuống $O(\sqrt{d})$. HELiKs \cite{balla2023heliks} tối ưu thêm cách bố trí khe cho các nhân đại số tuyến tính. Lee và cộng sự \cite{lee2022ppml_fhe} kết hợp xấp xỉ đa thức với bootstrapping để chạy mạng nơ-ron sâu trên bản mã. Gần đây, các thư viện tăng tốc GPU như Cheddar \cite{choi2025cheddar} và Cerium \cite{jayashankar2025cerium} đưa độ trễ bootstrapping xuống mức mili-giây.
 
@@ -158,14 +158,14 @@ Về an toàn, Li và Micciancio \cite{li2021indcpad} chỉ ra rằng kết qu�
 \subsection{Giải thích mô hình sau huấn luyện}
 LIME \cite{ribeiro2016lime} khớp mô hình tuyến tính cục bộ quanh điểm truy vấn, còn SHAP \cite{lundberg2017shap} ước lượng giá trị Shapley với phiên bản hộp đen KernelSHAP dựa trên hồi quy tuyến tính có trọng số. Cả hai được ứng dụng rộng rãi trong nhiều bài toán thực tiễn như phát hiện suy giảm nhận thức \cite{cognitive2024apin} và nhận diện cảm xúc qua giọng nói \cite{featureboost2024apin}.
 
-Tiêu chí HSIC \cite{gretton2005hsic} đo sự phụ thuộc thống kê giữa hai biến thông qua ma trận nhân và không yêu cầu nghịch đảo ma trận. Pérez-Suay và Camps-Valls \cite{perezsuay2016hsic_maps} sử dụng HSIC để lập bản đồ độ nhạy, còn Novello và cộng sự \cite{novello2022hsic_xai} áp dụng HSIC cho giải thích hộp đen bằng mặt nạ ngẫu nhiên. Bài báo này kế thừa hướng tiếp cận đó và chuyển đổi phép tính nhân sang dạng tương thích với mạch CKKS thông qua đặc trưng Fourier ngẫu nhiên \cite{rahimi2007rff} và cầu phương tất định của Mutný và Krause \cite{mutny2018qff}.
+Một hướng khác không cần hồi quy. Tiêu chí HSIC \cite{gretton2005hsic} đo sự phụ thuộc thống kê giữa hai biến thông qua ma trận nhân và không yêu cầu nghịch đảo ma trận. Pérez-Suay và Camps-Valls \cite{perezsuay2016hsic_maps} sử dụng HSIC để lập bản đồ độ nhạy, còn Novello và cộng sự \cite{novello2022hsic_xai} áp dụng HSIC cho giải thích hộp đen bằng mặt nạ ngẫu nhiên. Bài báo này kế thừa hướng tiếp cận đó và chuyển đổi phép tính nhân sang dạng tương thích với mạch CKKS thông qua đặc trưng Fourier ngẫu nhiên \cite{rahimi2007rff} và cầu phương tất định của Mutný và Krause \cite{mutny2018qff}.
 
 Để đánh giá độ trung thực của lời giải thích, các thước đo che đặc trưng như ERASER \cite{deyoung2020eraser} và RISE \cite{petsiuk2018rise} đo mức thay đổi dự đoán khi bỏ hoặc giữ các đặc trưng quan trọng nhất. Cách đánh giá này có thể thiên lệch khi dùng chung toán tử che với phương pháp giải thích. Vì vậy, chúng tôi bổ sung thước đo loại bỏ và huấn luyện lại ROAR (Remove and Retrain) \cite{hooker2019roar}, vốn gỡ bỏ các đặc trưng được chọn và huấn luyện lại mô hình từ đầu.
 
 \subsection{Riêng tư vi phân và giải thích bảo vệ quyền riêng tư}
-Thuật toán DP-SGD \cite{abadi2016dpsgd} bảo vệ dữ liệu huấn luyện bằng cách kiểm soát ảnh hưởng của từng mẫu trong mỗi bước cập nhật, với ngân sách riêng tư được kế toán chặt hơn qua phân kỳ Rényi \cite{mironov2017rdp,mironov2019rdp,balle2020rdp}. Trên dữ liệu có cấu trúc, riêng tư vi phân cũng đã được áp dụng để ước lượng công bằng trên cây quyết định \cite{privacyfair2024apin} và mô hình chủ đề \cite{betaliouville2023apin}. Ở chiều ngược lại, lời giải thích mở ra bề mặt rò rỉ mới. Shokri và cộng sự \cite{shokri2021xai_privacy} chỉ ra rủi ro suy luận thành viên từ lời giải thích, còn Milli và cộng sự \cite{milli2019model_recon} cùng Tramèr và cộng sự \cite{tramer2016stealing} phân tích khả năng tái tạo mô hình qua truy vấn và giải thích.
+Thuật toán DP-SGD \cite{abadi2016dpsgd} bảo vệ dữ liệu huấn luyện bằng cách kiểm soát ảnh hưởng của từng mẫu trong mỗi bước cập nhật, với ngân sách riêng tư được kế toán chặt hơn qua phân kỳ Rényi \cite{mironov2017rdp,mironov2019rdp,balle2020rdp}. Trên dữ liệu có cấu trúc, riêng tư vi phân cũng đã được áp dụng để ước lượng công bằng trên cây quyết định \cite{privacyfair2024apin} và mô hình chủ đề \cite{betaliouville2023apin}. Ở chiều ngược lại, bản thân lời giải thích cũng có thể làm lộ dữ liệu. Shokri và cộng sự \cite{shokri2021xai_privacy} chỉ ra rủi ro suy luận thành viên từ lời giải thích, còn Milli và cộng sự \cite{milli2019model_recon} cùng Tramèr và cộng sự \cite{tramer2016stealing} phân tích khả năng tái tạo mô hình qua truy vấn và giải thích.
 
-Một số công trình gần đây bảo vệ trực tiếp quá trình sinh lời giải thích. XorSHAP \cite{jetchev2024xorshap} tính giá trị Shapley cho cây quyết định bằng tính toán đa bên bán trung thực, chịu được mọi nhóm thông đồng trừ khi tất cả các bên cùng tham gia. Kim và cộng sự \cite{kim2026arg_he_xai} sinh lời giải thích dạng lập luận trên CKKS phân tầng cho mạng nơ-ron cỡ nhỏ đến vừa thông qua phân cụm mềm. Cenitta và cộng sự \cite{cenitta2025he_xai_ecg} kết hợp CKKS với SHAP cho dữ liệu điện tâm đồ nhưng giải mã dự đoán trước khi tính SHAP trên bản rõ. Khác với các công trình trên, Crypto-HSIC tính trực tiếp điểm quan trọng của từng đặc trưng cho mạng nơ-ron trên bản mã CKKS kết hợp huấn luyện DP-SGD. Bảng~\ref{tab:related_matrix} so sánh các phương pháp theo sáu tiêu chí.
+Một số công trình gần đây bảo vệ quá trình sinh lời giải thích. XorSHAP \cite{jetchev2024xorshap} tính giá trị Shapley cho cây quyết định bằng tính toán đa bên bán trung thực, chịu được mọi nhóm thông đồng trừ khi tất cả các bên cùng tham gia. Kim và cộng sự \cite{kim2026arg_he_xai} sinh lời giải thích dạng lập luận trên CKKS phân tầng cho mạng nơ-ron cỡ nhỏ đến vừa thông qua phân cụm mềm. Cenitta và cộng sự \cite{cenitta2025he_xai_ecg} kết hợp CKKS với SHAP cho dữ liệu điện tâm đồ nhưng giải mã dự đoán trước khi tính SHAP trên bản rõ. Khác với các công trình trên, Crypto-HSIC tính điểm quan trọng của từng đặc trưng cho mạng nơ-ron ngay trên bản mã CKKS kết hợp huấn luyện DP-SGD. Bảng~\ref{tab:related_matrix} so sánh các phương pháp theo sáu tiêu chí.
 
 \begin{table*}[tbp]
 \centering
@@ -229,9 +229,9 @@ $\pval, \, \pholm$ & Giá trị $P$ kiểm định thống kê trước và sau 
 \subsection{Mã hóa đồng cấu CKKS}
 Lược đồ CKKS \cite{cheon2017ckks} hỗ trợ số học gần đúng trên số thực dựa trên bài toán học có nhiễu trên vành đa thức, thường biểu diễn trong hệ thặng dư (Residue Number System, RNS) để tính toán nhanh với số nguyên $64\text{ bit}$. Mỗi bản mã $\llbracket v \rrbracket$ chứa tối đa $N/2$ khe số thực được xử lý song song. Các phép toán chính gồm cộng ($\oplus$), nhân bản mã với bản rõ ($\odot_{\text{pt}}$), nhân hai bản mã ($\otimes$) và xoay vòng các khe ($\operatorname{Rot}$).
 
-Mỗi phép nhân tiêu thụ một mức độ sâu RNS trong giới hạn hữu hạn của bản mã; phép cộng và phép xoay không tốn độ sâu, nhưng phép xoay chiếm phần lớn chi phí tính toán và cần khóa chuyển đổi riêng. Khi bản mã gần hết mức độ sâu, bootstrapping \cite{cheon2018bootstrap,bossuat2021bootstrap} khôi phục mức độ sâu để tiếp tục tính toán.
+Mỗi phép nhân tiêu thụ một mức RNS trong giới hạn độ sâu hữu hạn của bản mã. Phép cộng và phép xoay không tốn mức, nhưng phép xoay chiếm phần lớn chi phí tính toán và cần khóa chuyển đổi riêng. Khi bản mã gần chạm giới hạn độ sâu, bootstrapping \cite{cheon2018bootstrap,bossuat2021bootstrap} làm mới mức để tiếp tục tính toán.
 
-Do CKKS là lược đồ gần đúng, sai số giải mã phụ thuộc vào khóa bí mật. Một lược đồ đạt an toàn IND-CPA$^{\text{D}}$ nếu kẻ tấn công không thể phân biệt bản mã của hai thông điệp tự chọn ngay cả khi được quan sát kết quả giải mã của các phép tính mà hai thông điệp cho cùng đầu ra lý tưởng \cite{li2021indcpad,li2022indcpad_dp}. Để đạt tính chất này, cơ chế nhiễu giải mã cộng thêm nhiễu Gauss có phương sai đủ lớn so với sai số mạch trước khi công bố kết quả giải mã; chi tiết tham số cài đặt được tổng hợp ở Phụ lục~\ref{app:crypto_details}.
+Do CKKS là lược đồ gần đúng, sai số giải mã phụ thuộc vào khóa bí mật. Một lược đồ đạt an toàn IND-CPA$^{\text{D}}$ nếu kẻ tấn công không thể phân biệt bản mã của hai thông điệp tự chọn ngay cả khi được quan sát kết quả giải mã của các phép tính mà hai thông điệp cho cùng đầu ra lý tưởng \cite{li2021indcpad,li2022indcpad_dp}. Để đạt tính chất này, cơ chế nhiễu giải mã cộng thêm nhiễu Gauss có phương sai đủ lớn so với sai số mạch trước khi công bố kết quả giải mã (chi tiết tham số ở Phụ lục~\ref{app:crypto_details}).
 
 \subsection{Riêng tư vi phân}
 Một thuật toán ngẫu nhiên $\mathcal{A}$ thỏa mãn $(\varepsilon, \delta)$-riêng tư vi phân nếu với mọi cặp tập dữ liệu $\mathcal{D}, \mathcal{D}'$ sai khác đúng một bản ghi và mọi tập kết quả $E$:
@@ -245,18 +245,18 @@ Một thuật toán ngẫu nhiên $\mathcal{A}$ thỏa mãn $(\varepsilon, \delt
 Trong thực nghiệm, chúng tôi báo cáo song song giá trị $\varepsilon$ theo \eqref{eq:rdp} và theo công thức quy đổi chặt hơn của Balle và cộng sự \cite{balle2020rdp}.
 
 \subsection{Tiêu chí HSIC và đặc trưng Fourier cầu phương}
-Tiêu chí HSIC đo mức phụ thuộc thống kê giữa hai biến; giá trị càng lớn thì hai biến càng phụ thuộc nhau. Với $m$ cặp quan sát gồm mặt nạ của đặc trưng $k$ và xác suất đầu ra $p_i$, ước lượng thực nghiệm của HSIC \cite{gretton2005hsic} là:
+Tiêu chí HSIC đo mức phụ thuộc thống kê giữa hai biến. Giá trị càng lớn thì hai biến càng phụ thuộc nhau. Với $m$ cặp quan sát gồm mặt nạ của đặc trưng $k$ và xác suất đầu ra $p_i$, ước lượng thực nghiệm của HSIC \cite{gretton2005hsic} là:
 \begin{equation}\label{eq:hsic_def}
 \widehat{\mathrm{HSIC}}(k, p) = \frac{1}{(m-1)^2} \operatorname{Tr}\!\left(K_k H \Kout H\right).
 \end{equation}
-Tính trực tiếp \eqref{eq:hsic_def} đòi hỏi $O(m^2)$ phần tử cho hai ma trận nhân $K_k$ và $\Kout$. Để giảm độ phức tạp xuống tuyến tính theo $m$, chúng tôi xấp xỉ nhân Gauss một chiều của đầu ra, $k_{\sigma_p}(p_i, p_{i'}) = \exp\!\big(-(p_i - p_{i'})^2 / (2\sigma_p^2)\big)$, bằng đặc trưng Fourier cầu phương (Quadrature Fourier Features, QFF) sử dụng nút Gauss--Hermite tất định \cite{rahimi2007rff,mutny2018qff} sao cho $\Kout \approx \Phi(p)\Phi(p)^\top$. Mục~\ref{sec:method_hsic} trình bày cách rút gọn cả hai ma trận nhân để thực thi gọn trên bản mã CKKS.
+Tính \eqref{eq:hsic_def} đòi hỏi $O(m^2)$ phần tử cho hai ma trận nhân $K_k$ và $\Kout$. Để giảm độ phức tạp xuống tuyến tính theo $m$, chúng tôi xấp xỉ nhân Gauss một chiều của đầu ra, $k_{\sigma_p}(p_i, p_{i'}) = \exp\!\big(-(p_i - p_{i'})^2 / (2\sigma_p^2)\big)$, bằng đặc trưng Fourier cầu phương sử dụng nút Gauss--Hermite tất định \cite{rahimi2007rff,mutny2018qff} sao cho $\Kout \approx \Phi(p)\Phi(p)^\top$. Mục~\ref{sec:method_hsic} trình bày cách rút gọn cả hai ma trận nhân để thực thi gọn trên bản mã CKKS.
 
 %% =============================================================================
 %% MỤC 4: PHƯƠNG PHÁP ĐỀ XUẤT
 %% =============================================================================
 \section{Phương pháp đề xuất}\label{sec:method}
 
-Mục này trình bày giao thức Crypto-HSIC theo năm phần liên tiếp: mô hình hệ thống và bốn mối đe dọa, quy trình huấn luyện mạng tương thích với cả riêng tư vi phân lẫn đa thức Chebyshev, công thức tính HSIC trên mặt nạ nhị phân, kỹ thuật đóng gói một bản mã kèm gộp mặt nạ vào tầng đầu, và giao thức hoàn chỉnh cùng phạm vi bảo đảm riêng tư vi phân. Hình~\ref{fig:arch} minh họa kiến trúc tổng thể.
+Hình~\ref{fig:arch} minh họa kiến trúc tổng thể của Crypto-HSIC.
 
 \begin{figure*}[tbp]
 \centering
@@ -283,14 +283,14 @@ Mạng MLP $f_\theta$ được huấn luyện bằng DP-SGD theo ba nguyên tắ
 Dữ liệu được tách thành ba phần huấn luyện, thẩm định và kiểm tra ($70/15/15$) trước mọi phép biến đổi. Phép điền giá trị thiếu (trung vị), chọn đặc trưng (nếu có), bộ chuẩn hóa phân vị (đưa về phân phối chuẩn và cắt trong $[-4.5, 4.5]$) cùng mã hóa one-hot chỉ được khớp trên tập huấn luyện. Mất cân bằng lớp được xử lý bằng trọng số lớp trong hàm mất mát nhị phân.
 
 \paragraph{Loại bỏ chuẩn hóa theo lô.}
-Chuẩn hóa theo lô tạo phụ thuộc giữa các mẫu trong cùng lô, vi phạm giả định của DP-SGD \cite{de2022dp_scale}. Do đó, chúng tôi loại bỏ hoàn toàn lớp này và chọn hàm kích hoạt trơn $\mathrm{SiLU}(z) = z / (1 + e^{-z})$, dễ xấp xỉ bằng đa thức bậc vừa phải hơn ReLU.
+Chuẩn hóa theo lô tạo phụ thuộc giữa các mẫu trong cùng lô, vi phạm giả định của DP-SGD \cite{de2022dp_scale}. Do đó, chúng tôi loại bỏ lớp này và chọn hàm kích hoạt trơn Sigmoid Linear Unit, $\mathrm{SiLU}(z) = z / (1 + e^{-z})$, vốn dễ xấp xỉ bằng đa thức bậc vừa phải hơn ReLU.
 
 \paragraph{Kiểm soát biên giá trị và hiệu chuẩn khoảng Chebyshev.}
-Đa thức Chebyshev chỉ chính xác trên một khoảng xác định trước. Chúng tôi cộng thêm hai số hạng phạt biên vào hàm mất mát để giữ mọi giá trị trung gian nằm gọn trong khoảng xấp xỉ:
+Đa thức Chebyshev chỉ chính xác trên một khoảng xác định trước. Chúng tôi cộng thêm hai số hạng phạt biên vào hàm mất mát để giữ các giá trị trung gian nằm gọn trong khoảng xấp xỉ:
 \begin{equation}\label{eq:bound_penalty}
 \mathcal{R}_{\text{bound}} = \lambda_h \sum_{\ell} \mathbb{E}\!\left[\max\big(0, |z^{(\ell)}| - \tau_h\big)^2\right] + \lambda_y \, \mathbb{E}\!\left[\max\big(0, |y| - \tau_y\big)^2\right],
 \end{equation}
-với $z^{(\ell)}$ là giá trị trước hàm kích hoạt ở tầng ẩn $\ell$ và $y$ là logit đầu ra ($\tau_h = 3.5$, $\lambda_h = 0.08$, $\tau_y = 5.5$, $\lambda_y = 0.03$--$0.08$). Trên dữ liệu có dịch chuyển phân phối mạnh giữa các cá nhân như điện tâm đồ, chúng tôi áp dụng thêm bước chiếu chuẩn $\ell_2$ theo hàng trọng số sau mỗi bước cập nhật DP-SGD (phép hậu xử lý độc lập dữ liệu nên không tiêu thụ thêm ngân sách $\varepsilon$) nhằm chặn mềm biên độ logit. Sau huấn luyện, khoảng xấp xỉ $[-B, B]$ của từng tầng được ấn định hoàn toàn từ tập huấn luyện và thẩm định (gồm cả các mẫu nhiễu động trên tập thẩm định, không nhìn tập kiểm tra) theo quy tắc tất định $B = \lceil 1.25 \cdot \max_{\text{tr/val}} |z| \rceil + 2$ đối với ECG và $\lceil \max_{\text{tr/val}} |z| + 1.5 \rceil$ đối với ba bộ dữ liệu còn lại.
+với $z^{(\ell)}$ là giá trị trước hàm kích hoạt ở tầng ẩn $\ell$ và $y$ là logit đầu ra ($\tau_h = 3.5$, $\lambda_h = 0.08$, $\tau_y = 5.5$, $\lambda_y = 0.03$--$0.08$). Trên dữ liệu điện tâm đồ có dịch chuyển phân phối mạnh giữa các bệnh nhân, chúng tôi chiếu chuẩn $\ell_2$ theo hàng trọng số sau mỗi bước DP-SGD nhằm giới hạn biên độ logit. Phép chiếu này chỉ tác động lên tham số đã cộng nhiễu nên không tốn thêm ngân sách $\varepsilon$. Sau huấn luyện, khoảng xấp xỉ $[-B, B]$ của từng tầng được ấn định từ tập huấn luyện và tập thẩm định (kể cả các mẫu nhiễu động trên tập thẩm định). Với ba bộ dữ liệu tách ngẫu nhiên theo bản ghi, chúng tôi đặt $B = \lceil \max_{\text{tr/val}} |z| + 1.5 \rceil$. Với điện tâm đồ, do tập kiểm tra gồm các bệnh nhân mới có thể có biên độ tín hiệu rộng hơn, chúng tôi chọn trước quy tắc biên rộng hơn $B = \lceil 1.25 \cdot \max_{\text{tr/val}} |z| \rceil + 2$.
 
 \subsection{Tính HSIC với mặt nạ nhị phân}\label{sec:method_hsic}
 \paragraph{Sinh mẫu nhiễu động.}
@@ -298,10 +298,10 @@ Cộng nhiễu Gauss đẳng hướng quanh $x_0$ thường tạo tổ hợp đ�
 \begin{equation}\label{eq:coalition_def}
 x^{(i)}_k = \Mask_{i,k} x_{0,k} + (1 - \Mask_{i,k}) x_{\text{base},k}.
 \end{equation}
-Hàng đầu tiên $s^{(0)} = \mathbf{1}$ giữ nguyên toàn bộ đặc trưng để thu dự đoán gốc $x^{(0)} = x_0$ và $p_0 = f_\theta(x_0)$. Toàn bộ $d$ đặc trưng đầu vào của mô hình đều được che ngẫu nhiên; nếu cố định một cột $s_k = \mathbf{1}$, cột định tâm $\cmask{k} = H\mathbf{1} = \mathbf{0}$ sẽ ép điểm HSIC của đặc trưng đó bằng $0$ bất kể mô hình có dựa vào nó hay không.
+Hàng đầu tiên $s^{(0)} = \mathbf{1}$ giữ nguyên các đặc trưng để thu dự đoán gốc $x^{(0)} = x_0$ và $p_0 = f_\theta(x_0)$. Mọi đặc trưng đầu vào của mô hình đều được che ngẫu nhiên. Nếu cố định một cột $s_k = \mathbf{1}$, cột định tâm $\cmask{k} = H\mathbf{1} = \mathbf{0}$ sẽ ép điểm HSIC của đặc trưng đó bằng $0$ bất kể mô hình có dựa vào nó hay không.
 
 \paragraph{Rút gọn nhân phía đặc trưng.}
-Vì mỗi cột mặt nạ $s_k$ chỉ nhận giá trị trong $\{0, 1\}$, nhân Gauss trên mặt nạ tách đúng thành dạng hạng một sau khi định tâm như trong Bổ đề~\ref{lem:binary_rbf}.
+Vì mỗi cột mặt nạ $s_k$ chỉ nhận giá trị trong $\{0, 1\}$, nhân Gauss trên mặt nạ có hạng một sau khi định tâm (Bổ đề~\ref{lem:binary_rbf}).
 
 \begin{lemma}[Nhân Gauss trên mặt nạ nhị phân]\label{lem:binary_rbf}
 Với $s_k \in \{0, 1\}^m$ và $c_x = \exp\!\big(-1/(2\sigma_x^2)\big)$, ma trận nhân Gauss $(K_k)_{i,i'} = \exp\!\big(-(\Mask_{i,k} - \Mask_{i',k})^2 / (2\sigma_x^2)\big)$ thỏa mãn:
@@ -318,10 +318,10 @@ Do đó, khi $\Kout = \Phi(p)\Phi(p)^\top$ với $\phi_r(p)$ là cột thứ $r$
 Với mọi $i, i'$, biểu thức $(2\Mask_{i,k}-1)(2\Mask_{i',k}-1)$ bằng $+1$ nếu $\Mask_{i,k} = \Mask_{i',k}$ và bằng $-1$ nếu $\Mask_{i,k} \neq \Mask_{i',k}$, nên vế phải của \eqref{eq:exact_binary_rbf} lần lượt nhận giá trị $1$ và $c_x$, khớp đúng định nghĩa $(K_k)_{i,i'}$. Do $H\mathbf{1} = \mathbf{0}$ và $H = H^\top = H^2$, ta có $H(2s_k - \mathbf{1}) = 2Hs_k = 2\cmask{k}$, suy ra $\operatorname{Tr}(K_k H \Kout H) = 2(1 - c_x)\|\cmask{k}^\top \Phi(p)\|_2^2$. Chia hai vế cho $(m-1)^2$ thu được \eqref{eq:hsic_reduced}.
 \end{proof}
 
-Bổ đề~\ref{lem:binary_rbf} liên hệ trực tiếp với Novello và cộng sự \cite{novello2022hsic_xai}, nơi nhân $\delta(s = s') - \frac{1}{2}$ được dùng cho mặt nạ Bernoulli. Sau khi định tâm qua $H$, nhân Gauss chỉ khác nhân này ở hệ số dương chung $1 - c_x$, nên độ rộng $\sigma_x$ không làm thay đổi thứ hạng đặc trưng; chúng tôi cố định $\sigma_x = 0.5$ (tương ứng $c_x = e^{-2}$). Điểm thuận lợi cho mạch CKKS là \eqref{eq:hsic_reduced} chỉ cần $D$ tích vô hướng giữa bản mã $\phi_r(p)$ với các cột bản rõ $\cmask{k}$ đã tính sẵn.
+Bổ đề~\ref{lem:binary_rbf} liên hệ với Novello và cộng sự \cite{novello2022hsic_xai}, nơi nhân $\delta(s = s') - \frac{1}{2}$ được dùng cho mặt nạ Bernoulli. Sau khi định tâm qua $H$, nhân Gauss chỉ khác nhân này ở hệ số dương chung $1 - c_x$, nên độ rộng $\sigma_x$ không làm thay đổi thứ hạng đặc trưng. Chúng tôi cố định $\sigma_x = 0.5$ (tương ứng $c_x = e^{-2}$). Điểm thuận lợi cho mạch CKKS là \eqref{eq:hsic_reduced} chỉ cần $D$ tích vô hướng giữa bản mã $\phi_r(p)$ với các cột bản rõ $\cmask{k}$ đã tính sẵn.
 
 \paragraph{Rút gọn nhân phía đầu ra.}
-Chúng tôi xấp xỉ nhân Gauss của xác suất $k_{\sigma_p}(p_i, p_{i'})$ bằng bốn nút cầu phương Gauss--Hermite đối xứng $\{\pm\xi_1, \pm\xi_2\}$ có trọng số $a^{\mathrm{GH}}_j$. Đặt $\omega_j = \sqrt{2}\,\xi_j / \sigma_p$ và $a_j = a^{\mathrm{GH}}_j / \sqrt{\pi}$. Vì $\cos(\omega(p_i - p_{i'}))$ là hàm chẵn theo $\omega$, mỗi cặp nút $+\omega_j$ và $-\omega_j$ đóng góp bằng nhau; gộp từng cặp và dùng công thức cộng góc cho:
+Chúng tôi xấp xỉ nhân Gauss của xác suất $k_{\sigma_p}(p_i, p_{i'})$ bằng bốn nút cầu phương Gauss--Hermite đối xứng $\{\pm\xi_1, \pm\xi_2\}$ có trọng số $a^{\mathrm{GH}}_j$. Đặt $\omega_j = \sqrt{2}\,\xi_j / \sigma_p$ và $a_j = a^{\mathrm{GH}}_j / \sqrt{\pi}$. Vì $\cos(\omega(p_i - p_{i'}))$ là hàm chẵn theo $\omega$, mỗi cặp nút $+\omega_j$ và $-\omega_j$ đóng góp bằng nhau. Gộp từng cặp và dùng công thức cộng góc cho:
 \begin{equation}\label{eq:sym_qff}
 k_{\sigma_p}(p_i, p_{i'}) \approx \sum_{j=1}^{2} 2a_j \Big[\cos(\omega_j p_i)\cos(\omega_j p_{i'}) + \sin(\omega_j p_i)\sin(\omega_j p_{i'})\Big].
 \end{equation}
@@ -336,20 +336,22 @@ Các khe bản mã được chia thành $N_{\text{blk}}$ khối đặc trưng (c
 \begin{equation}\label{eq:replicate}
 \llbracket X_{\text{rep}} \rrbracket \leftarrow \llbracket X_{\text{rep}} \rrbracket \oplus \operatorname{Rot}\!\left(\llbracket X_{\text{rep}} \rrbracket, -2^t\right), \qquad t = 0, 1, \dots, \log_2(m) - 1.
 \end{equation}
-Với $N = 65{,}536$, một bản mã chứa trọn $m = 512$ mẫu nhiễu động khi $N_{\text{blk}} \le 64$; khi $m \cdot N_{\text{blk}} > N/2$, giao thức cần $\lceil m \cdot N_{\text{blk}} / (N/2) \rceil$ bản mã.
+Với $N = 65{,}536$, một bản mã chứa đủ $m = 512$ mẫu nhiễu động khi $N_{\text{blk}} \le 64$. Khi $m \cdot N_{\text{blk}} > N/2$, giao thức cần $\lceil m \cdot N_{\text{blk}} / (N/2) \rceil$ bản mã.
 
-Thay vì nhân mặt nạ $\Mask$ thành một bước riêng (tốn thêm một mức độ sâu), máy chủ nhân gộp trước các phần tử của $\Mask$ vào các đường chéo BSGS của ma trận trọng số tầng đầu $W_1$, đồng thời hấp thụ thành phần nền $W_1((\mathbf{1} - s^{(i)}) \odot x_{\text{base}})$ vào véc-tơ độ lệch gộp $\tilde{\beta}_1$ ở pha ngoại tuyến. Nhờ vậy, đầu ra tầng tuyến tính đầu tiên cho toàn bộ $m$ mẫu nhiễu động thu được qua đúng một phép nhân BSGS trên $\llbracket X_{\text{rep}} \rrbracket$ mà không tăng độ sâu hay số phép xoay (chi tiết công thức đường chéo và chứng minh ở Phụ lục~\ref{app:bsgs_proof}). Hình~\ref{fig:simd_fusion} minh họa quy trình này; đổi lại, vì các đường chéo gộp thay đổi theo chỉ số mẫu $i$, máy chủ cần lưu khoảng $1\text{ GB}$ bản rõ cho tầng đầu.
+Thay vì nhân mặt nạ $\Mask$ thành một bước riêng (tốn thêm một mức), máy chủ nhân gộp trước các phần tử của $\Mask$ vào các đường chéo BSGS của ma trận trọng số tầng đầu $W_1$, đồng thời hấp thụ thành phần nền $W_1((\mathbf{1} - s^{(i)}) \odot x_{\text{base}})$ vào véc-tơ độ lệch gộp $\tilde{\beta}_1$ ở pha ngoại tuyến. Nhờ vậy, đầu ra tầng tuyến tính đầu tiên cho cả $m$ mẫu nhiễu động thu được qua một phép nhân BSGS trên $\llbracket X_{\text{rep}} \rrbracket$ mà không tăng độ sâu hay số phép xoay (chi tiết ở Phụ lục~\ref{app:bsgs_proof}). Hình~\ref{fig:simd_fusion} minh họa cách nhìn logic theo từng bản sao của quy trình này (trong bộ nhớ khe vật lý, các phần tử được xếp theo khối đặc trưng tại khe $u \cdot m + i$). Đổi lại, vì các đường chéo gộp thay đổi theo chỉ số mẫu $i$, máy chủ cần lưu khoảng $1\text{ GB}$ bản rõ cho tầng đầu.
 
 \begin{figure*}[tbp]
 \centering
 \resizebox{\textwidth}{!}{\input{figures/fig2_simd_fusion_tikz.tex}}
-\caption{Đóng gói dữ liệu và gộp mặt nạ vào tầng đầu: (a) bản mã chứa một bản ghi do máy khách gửi lên; (b) bản mã sau bước lọc khe và nhân bản thành $m$ bản sao song song trên các khối đặc trưng; (c) đầu ra tầng tuyến tính đầu tiên cho toàn bộ $m$ mẫu nhiễu động trong cùng một bản mã}\label{fig:simd_fusion}
+\caption{Minh họa theo góc nhìn logic (xếp theo chỉ số bản sao; trong bộ nhớ khe vật lý, mỗi đặc trưng chiếm một khối tại vị trí $u \cdot m + i$) của bước đóng gói và gộp mặt nạ vào tầng đầu: (a) bản mã do máy khách gửi lên; (b) bản mã sau bước lọc khe và nhân bản tại máy chủ; (c) đầu ra tầng tuyến tính đầu tiên cho $m$ mẫu nhiễu động trong cùng một bản mã}\label{fig:simd_fusion}
 \end{figure*}
 
 \subsection{Giao thức đầy đủ và phạm vi bảo đảm riêng tư}\label{sec:method_protocol}
-Thuật toán~\ref{alg:cryptohsic} tổng hợp toàn bộ giao thức Crypto-HSIC. Mạng hai tầng ẩn dùng đa thức bậc $15$ cần tổng cộng $29$ mức độ sâu nhân nên chạy trực tiếp trong giới hạn độ sâu $30$ mà không cần bootstrapping (Bảng~\ref{tab:depth_budget}, Phụ lục~\ref{app:depth_api}). Mạng bốn tầng ẩn cần hai lần bootstrapping: một lần sau logit và một lần sau hàm sigmoid; nhờ hai lần làm mới này, mức của bản mã không vượt quá $25$, thấp hơn giới hạn độ sâu $27$ (quỹ đạo mức ở Phụ lục~\ref{app:depth_api}). Do mọi khối đặc trưng ở hai vị trí này đều chứa cùng $m$ giá trị, phép bootstrapping chỉ cần làm mới tuần hoàn trên $m$ khe thay vì toàn bộ $m \cdot N_{\text{blk}}$ khe.
+Thuật toán~\ref{alg:cryptohsic} tổng hợp giao thức Crypto-HSIC. Mạng hai tầng ẩn dùng đa thức bậc $15$ có độ sâu nhân $29$, nằm gọn trong giới hạn độ sâu $30$ nên không cần bootstrapping (Bảng~\ref{tab:depth_budget}, Phụ lục~\ref{app:depth_api}). Mạng bốn tầng ẩn cần hai lần bootstrapping, một lần sau logit và một lần sau hàm sigmoid. Nhờ đó mức của bản mã luôn dưới giới hạn độ sâu $27$ (quỹ đạo mức ở Phụ lục~\ref{app:depth_api}). Do các khối đặc trưng ở hai vị trí này chứa cùng $m$ giá trị, phép bootstrapping chỉ cần làm mới tuần hoàn trên $m$ khe thay vì $m \cdot N_{\text{blk}}$ khe.
 
-\begin{algorithm}[tbp]
+Theo tính bất biến qua hậu xử lý của riêng tư vi phân \cite{abadi2016dpsgd}, giả sử tham số $\theta$ thỏa mãn $(\varepsilon, \delta)$-riêng tư vi phân đối với tập huấn luyện $\mathcal{D}$, đồng thời tiền xử lý, siêu tham số và $x_{\text{base}}$ chỉ lấy từ nguồn công khai (hoặc đã được tính bằng cơ chế riêng tư vi phân cộng vào ngân sách). Khi đó, đầu ra $(p_0, \widehat{\mathrm{HSIC}})$ giữ nguyên bảo đảm $(\varepsilon, \delta)$-riêng tư vi phân. Trong các thực nghiệm sau đây, trung vị điền khuyết, chọn đặc trưng Gini, trọng số lớp, trọng số cân bằng theo bệnh nhân (ECG), bộ chuẩn hóa phân vị, giá trị nền trung bình và điểm dừng trên tập thẩm định vẫn được khớp trên dữ liệu huấn luyện hoặc thẩm định. Vì vậy, giá trị $\varepsilon$ được báo cáo chỉ áp dụng cho riêng pha huấn luyện DP-SGD (Mục~\ref{sec:disc_limits}).
+
+\begin{algorithm}[h!tb]
 \caption{Giao thức suy luận và giải thích trên bản mã Crypto-HSIC}\label{alg:cryptohsic}
 \footnotesize
 \begin{algorithmic}[1]
@@ -367,12 +369,11 @@ Thuật toán~\ref{alg:cryptohsic} tổng hợp toàn bộ giao thức Crypto-HS
     \State Đánh giá $\sqrt{2a_j}\cos(\omega_j p)$ và $\sqrt{2a_j}\sin(\omega_j p)$ bằng đa thức Chebyshev; định tâm, nhân bản rõ với $\cmask{k}$, cộng dồn trên $m$ mẫu và bình phương.
 \EndFor
 \State Cộng bốn thành phần để thu được $\llbracket \widehat{\mathrm{HSIC}} \rrbracket$ theo \eqref{eq:hsic_reduced} và \eqref{eq:sym_qff}.
-\State Xóa $m-1$ xác suất trên các mẫu nhiễu động, đóng gói $(p_0, \widehat{\mathrm{HSIC}}_1, \dots, \widehat{\mathrm{HSIC}}_d)$ vào $\llbracket c_{\text{out}} \rrbracket$ và gửi về máy khách (\emph{tùy chọn:} cộng nhiễu đầu ra $\sigma_{\text{out}}$).
+\State Xóa $m-1$ xác suất trên mẫu nhiễu động, đóng gói $(p_0, \widehat{\mathrm{HSIC}}_1, \dots, \widehat{\mathrm{HSIC}}_d)$ vào $\llbracket c_{\text{out}} \rrbracket$ và gửi về máy khách (\emph{tùy chọn:} cộng nhiễu đầu ra $\sigma_{\text{out}}$).
 \State \textbf{Máy khách} giải mã $\llbracket c_{\text{out}} \rrbracket$ (kèm nhiễu giải mã nếu bật) để thu về $(p_0, \widehat{\mathrm{HSIC}})$.
 \end{algorithmic}
 \end{algorithm}
-
-Theo tính bất biến qua hậu xử lý của riêng tư vi phân \cite{abadi2016dpsgd}, nếu tham số $\theta$ thỏa mãn $(\varepsilon, \delta)$-riêng tư vi phân đối với tập huấn luyện $\mathcal{D}$, đồng thời phép tiền xử lý, siêu tham số và $x_{\text{base}}$ chỉ phụ thuộc nguồn công khai (hoặc được tính bằng cơ chế riêng tư vi phân đã cộng vào ngân sách), thì đầu ra $(p_0, \widehat{\mathrm{HSIC}})$ cũng giữ nguyên bảo đảm $(\varepsilon, \delta)$-riêng tư vi phân. Trong các thực nghiệm sau đây, trung vị điền khuyết, chọn đặc trưng Gini, trọng số lớp, bộ chuẩn hóa phân vị, giá trị nền trung bình và điểm dừng trên tập thẩm định vẫn được khớp trên dữ liệu huấn luyện/thẩm định, nên giá trị $\varepsilon$ được báo cáo chỉ áp dụng cho riêng pha huấn luyện DP-SGD (thảo luận tiếp ở Mục~\ref{sec:disc_limits}).
+\FloatBarrier
 
 %% =============================================================================
 %% MỤC 5: THỰC NGHIỆM
@@ -388,26 +389,24 @@ Thực nghiệm nhằm trả lời bốn câu hỏi nghiên cứu:
 \end{itemize}
 
 \subsection{Dữ liệu}\label{sec:exp_data}
-Chúng tôi đánh giá trên bốn bộ dữ liệu bảng công bố thuộc hai lĩnh vực y tế và tài chính--kinh tế (Bảng~\ref{tab:datasets}). Từ Mục~\ref{sec:exp_setup} trở đi, bốn bộ được gọi gọn là MIMIC-IV, ECG, Adult và HELOC.
+Chúng tôi đánh giá trên bốn bộ dữ liệu bảng thuộc hai lĩnh vực y tế và tài chính--kinh tế (Bảng~\ref{tab:datasets}). Từ Mục~\ref{sec:exp_setup} trở đi, bốn bộ được gọi gọn là MIMIC-IV, ECG, Adult và HELOC.
 
 \paragraph{MIMIC-IV v2.2 \cite{johnson2023mimic4,johnson2023mimic4_v22}.}
-Chúng tôi trích xuất trực tiếp quần thể hồi sức tích cực (ICU) từ các bảng gốc của MIMIC-IV phiên bản~2.2 trên PhysioNet \cite{goldberger2000physionet,pollard2026physionet} theo quy trình chọn mẫu ở Hình~\ref{fig:mimic_cohort} (Phụ lục~\ref{app:data_ablation}). Từ $73{,}181$ lượt nằm ICU, chúng tôi giữ lượt nằm đầu tiên của mỗi bệnh nhân trưởng thành ($\ge 18$ tuổi, $50{,}920$ mã \texttt{subject\_id} duy nhất) và loại các ca nằm dưới $24\text{ giờ}$ hoặc tử vong trong $24\text{ giờ}$ đầu, còn $40{,}033$ bệnh nhân. Chọn tiếp các bệnh nhân có ít nhất một chỉ số xét nghiệm máu và một dấu hiệu sinh tồn hợp lệ về mặt sinh lý trong cửa sổ $[t_{\text{vào}}, t_{\text{vào}} + 24\text{ giờ}]$ cho quần thể cuối gồm $39{,}521$ bệnh nhân độc lập (tuổi $18$--$91$, trung vị $66$; $56.7\%$ nam), với tỷ lệ tử vong nội viện (\texttt{hospital\_expire\_flag}) là $9.68\%$ ($3{,}827$ ca).
+Chúng tôi trích xuất quần thể hồi sức tích cực (ICU) từ các bảng gốc của MIMIC-IV phiên bản~2.2 trên PhysioNet \cite{goldberger2000physionet,pollard2026physionet} theo quy trình chọn mẫu ở Phụ lục~\ref{app:data_ablation}. Từ $73{,}181$ lượt nằm ICU, chúng tôi giữ lượt nằm đầu tiên của mỗi bệnh nhân trưởng thành ($\ge 18$ tuổi, $50{,}920$ bệnh nhân), loại các ca nằm dưới $24\text{ giờ}$ hoặc tử vong trong $24\text{ giờ}$ đầu (còn $40{,}033$ bệnh nhân), và giữ các ca có đủ ít nhất một xét nghiệm máu và một dấu hiệu sinh tồn hợp lệ trong $24\text{ giờ}$ đầu. Quần thể cuối gồm $39{,}521$ bệnh nhân độc lập (tuổi $18$--$91$, trung vị $66$, $56.7\%$ nam) với tỷ lệ tử vong nội viện (\texttt{hospital\_expire\_flag}) là $9.68\%$ ($3{,}827$ ca).
 
-Cửa sổ $24\text{ giờ}$ đầu và việc loại các ca tử vong trong $24\text{ giờ}$ đầu giúp hạn chế rò rỉ giai đoạn hấp hối: nhóm tử vong có trung bình $\text{SpO}_2$ nhỏ nhất đạt $90.18\%$ (phân vị thứ~5 là $75.0\%$) và nhịp tim nhỏ nhất trung bình $73.69\text{ lần/phút}$ (phân vị thứ~5 là $47.0$). Mỗi hồ sơ gồm đúng $39$ biến gốc -- $3$ biến nhân khẩu học, $7$ xét nghiệm máu và $5$ sinh hiệu tính trung bình--nhỏ nhất--lớn nhất (Bảng~\ref{tab:mimic_vars}, Phụ lục~\ref{app:data_ablation}) -- tạo thành $42$ đặc trưng sau mã hóa one-hot và bỏ cột tham chiếu ($37$ cột số, $1$ cột giới tính và $4$ cột chủng tộc). Vì mỗi dòng ứng với một bệnh nhân duy nhất, phép chia phân tầng $70/15/15$ tách biệt hoàn toàn bệnh nhân giữa ba tập.
+Cửa sổ $24\text{ giờ}$ đầu và việc loại các ca tử vong sớm giúp hạn chế rò rỉ giai đoạn hấp hối. Mỗi hồ sơ gồm $39$ biến gốc -- $3$ biến nhân khẩu học, $7$ xét nghiệm máu và $5$ sinh hiệu tính trung bình, nhỏ nhất, lớn nhất (Bảng~\ref{tab:mimic_vars}, Phụ lục~\ref{app:data_ablation}) -- tạo thành $42$ đặc trưng sau mã hóa one-hot và bỏ cột tham chiếu ($37$ cột số, $1$ cột giới tính, $4$ cột chủng tộc). Vì mỗi dòng ứng với một bệnh nhân duy nhất, phép chia phân tầng $70/15/15$ tách biệt bệnh nhân giữa ba tập.
 
 \paragraph{Leipzig ECG \cite{klehs2025leipzig_ecg}.}
-Bộ dữ liệu trên PhysioNet phiên bản~1.0.0 gồm bản ghi điện tâm đồ ($977\text{ Hz}$) của $39$ bệnh nhân: $29$ trẻ em mắc rối loạn nhịp nhanh trên thất và $10$ người lớn mắc bệnh tim bẩm sinh (tuổi $5.0$--$64.2$, trung vị theo bệnh nhân là $14.8$ và theo nhịp là $11.9$; chuỗi tuổi ghi lỗi \texttt{.14.3} của bệnh nhân \texttt{x007} trong tệp gốc được chuẩn hóa về $14.3$). Từ $113{,}924$ đỉnh nhịp do bác sĩ chú thích, sau khi loại $78$ nhịp sát biên không đủ cửa sổ $0.6\text{ s}$ ($0.2\text{ s}$ trước đỉnh và $0.4\text{ s}$ sau đỉnh, tương đương $586$ mẫu tín hiệu), chúng tôi thu được $113{,}846$ nhịp hợp lệ giữ nguyên mã \texttt{subject\_id}.
+Bộ dữ liệu trên PhysioNet phiên bản~1.0.0 gồm bản ghi điện tâm đồ ($977\text{ Hz}$) của $39$ bệnh nhân: $29$ trẻ em mắc rối loạn nhịp nhanh trên thất và $10$ người lớn mắc bệnh tim bẩm sinh (tuổi $5.0$--$64.2$, trung vị theo bệnh nhân là $14.8$). Sau khi lọc các nhịp sát biên (chi tiết tiền xử lý ở Phụ lục~\ref{app:data_ablation}), chúng tôi thu được $113{,}846$ nhịp giữ nguyên mã \texttt{subject\_id}. Theo chú thích MIT-BIH \cite{moody2001mitbih}, nhãn $0$ gồm các nhịp xoang bình thường không kèm nhãn phụ ($37{,}153$ nhịp, $32.63\%$), còn nhãn $1$ gồm các nhịp không phải xoang bình thường ($76{,}693$ nhịp, $67.37\%$), bao gồm rối loạn nhịp, nhịp tiền kích thích \texttt{N-Prex}, nhịp máy tạo nhịp và blốc nhánh phải hoàn toàn. Trong $39$ bệnh nhân, $24$ người có đủ cả hai lớp nhịp, $14$ người chỉ có nhãn $1$ và $1$ người chỉ có nhãn $0$.
 
-Theo chú thích MIT-BIH \cite{moody2001mitbih}, nhãn $0$ gồm các nhịp xoang bình thường không kèm nhãn phụ ($37{,}153$ nhịp, $32.63\%$), còn nhãn $1$ gồm toàn bộ các nhịp không phải xoang bình thường ($76{,}693$ nhịp, $67.37\%$), bao gồm rối loạn nhịp, nhịp tiền kích thích \texttt{N-Prex} ($13{,}780$), nhịp máy tạo nhịp ($13{,}766$) và blốc nhánh phải hoàn toàn ($12{,}009$). Trong $39$ bệnh nhân, $24$ người có đủ cả hai lớp nhịp, $14$ người chỉ có nhãn $1$, $1$ người chỉ có nhãn $0$, và $5$ bệnh nhân nhiều nhịp nhất chiếm $61.5\%$ tổng số nhịp.
-
-Cả $10$ bệnh nhân người lớn trong bộ dữ liệu không có nhịp xoang bình thường không kèm nhãn phụ ($17{,}766$ nhịp, toàn bộ nhãn $1$), nên riêng biến tuổi đã cho AUROC $0.735$ trên toàn tập mà không cần tín hiệu điện tim. Vì vậy, chúng tôi loại tuổi và giới tính khỏi mô hình ECG chính, chỉ giữ $18$ đặc trưng dạng sóng cốt lõi (chọn bằng độ quan trọng Gini trong $30$ đặc trưng miền thời gian, khoảng RR, Hjorth và phổ Welch chỉ trên tập bệnh nhân huấn luyện). Mọi phép chia tập đều tách theo \texttt{subject\_id}: phép tách ngoài $27/6/6$ bệnh nhân ($84{,}780 / 19{,}918 / 9{,}148$ nhịp) cho mô hình triển khai trên bản mã, kết hợp kiểm chứng chéo $5$ phần phân tầng theo bệnh nhân trên toàn bộ $39$ cá nhân để đánh giá độ chính xác (gồm cả AUROC trong từng bệnh nhân và thử nghiệm loại \texttt{N-Prex}) cùng độ trung thực lời giải thích ở mức bệnh nhân.
+Cả $10$ bệnh nhân người lớn không có nhịp xoang bình thường không kèm nhãn phụ ($17{,}766$ nhịp, tất cả mang nhãn $1$), nên riêng biến tuổi đã cho AUROC $0.735$ mà không cần tín hiệu điện tim. Vì vậy, chúng tôi loại tuổi và giới tính khỏi mô hình ECG, chỉ chọn $18$ đặc trưng dạng sóng bằng độ quan trọng Gini trong $30$ đặc trưng miền thời gian, khoảng RR, Hjorth và phổ Welch. Mọi phép chia tập đều tách theo \texttt{subject\_id}: phép tách ngoài $27/6/6$ bệnh nhân ($84{,}780 / 19{,}918 / 9{,}148$ nhịp, chọn $18$ đặc trưng trên $27$ bệnh nhân huấn luyện) phục vụ mô hình chạy trên bản mã và đánh giá ROAR. Song song đó, kiểm chứng chéo $5$ phần phân tầng theo bệnh nhân trên cả $39$ cá nhân chia từng phần theo tỷ lệ $3/1/1$ (khoảng $60\%$ huấn luyện, $20\%$ thẩm định, $20\%$ kiểm tra) và chọn lại $18$ đặc trưng bên trong tập huấn luyện của từng phần để tránh rò rỉ.
 
 \paragraph{UCI Adult \cite{becker1996adult} và FICO HELOC \cite{fico2018heloc}.}
-UCI Adult gồm $45{,}222$ bản ghi sạch ($41$ đặc trưng sau mã hóa one-hot) dự đoán thu nhập vượt ngưỡng; FICO HELOC gồm $9{,}871$ hồ sơ tín dụng sạch ($23$ đặc trưng số) dự đoán rủi ro vỡ nợ. Cả hai được chia phân tầng $70/15/15$.
+UCI Adult gồm $45{,}222$ bản ghi sạch ($41$ đặc trưng sau mã hóa one-hot) dự đoán thu nhập vượt ngưỡng. FICO HELOC gồm $9{,}871$ hồ sơ tín dụng sạch ($23$ đặc trưng số) dự đoán rủi ro vỡ nợ. Cả hai được chia phân tầng $70/15/15$.
 
 \begin{table*}[tbp]
 \centering
-\caption{Đặc điểm bốn bộ dữ liệu và tham số kế toán DP-SGD ($\delta = 10^{-5}$, lấy mẫu con Poisson). Với MIMIC-IV, mỗi dòng ứng với một bệnh nhân duy nhất nên $\varepsilon$ ở mức bệnh nhân; với ECG, $\varepsilon$ ở mức nhịp tim.}\label{tab:datasets}
+\caption{Đặc điểm bốn bộ dữ liệu và tham số kế toán DP-SGD ($\delta = 10^{-5}$, lấy mẫu con Poisson). Với MIMIC-IV, $\varepsilon$ tính ở mức bệnh nhân, còn với ECG, $\varepsilon$ tính ở mức nhịp tim.}\label{tab:datasets}
 \fontsize{6.3}{7.6}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.0}{7.2}\selectfont}
 \setlength{\tabcolsep}{0.9pt}
@@ -421,19 +420,19 @@ Adult \cite{becker1996adult} & $45{,}222$ ($31{,}655$) & $41$ ($64$) & $24.78\%$
 HELOC \cite{fico2018heloc} & $9{,}871$ ($6{,}909$) & $23$ ($32$) & $52.03\%$ & $256$ & $40$ & $1{,}040$ & $0.0371$ & $1.45$ & $5.22$ & $4.61$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$MIMIC-IV dùng trọng số lớp dương $5.0$ và đặt ngưỡng cắt $C = 5.0$ (nhiễu $\sigma_{\text{dp}} C$) để tránh cắt bất đối xứng làm lệch xác suất; ba bộ còn lại dùng $C = 1.0$. Trên kiểm chứng chéo $5$ phần của ECG ($18$ epoch), giá trị trung bình là $\varepsilon = 2.13$ (Rényi) / $1.79$ (Balle).}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$MIMIC-IV dùng trọng số lớp dương $5.0$ và ngưỡng cắt $C = 5.0$ (nhiễu $\sigma_{\text{dp}} C$) để tránh cắt bất đối xứng làm lệch xác suất. Ba bộ còn lại dùng $C = 1.0$. Trên kiểm chứng chéo $5$ phần của ECG ($18$ epoch, tách bệnh nhân $3/1/1$ tức $\approx 60\%$ huấn luyện mỗi phần), giá trị trung bình là $\varepsilon = 2.13$ (Rényi) / $1.79$ (Balle).}
 \end{table*}
 
 \subsection{Thiết lập thực nghiệm}\label{sec:exp_setup}
 \paragraph{Kiến trúc mô hình.}
-Mạng chính gồm hai tầng ẩn dùng hàm kích hoạt SiLU không chuẩn hóa theo lô: $42 \to 48 \to 24 \to 1$ (MIMIC-IV), $18 \to 32 \to 16 \to 1$ (ECG, kèm trọng số cân bằng theo bệnh nhân và chiếu chuẩn $\ell_2$ theo hàng trọng số ở mức $1.2 / 1.0 / 0.6$ sau mỗi bước DP-SGD), $41 \to 48 \to 24 \to 1$ (Adult) và $23 \to 32 \to 24 \to 1$ (HELOC). Để đánh giá bootstrapping, chúng tôi huấn luyện thêm mạng bốn tầng ẩn $42 \to 48 \to 32 \to 24 \to 16 \to 1$ trên MIMIC-IV. Các mô hình được huấn luyện bằng Adam (tốc độ học $3.5 \times 10^{-3}$--$4 \times 10^{-3}$). Độ rộng nhân mặc định là $\sigma_x = 0.5$ và $\sigma_p = 0.40$.
+Mạng chính gồm hai tầng ẩn dùng hàm kích hoạt SiLU không chuẩn hóa theo lô: $42 \to 48 \to 24 \to 1$ (MIMIC-IV), $18 \to 32 \to 16 \to 1$ (ECG, kèm trọng số cân bằng theo bệnh nhân và chiếu chuẩn $\ell_2$ theo hàng trọng số ở mức $1.2 / 1.0 / 0.6$ sau mỗi bước DP-SGD), $41 \to 48 \to 24 \to 1$ (Adult) và $23 \to 32 \to 24 \to 1$ (HELOC). Để đánh giá bootstrapping, chúng tôi huấn luyện thêm mạng bốn tầng ẩn $42 \to 48 \to 32 \to 24 \to 16 \to 1$ trên MIMIC-IV. Các mô hình được huấn luyện bằng Adam (tốc độ học $3.5 \times 10^{-3}$--$4 \times 10^{-3}$), độ rộng nhân mặc định $\sigma_x = 0.5$ và $\sigma_p = 0.40$, và che mọi đặc trưng đầu vào khi sinh mặt nạ.
 
 \paragraph{Môi trường và năm cấu hình mã hóa.}
-Toàn bộ thí nghiệm trên bản mã và phép đo tuần tự hóa bộ khóa được thực thi nối tiếp trên cùng một máy chủ CPU Intel Xeon $2.20\text{ GHz}$ ($4$ lõi, $33.7\text{ GB}$ RAM, không dùng GPU) bằng OpenFHE v1.5.1 \cite{albadawi2022openfhe} ở mức an toàn $128\text{ bit}$ cổ điển, che toàn bộ $d$ đặc trưng. Bảng~\ref{tab:crypto_params} tóm tắt năm cấu hình đặt tên là \cfg{Base}, \cfg{Lite}, \cfg{Flood}, \cfg{Deep} và \cfg{Deep+Flood}; tham số thư viện chi tiết và dung lượng bộ khóa được đặt ở Bảng~\ref{tab:openfhe_api} và Bảng~\ref{tab:storage_budget} (Phụ lục~\ref{app:depth_api}).
+Các thí nghiệm trên bản mã và phép đo dung lượng khóa bằng tuần tự hóa nhị phân chạy nối tiếp trên một máy chủ CPU Intel Xeon $2.20\text{ GHz}$ ($4$ lõi, $33.7\text{ GB}$ RAM, không GPU) bằng OpenFHE v1.5.1 \cite{albadawi2022openfhe} ở mức an toàn $128\text{ bit}$ cổ điển. Bảng~\ref{tab:crypto_params} tóm tắt năm cấu hình đặt tên là \cfg{Base}, \cfg{Lite}, \cfg{Flood}, \cfg{Deep} và \cfg{Deep+Flood}. Tham số thư viện chi tiết và chi phí lưu trữ ngoại tuyến được đặt ở Phụ lục~\ref{app:depth_api}.
 
 \begin{table*}[tbp]
 \centering
-\caption{Năm cấu hình mã hóa đánh giá nối tiếp trên cùng một máy chủ CPU Intel Xeon $2.20\text{ GHz}$ ($4$ lõi, $33.7\text{ GB}$ RAM).}\label{tab:crypto_params}
+\caption{Năm cấu hình mã hóa đánh giá trên OpenFHE v1.5.1.}\label{tab:crypto_params}
 \fontsize{6.6}{7.9}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.3}{7.4}\selectfont}
 \setlength{\tabcolsep}{1.4pt}
@@ -448,51 +447,52 @@ Toàn bộ thí nghiệm trên bản mã và phép đo tuần tự hóa bộ kh�
 \cfg{Deep+Flood}$^{\mathrm{b}}$ & 4 tầng ẩn & $131{,}072$ & $27$ & Có & 2 lần & $58.72 / 12.59$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize Kích thước tải lên và tải xuống đo trực tiếp từ tệp bản mã tuần tự hóa nhị phân trên OpenFHE v1.5.1 (tính theo hệ thập phân MB). $^{\mathrm{a}}$Dùng đa thức bậc $5$ và nhân tuyến tính cho đầu ra thay vì nhân Gauss. $^{\mathrm{b}}$Thử nghiệm sơ bộ kiểm chứng tính khả thi kỹ thuật; xem giới hạn hỗ trợ của OpenFHE v1.5.1 ở Mục~\ref{sec:disc_limits}.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize Kích thước tải lên và tải xuống đo từ tệp bản mã nhị phân (hệ thập phân MB). $^{\mathrm{a}}$Dùng đa thức bậc $5$ và nhân tuyến tính cho đầu ra thay vì nhân Gauss. $^{\mathrm{b}}$Thử nghiệm sơ bộ (xem giới hạn hỗ trợ của OpenFHE v1.5.1 ở Mục~\ref{sec:disc_limits}).}
 \end{table*}
 
 \paragraph{Thước đo và phương pháp đối chuẩn.}
-Độ chính xác dự đoán đo bằng diện tích dưới đường cong ROC (AUROC). Độ trung thực lời giải thích trên bản rõ đo bằng Comprehensiveness@5 (Comp@5, càng cao càng tốt) và độ đủ Sufficiency@5 (Suff@5, càng thấp càng tốt) \cite{deyoung2020eraser} trên $n_{\text{eval}} = 500$ mẫu kiểm tra phân tầng cho MIMIC-IV, Adult và HELOC; riêng trên ECG, đánh giá thực hiện trên toàn bộ $39$ bệnh nhân thông qua các mô hình ngoài mẫu của kiểm chứng chéo $5$ phần ($15$ nhịp mỗi bệnh nhân, tổng $585$ nhịp) với khoảng tin cậy bootstrap theo cụm bệnh nhân và kiểm định Wilcoxon ghép cặp ở mức bệnh nhân ($n = 39$).
+Độ chính xác dự đoán đo bằng diện tích dưới đường cong ROC (AUROC). Độ trung thực lời giải thích trên bản rõ đo bằng độ bao quát Comprehensiveness@5 (Comp@5, càng cao càng tốt) và độ đủ Sufficiency@5 (Suff@5, càng thấp càng tốt) \cite{deyoung2020eraser} trên $n_{\text{eval}} = 500$ mẫu kiểm tra phân tầng cho MIMIC-IV, Adult và HELOC. Riêng trên ECG, đánh giá sử dụng các mô hình ngoài mẫu của kiểm chứng chéo $5$ phần ($15$ nhịp mỗi bệnh nhân, tổng $585$ nhịp) với khoảng tin cậy bootstrap theo cụm bệnh nhân và kiểm định Wilcoxon ghép cặp mức bệnh nhân ($n = 39$).
 
-Chúng tôi bổ sung mức giảm AUROC sau huấn luyện lại ROAR Top-5 \cite{hooker2019roar} qua $5$ hạt giống độc lập. Cả bốn phương pháp -- Crypto-HSIC, KernelSHAP, LIME và HSIC nhiễu Gauss -- nhận cùng ngân sách đúng $512$ lượt gọi mô hình trên mỗi truy vấn; $12$ phép so sánh ghép cặp trên mỗi thước đo được hiệu chỉnh Holm--Bonferroni. Độ khớp giữa bản mã và bản rõ đo bằng tương quan hạng Spearman ($\rho$) và tỷ lệ trùng năm đặc trưng quan trọng nhất (Top-5).
+Chúng tôi bổ sung mức giảm AUROC sau huấn luyện lại ROAR Top-5 \cite{hooker2019roar} qua $5$ hạt giống độc lập (trên ECG, ROAR tính trên $300$ nhịp của tập kiểm tra tách ngoài $27/6/6$). Bốn phương pháp -- Crypto-HSIC, KernelSHAP, LIME và HSIC nhiễu Gauss -- nhận cùng ngân sách $512$ lượt gọi mô hình trên mỗi truy vấn, với $12$ phép so sánh ghép cặp trên mỗi thước đo hiệu chỉnh Holm--Bonferroni. Độ khớp giữa bản mã và bản rõ đo bằng tương quan hạng Spearman ($\rho$) và tỷ lệ trùng năm đặc trưng quan trọng nhất (Top-5).
 
 \subsection{Độ chính xác của mô hình (RQ1)}\label{sec:exp_utility}
-\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức $99.76\%$--$99.97\%$ sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$ hiệu chuẩn hoàn toàn từ tập huấn luyện và thẩm định, đồng thời giữ AUROC sát mô hình không DP trên cả bốn bộ dữ liệu (Bảng~\ref{tab:utility}).
+\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức $99.76\%$--$99.97\%$ sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$. Mức giảm AUROC so với mô hình đối chứng không DP dao động từ $0.004$ trên HELOC đến $0.025$ trên MIMIC-IV, còn trên ECG phụ thuộc vào cách đánh giá theo quần thể hay trong từng bệnh nhân (Bảng~\ref{tab:utility}).
 
 \begin{table*}[tbp]
 \centering
-\caption{AUROC trên tập kiểm tra (trung bình $\pm$ độ lệch chuẩn qua ba hạt giống; riêng kiểm chứng chéo ECG qua năm phần tách theo $39$ bệnh nhân chỉ dùng $18$ đặc trưng dạng sóng) và độ khớp nhãn với đa thức Chebyshev bậc $15$.}\label{tab:utility}
-\fontsize{6.3}{7.6}\selectfont
+\caption{AUROC trên tập kiểm tra (trung bình $\pm$ độ lệch chuẩn qua ba hạt giống; riêng kiểm chứng chéo ECG qua năm phần tách theo bệnh nhân) và độ khớp nhãn với đa thức Chebyshev bậc $15$.}\label{tab:utility}
+\fontsize{6.2}{7.5}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.0}{7.2}\selectfont}
-\setlength{\tabcolsep}{1.1pt}
+\setlength{\tabcolsep}{1.4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccc@{}}
 \toprule
-\thead[l]{Bộ dữ liệu} & \thead{Hàm bình phương\\(không DP)} & \thead{SiLU,\\không DP} & \thead{DP-SGD\\(đề xuất)} & \thead{$\varepsilon$\\(Rényi / Balle)} & \thead{Độ khớp\\nhãn} \\
+\thead[l]{Bộ dữ liệu} & \thead{Hàm bình phương\\(không DP)} & \thead{SiLU,\\không DP} & \thead{DP-SGD\\(đề xuất)} & \thead{$\varepsilon$\\(Rényi / Balle)} & \thead{Khớp\\nhãn} \\
 \midrule
 MIMIC-IV & $0.8246{\pm}0.0028$ & $0.8396{\pm}0.0013$ & $0.8144{\pm}0.0017^{\mathrm{a}}$ & $3.88 / 3.40$ & $99.97\%$ \\
-ECG (tách $27/6/6$ BN, $18$ sóng) & $0.7158{\pm}0.2385$ & $0.9253{\pm}0.0041$ & $0.9574{\pm}0.0011^{\mathrm{b}}$ & $1.96 / 1.64$ & $99.76\%$ \\
-\quad \emph{ECG CV 5 phần ($39$ BN)} & --- & $0.8748{\pm}0.1661$ & $0.8668{\pm}0.1574$ & $2.13 / 1.79$ & --- \\
-\quad \emph{ECG trong từng BN ($24$ BN)$^{\mathrm{c}}$} & --- & $0.9448{\pm}0.1392$ & $0.8877{\pm}0.2218$ & $2.13 / 1.79$ & --- \\
-\quad \emph{ECG CV 5 phần bỏ \texttt{N-Prex}} & --- & $0.9775{\pm}0.0096$ & $0.9504{\pm}0.0368$ & $2.13 / 1.79$ & --- \\
+ECG (tách $27/6/6$) & $0.7158{\pm}0.2385$ & $0.9253{\pm}0.0041$ & $0.9574{\pm}0.0011^{\mathrm{b}}$ & $1.96 / 1.64$ & $99.76\%$ \\
+\quad \emph{ECG CV 5 phần} & --- & $0.8748{\pm}0.1661$ & $0.8668{\pm}0.1574$ & $2.13 / 1.79$ & --- \\
+\quad \emph{ECG từng BN ($24$ BN)$^{\mathrm{c}}$} & --- & $0.9448{\pm}0.1392$ & $0.8877{\pm}0.2218$ & $2.13 / 1.79$ & --- \\
+\quad \emph{ECG CV bỏ \texttt{N-Prex}} & --- & $0.9775{\pm}0.0096$ & $0.9504{\pm}0.0368$ & $2.13 / 1.79$ & --- \\
+\quad \emph{ECG từng BN (bỏ \texttt{N-Prex})$^{\mathrm{c}}$} & --- & $0.9599{\pm}0.1246$ & $0.9485{\pm}0.1343$ & $2.13 / 1.79$ & --- \\
 Adult & $0.9072{\pm}0.0010$ & $0.9073{\pm}0.0021$ & $0.8936{\pm}0.0034$ & $3.86 / 3.38$ & $99.91\%$ \\
 HELOC & $0.7934{\pm}0.0016$ & $0.8071{\pm}0.0024$ & $0.8028{\pm}0.0015$ & $5.22 / 4.61$ & $99.77\%$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Mạng bốn tầng ẩn trên MIMIC-IV đạt AUROC $= 0.8129$ (khớp nhãn $99.83\%$ với đa thức bậc $13$, RMSE $= 0.0113$) ở cùng $\varepsilon = 3.88 / 3.40$. $^{\mathrm{b}}$Mô hình ECG triển khai chạy bản mã (hạt giống $42$) đạt AUROC $= 0.9580$, khớp nhãn $99.72\%$, RMSE $= 0.0203$, với miền sigmoid $[-16, 16]$ ấn định từ tập huấn luyện--thẩm định (sai số cực đại đa thức bậc $15$ là $0.0280$, bao phủ $100.0\%$ các mẫu nhiễu động kiểm tra). $^{\mathrm{c}}$Tính trên $24$ bệnh nhân có đủ cả hai lớp nhịp; trung vị AUROC đạt $0.9788$ (không DP) và $0.9763$ (DP-SGD). BN: bệnh nhân.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize Khoảng Chebyshev ấn định từ tập huấn luyện--thẩm định: $[-11, 11]$ (MIMIC-IV), $[-16, 16]$ (ECG) và $[-10, 10]$ (Adult, HELOC). $^{\mathrm{a}}$Mạng bốn tầng ẩn trên MIMIC-IV đạt AUROC $= 0.8129$ (khớp nhãn $99.83\%$, bậc $13$, RMSE $= 0.0113$) ở cùng $\varepsilon$. $^{\mathrm{b}}$Mô hình ECG triển khai (hạt giống $42$) đạt AUROC $= 0.9580$, khớp nhãn $99.72\%$, RMSE $= 0.0203$. Sai số cực đại của đa thức sigmoid bậc $15$ trên $[-16, 16]$ là $0.0280$ (vượt âm $-0.0175$). $^{\mathrm{c}}$Tính trên $24$ bệnh nhân có đủ hai lớp. Trung vị AUROC đạt $0.9788$ (không DP) / $0.9763$ (DP-SGD) trên mọi nhịp, và $0.9876$ / $0.9851$ sau khi bỏ \texttt{N-Prex}. BN: bệnh nhân.}
 \end{table*}
 
-Nhờ phạt biên \eqref{eq:bound_penalty} kết hợp chiếu chuẩn $\ell_2$ theo hàng trọng số trên ECG, mọi giá trị trước hàm kích hoạt và logit của tập kiểm tra lẫn $102{,}400$ mẫu nhiễu động kiểm tra trên ECG đều nằm trọn ($100.0\%$) trong khoảng Chebyshev ấn định hoàn toàn từ tập huấn luyện và thẩm định ($[-11, 11]$ cho MIMIC-IV, $[-16, 16]$ cho ECG, $[-10, 10]$ cho Adult và HELOC). Sai số xác suất (RMSE) giữa mô hình gốc và bản xấp xỉ Chebyshev bậc $15$ đạt $0.0047$ trên MIMIC-IV, $0.0182$ trên ECG ($0.0203$ ở hạt giống triển khai, với sai số cực đại của đa thức sigmoid bậc $15$ trên $[-16, 16]$ là $0.0280$ và phần vượt âm $-0.0175$), $0.0035$ trên Adult và $0.0057$ trên HELOC. Ngược lại, mạng kích hoạt bình phương kiểu CryptoNets \cite{giladbachrach2016cryptonets} tạo logit vượt xa khoảng xấp xỉ (tới $213.9$ trên ECG và $68.0$ trên Adult), làm RMSE tăng lên $0.1737$ (ECG) và $0.1173$ (Adult).
+Trên tập kiểm tra ECG, mọi giá trị trước hàm kích hoạt, kể cả ở các mẫu nhiễu động, đều nằm trong khoảng xấp xỉ đã chọn. Sai số toàn phương trung bình (RMSE) của xác suất không quá $0.006$ trên ba bộ và lên $0.018$ trên ECG, nơi khoảng xấp xỉ rộng nhất. Mạng dùng hàm bình phương kiểu CryptoNets \cite{giladbachrach2016cryptonets} thì khác: logit có lúc vượt $200$, và RMSE trên ECG tăng gần mười lần (lên $0.174$).
 
-So với mạng SiLU không DP, huấn luyện DP-SGD làm giảm AUROC $0.0252$ trên MIMIC-IV ($0.8396 \to 0.8144$), $0.0137$ trên Adult và $0.0043$ trên HELOC, với độ lệch chuẩn rất nhỏ ($\le 0.0034$). Trên ECG chỉ dùng $18$ đặc trưng dạng sóng, kiểm chứng chéo $5$ phần tách theo $39$ bệnh nhân đạt AUROC $0.8668 \pm 0.1574$ với DP-SGD, sát mức $0.8748 \pm 0.1661$ của mô hình không DP (chênh lệch nhỏ hơn nhiều độ lệch chuẩn giữa các phần; trên tập tách ngoài $6$ bệnh nhân, mô hình DP đạt $0.9574 \pm 0.0011$).
+So với mạng SiLU không DP, huấn luyện DP-SGD làm giảm AUROC $0.025$ trên MIMIC-IV, $0.014$ trên Adult và $0.004$ trên HELOC. Trên ECG, mức giảm tùy cách đo: $0.008$ khi kiểm chứng chéo, nhưng $0.057$ khi tính riêng trong từng bệnh nhân ($0.9448 \to 0.8877$). Trên tập tách ngoài, mô hình DP lại cao hơn mô hình không DP ($0.9574$ so với $0.9253$). Với $6$ bệnh nhân kiểm tra, chúng tôi không coi đây là một cải thiện.
 
-Đáng chú ý, trên $24$ bệnh nhân có đủ cả hai lớp nhịp, AUROC tính riêng trong từng bệnh nhân đạt trung vị $0.9763$ (trung bình $0.8877 \pm 0.2218$). Khi loại bỏ hoàn toàn các nhịp tiền kích thích \texttt{N-Prex} và huấn luyện lại trên $100{,}066$ nhịp còn lại, AUROC kiểm chứng chéo $5$ phần tăng lên $0.9504 \pm 0.0368$ (DP-SGD) và $0.9775 \pm 0.0096$ (không DP). Kết quả này khẳng định mô hình nhận diện đặc trưng hình thái nhịp bệnh lý thực sự chứ không dựa vào tuổi hay nhận diện bệnh nhân qua nhãn \texttt{N-Prex}.
+Khi phân tích lỗi ngoài mẫu của mô hình DP theo loại nhịp, nhóm tiền kích thích \texttt{N-Prex} có tỷ lệ phân loại sai cao nhất ($89.6\%$, so với $5.8\%$--$16.7\%$ ở các nhóm nhịp còn lại). Sau khi loại \texttt{N-Prex} và huấn luyện lại, AUROC kiểm chứng chéo tăng lên $0.950$ (DP-SGD) và $0.978$ (không DP). Kết quả này cho thấy \texttt{N-Prex} là nhóm khó phân loại nhất, chứ chưa loại trừ khả năng mô hình khai thác khác biệt giữa các bệnh nhân. Bằng chứng gần hơn cho khả năng phân biệt hình thái nhịp là AUROC tính trong từng bệnh nhân: trên mọi nhịp, trung vị đạt $0.976$, dù trung bình $0.888 \pm 0.222$ cho thấy mô hình kém ở một số người. Sau khi bỏ \texttt{N-Prex}, AUROC trong từng bệnh nhân tăng lên $0.949 \pm 0.134$ (trung vị $0.985$, sát mức $0.960 \pm 0.125$ của mô hình không DP).
 
 \subsection{Độ trung thực của lời giải thích (RQ2)}\label{sec:exp_xai}
-\textbf{Trả lời RQ2.} Ở cùng ngân sách $512$ lượt gọi trên bản rõ, Crypto-HSIC đạt độ đủ (Suff@5) tốt hơn LIME và HSIC nhiễu Gauss có ý nghĩa thống kê trên cả bốn bộ dữ liệu, và bám sát KernelSHAP trên cả bốn bộ (Bảng~\ref{tab:faithfulness_n500}). Tuy nhiên, trên thước đo huấn luyện lại toàn cục ROAR, ưu thế phụ thuộc vào từng bộ dữ liệu và không phương pháp nào tốt nhất trên cả bốn bộ (Bảng~\ref{tab:roar}).
+\textbf{Trả lời RQ2.} Ở cùng ngân sách $512$ lượt gọi trên bản rõ, Crypto-HSIC đạt độ đủ (Suff@5) tốt hơn LIME và HSIC nhiễu Gauss có ý nghĩa thống kê, đồng thời bám sát KernelSHAP (Bảng~\ref{tab:faithfulness_n500}). Tuy nhiên, trên thước đo huấn luyện lại ROAR, không phương pháp nào tốt nhất trên cả bốn bộ (Bảng~\ref{tab:roar}).
 
 \begin{table*}[tbp]
 \centering
-\caption{Độ trung thực giải thích trên bản rõ với cùng ngân sách $512$ lượt gọi mô hình (che toàn bộ $d$ đặc trưng; $n_{\text{eval}} = 500$ mẫu phân tầng trên MIMIC-IV, Adult, HELOC; toàn bộ $39$ bệnh nhân trên ECG$^{\mathrm{a}}$). $\pholm$ là giá trị $\pval$ Wilcoxon ghép cặp sau hiệu chỉnh Holm--Bonferroni ($12$ phép so sánh trên mỗi thước đo). \textbf{In đậm}: tốt nhất trên từng bộ.}\label{tab:faithfulness_n500}
+\caption{Độ trung thực giải thích trên bản rõ với ngân sách $512$ lượt gọi ($n_{\text{eval}} = 500$ mẫu phân tầng trên MIMIC-IV, Adult, HELOC; đánh giá mức bệnh nhân trên ECG$^{\mathrm{a}}$). $\pholm$ là giá trị $\pval$ Wilcoxon ghép cặp sau hiệu chỉnh Holm--Bonferroni ($12$ phép so sánh mỗi thước đo). \textbf{In đậm}: tốt nhất từng bộ.}\label{tab:faithfulness_n500}
 \fontsize{7.1}{8.5}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.8}{8.0}\selectfont}
 \setlength{\tabcolsep}{1.5pt}
@@ -521,16 +521,16 @@ So với mạng SiLU không DP, huấn luyện DP-SGD làm giảm AUROC $0.0252$
  & \textbf{Crypto-HSIC} & $0.2860$ $[0.267, 0.304]$ & $0.0713$ $[0.062, 0.081]$ & --- \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Đánh giá trên toàn bộ $39$ bệnh nhân (mô hình ngoài mẫu kiểm chứng chéo $5$ phần, $18$ đặc trưng dạng sóng, $15$ nhịp mỗi bệnh nhân, tổng $585$ nhịp); khoảng tin cậy $95\%$ tính bằng bootstrap theo cụm bệnh nhân ($2{,}000$ lần) và kiểm định Wilcoxon thực hiện trên $39$ điểm trung bình theo bệnh nhân.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Đánh giá qua các mô hình ngoài mẫu của kiểm chứng chéo $5$ phần ($15$ nhịp mỗi bệnh nhân, tổng $585$ nhịp); khoảng tin cậy $95\%$ tính bằng bootstrap theo cụm bệnh nhân ($2{,}000$ lần) và kiểm định Wilcoxon trên $39$ điểm trung bình theo bệnh nhân.}
 \end{table*}
 
 \paragraph{So sánh độ trung thực trên thước đo che đặc trưng.}
-Trên cả bốn bộ dữ liệu, Crypto-HSIC vượt HSIC nhiễu Gauss trên cả Comp@5 lẫn Suff@5 ($\pholm \le 2.0 \times 10^{-3}$ và $\pholm \le 6.6 \times 10^{-7}$), phù hợp với giả thuyết mặt nạ nhị phân bám sát phân phối dữ liệu bảng tốt hơn nhiễu đẳng hướng. So với LIME, Crypto-HSIC đạt độ đủ Suff@5 tốt hơn có ý nghĩa trên cả bốn bộ ($\pholm \le 1.0 \times 10^{-4}$) và Comp@5 tốt hơn trên ECG, Adult, HELOC ($\pholm \le 3.2 \times 10^{-3}$; trên MIMIC-IV là $\pholm = 0.272$). So với KernelSHAP, chúng tôi không phát hiện khác biệt có ý nghĩa thống kê trên ECG, Adult và HELOC ($\pholm \ge 0.056$), trong khi trên MIMIC-IV Crypto-HSIC nhỉnh hơn nhẹ về Suff@5 ($0.0340$ so với $0.0357$, $\pholm = 0.045$).
+Crypto-HSIC vượt HSIC nhiễu Gauss trên cả Comp@5 lẫn Suff@5, phù hợp với giả thuyết mặt nạ nhị phân bám sát phân phối dữ liệu bảng tốt hơn nhiễu đẳng hướng (Bảng~\ref{tab:faithfulness_n500}). So với LIME, phương pháp đề xuất đạt Suff@5 tốt hơn có ý nghĩa trên cả bốn bộ và Comp@5 tốt hơn trên ba bộ (trên MIMIC-IV khác biệt không có ý nghĩa). So với KernelSHAP, chúng tôi không phát hiện khác biệt có ý nghĩa thống kê trên ECG, Adult và HELOC, còn trên MIMIC-IV Crypto-HSIC nhỉnh hơn nhẹ về Suff@5.
 
-Khi che toàn bộ $d$ đặc trưng trên các bộ dữ liệu giữ biến nhân khẩu học, các thuộc tính nhạy cảm xuất hiện đều đặn trong nhóm năm đặc trưng quan trọng nhất: trên MIMIC-IV là \texttt{race\_group\_White} ($45.0\%$ số mẫu) và \texttt{anchor\_age} ($41.4\%$); trên Adult là \texttt{age} ($48.8\%$) và \texttt{sex\_Male} ($14.6\%$). Kết quả này cho thấy giao thức có thể dùng để kiểm tra mức độ phụ thuộc của mô hình vào thuộc tính nhạy cảm.
+Trên các bộ dữ liệu giữ biến nhân khẩu học, thuộc tính nhạy cảm xuất hiện thường xuyên trong nhóm năm đặc trưng quan trọng nhất: trên MIMIC-IV là \texttt{race\_group\_White} ($45.0\%$ số mẫu) và \texttt{anchor\_age} ($41.4\%$), còn trên Adult là \texttt{age} ($48.8\%$) và \texttt{sex\_Male} ($14.6\%$). Giao thức vì thế có thể hỗ trợ kiểm tra mức độ phụ thuộc của mô hình vào thuộc tính nhạy cảm.
 
 \paragraph{Đánh giá bằng huấn luyện lại ROAR.}
-Bảng~\ref{tab:roar} báo cáo mức giảm AUROC qua $5$ hạt giống ngẫu nhiên khi loại bỏ năm đặc trưng quan trọng nhất toàn cục và huấn luyện lại mô hình từ đầu.
+Bảng~\ref{tab:roar} báo cáo mức giảm AUROC qua $5$ hạt giống khi gỡ năm đặc trưng quan trọng nhất toàn cục và huấn luyện lại từ đầu.
 
 \begin{table*}[tbp]
 \centering
@@ -542,29 +542,30 @@ Bảng~\ref{tab:roar} báo cáo mức giảm AUROC qua $5$ hạt giống ngẫu 
 \toprule
 \thead[l]{Bộ dữ liệu} & \thead{Crypto-HSIC} & \thead{KernelSHAP} & \thead{LIME} & \thead{Loại ngẫu\\nhiên} & \thead{Trùng Top-5\\CH / KS} \\
 \midrule
-MIMIC-IV & $0.0118{\pm}0.0032$ & $\mathbf{0.0131{\pm}0.0014}$ & $\mathbf{0.0131{\pm}0.0014}$ & $0.0031{\pm}0.0033$ & $3/5$ \\
-ECG & $\mathbf{0.0837{\pm}0.0293}$ & $0.0557{\pm}0.0232$ & $0.0557{\pm}0.0232$ & $0.0206{\pm}0.0463$ & $3/5$ \\
-Adult & $0.0356{\pm}0.0004$ & $0.0356{\pm}0.0004$ & $\mathbf{0.0393{\pm}0.0005}$ & $0.0125{\pm}0.0106$ & $5/5$ \\
-HELOC & $0.0067{\pm}0.0019$ & $0.0067{\pm}0.0019$ & $0.0067{\pm}0.0019$ & $0.0031{\pm}0.0057$ & $5/5$ \\
+MIMIC-IV & $0.0118 \pm 0.0032$ & $\mathbf{0.0131 \pm 0.0014}$ & $\mathbf{0.0131 \pm 0.0014}$ & $0.0031 \pm 0.0033$ & $3/5$ \\
+ECG & $\mathbf{0.0837 \pm 0.0293}$ & $0.0557 \pm 0.0232$ & $0.0557 \pm 0.0232$ & $0.0206 \pm 0.0463$ & $3/5$ \\
+Adult & $0.0356 \pm 0.0004$ & $0.0356 \pm 0.0004$ & $\mathbf{0.0393 \pm 0.0005}$ & $0.0125 \pm 0.0106$ & $5/5$ \\
+HELOC & $0.0067 \pm 0.0019$ & $0.0067 \pm 0.0019$ & $0.0067 \pm 0.0019$ & $0.0031 \pm 0.0057$ & $5/5$ \\
 \bottomrule
 \end{tabular*}
 \end{table*}
 
-Trên ROAR, không phương pháp nào tốt nhất trên cả bốn bộ. Crypto-HSIC dẫn đầu trên ECG ($0.0837$ so với $0.0557$ của KernelSHAP và LIME, khi chọn thêm biên độ đỉnh--đỉnh \texttt{p2p} và khoảng nhịp \texttt{post\_rr}), bằng hai đối chuẩn trên HELOC ($0.0067$, chỉ nhỉnh hơn loại ngẫu nhiên $0.0031$), nhưng thấp hơn LIME trên MIMIC-IV ($0.0118$ so với $0.0131$) và Adult ($0.0356$ so với $0.0393$). Sự khác biệt giữa Bảng~\ref{tab:faithfulness_n500} và Bảng~\ref{tab:roar} phản ánh hai cơ chế đánh giá khác nhau: ROAR đo năm đặc trưng quan trọng \emph{toàn cục} sau khi huấn luyện lại từ đầu, trong khi Suff@5 đo độ trung thực trên \emph{từng mẫu} và có thể nghiêng về các phương pháp dùng cùng toán tử che đặc trưng như đã lưu ý ở Mục~\ref{sec:related}.
+Trên ROAR, không phương pháp nào tốt nhất trên cả bốn bộ. Các giá trị trùng khớp giữa KernelSHAP và LIME trên MIMIC-IV, ECG, HELOC (và giữa Crypto-HSIC với KernelSHAP trên Adult, HELOC) xuất phát từ việc các phương pháp chọn ra cùng năm đặc trưng toàn cục nên cùng tập con sau khi gỡ bỏ. Trên ECG, Crypto-HSIC có giá trị trung bình cao nhất ($0.0837$ so với $0.0557$, nhưng hai khoảng độ lệch chuẩn chồng lấn nhau). Trên HELOC, cả ba phương pháp đạt $0.0067$, chưa tách rõ khỏi loại ngẫu nhiên ($0.0031 \pm 0.0057$), còn LIME cho mức giảm cao hơn trên MIMIC-IV và Adult. Sự khác biệt giữa Bảng~\ref{tab:faithfulness_n500} và Bảng~\ref{tab:roar} phản ánh hai cơ chế đánh giá: ROAR đo năm đặc trưng quan trọng \emph{toàn cục} sau huấn luyện lại, còn Suff@5 đo độ trung thực trên \emph{từng mẫu} và có thể nghiêng về phương pháp dùng chung toán tử che như đã lưu ý ở Mục~\ref{sec:related}.
 
-\paragraph{Độ ổn định thứ hạng và khảo sát cầu phương.}
-Hình~\ref{fig:stability} đo tương quan hạng Spearman trung bình giữa $3$ lần lấy mẫu độc lập ($n = 50$, che toàn bộ $d$ đặc trưng) cho Crypto-HSIC theo $m$ cùng hai đối chuẩn KernelSHAP và LIME ở cùng $512$ lượt gọi. Với Crypto-HSIC, tương quan còn thấp ở $m = 64$ ($0.21$--$0.43$), tăng lên $0.451$ (Adult), $0.656$ (MIMIC-IV), $0.710$ (HELOC) và $0.723$ (ECG) tại giới hạn một bản mã $m = 512$, và đạt $0.55$--$0.82$ tại $m = 1{,}024$. Ở cùng $512$ lượt gọi, LIME ổn định nhất ($0.725$--$0.879$) nhờ điều chuẩn Ridge mạnh ở hồi quy cục bộ (đổi lại độ đủ thấp hơn ở Bảng~\ref{tab:faithfulness_n500}), còn KernelSHAP cao hơn Crypto-HSIC khoảng $0.09$--$0.12$ trên MIMIC-IV, ECG và HELOC ($0.779$--$0.842$) nhưng giảm xuống $0.408$ trên Adult nhiều chiều thưa (thấp hơn mức $0.451$ của Crypto-HSIC).
+\paragraph{Độ ổn định thứ hạng.}
+Hình~\ref{fig:stability} đo tương quan hạng Spearman trung bình giữa $3$ lần lấy mẫu độc lập ($n = 50$). Với $512$ mẫu, tương quan giữa các lần chạy Crypto-HSIC đạt $0.45$--$0.72$, và tăng lên $0.55$--$0.82$ tại $m = 1{,}024$. Ở cùng $512$ lượt gọi, LIME ổn định hơn trên cả bốn bộ ($0.73$--$0.88$), có thể nhờ điều chuẩn Ridge trong hồi quy cục bộ. KernelSHAP cũng ổn định hơn ($0.78$--$0.84$), trừ trên Adult -- nơi phần lớn cột là biến one-hot ($0.41$ so với $0.45$). Nói cách khác, hai lần giải thích cùng một bản ghi bằng Crypto-HSIC vẫn có thể cho thứ tự đặc trưng khác nhau do phương sai mặt nạ.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig3_stability_4datasets.pdf}
-\caption{Độ ổn định thứ hạng đặc trưng (tương quan hạng Spearman trung bình qua $3$ lần lấy mẫu độc lập, $n = 50$) của Crypto-HSIC theo số mẫu nhiễu động $m$ so với KernelSHAP (KS) và LIME ở cùng $512$ lượt gọi trên cả bốn bộ dữ liệu}\label{fig:stability}
+\caption{Độ ổn định thứ hạng đặc trưng (tương quan hạng Spearman trung bình qua $3$ lần lấy mẫu độc lập, $n = 50$) của Crypto-HSIC theo số mẫu nhiễu động $m$ so với KernelSHAP (KS) và LIME ở cùng $512$ lượt gọi}\label{fig:stability}
 \end{figure}
 
-Khảo sát cầu phương (Bảng~\ref{tab:qff_ablation}, Phụ lục~\ref{app:data_ablation}) cho thấy $D = 4, \sigma_p = 0.40$ đạt $\rho \ge 0.9977$ (trùng Top-5 $\ge 99.7\%$) so với nhân Gauss chính xác trên cùng đầu ra bản rõ, còn tăng $\sigma_p$ lên $0.80$ cắt sai số nhân cực đại xuống $2.47 \times 10^{-3}$ mà gần như giữ nguyên Suff@5. Khi thay giá trị nền trung bình bằng hằng số công khai $x_{\text{base}} = \mathbf{0}$, Suff@5 cải thiện nhẹ trên ECG ($0.0877 \to 0.0853$), kém đi từ $0.0023$ đến $0.0038$ trên MIMIC-IV và HELOC, và kém đi $0.0201$ trên Adult do các cột nhị phân lệch tâm.
+\paragraph{Khảo sát cầu phương và giá trị nền.}
+Khảo sát ở Phụ lục~\ref{app:data_ablation} (Bảng~\ref{tab:qff_ablation} và Bảng~\ref{tab:zero_base_ablation}) cho thấy cầu phương $D = 4, \sigma_p = 0.40$ đạt $\rho \ge 0.998$ (trùng Top-5 $\ge 99.7\%$) so với nhân Gauss chính xác trên cùng đầu ra bản rõ. Tăng $\sigma_p$ lên $0.80$ cắt sai số nhân cực đại xuống $2.47 \times 10^{-3}$ mà hầu như giữ nguyên Suff@5. Khi thay giá trị nền trung bình bằng hằng số công khai $x_{\text{base}} = \mathbf{0}$, Suff@5 cải thiện nhẹ trên ECG ($0.0877 \to 0.0853$), kém đi $0.0023$--$0.0038$ trên MIMIC-IV và HELOC, và kém đi $0.0201$ trên Adult do các cột nhị phân lệch tâm.
 
 \subsection{Đánh giá rủi ro riêng tư (RQ3)}\label{sec:exp_security}
-\textbf{Trả lời RQ3.} Mã hóa đồng cấu che hồ sơ truy vấn khỏi máy chủ. Đầu ra sau khi giải mã lộ ít thông tin thuộc tính hơn các tầng ẩn mà một máy chủ chạy bản rõ quan sát được, nhưng vẫn còn đáng kể trên các biến tương quan mạnh với nhãn; DP-SGD mức nhịp không che được dịch chuyển phân phối giữa các bệnh nhân trên ECG, và việc xóa các xác suất phụ chỉ làm tăng chi phí số truy vấn chứ không ngăn được trích xuất khi ngân sách truy vấn lớn.
+\textbf{Trả lời RQ3.} Mã hóa đồng cấu che hồ sơ truy vấn khỏi máy chủ. Đầu ra sau giải mã lộ ít thông tin thuộc tính hơn tầng ẩn của máy chủ bản rõ, nhưng vẫn tiết lộ đáng kể các thuộc tính nhạy cảm bị che trong ma trận mặt nạ vì điểm HSIC phản ánh trực tiếp cột đó. Xóa xác suất trên mẫu nhiễu động chỉ làm tăng số lượt truy vấn cần thiết chứ không ngăn được trích xuất khi ngân sách truy vấn lớn.
 
 \paragraph{Tấn công suy luận thành viên (MIA).}
 Bảng~\ref{tab:mia_control} so sánh AUROC của ba tấn công MIA (ngưỡng mất mát, hiệu chuẩn theo mô hình tham chiếu trên tập thẩm định, và bộ phân loại từ đầu ra $(p_0, \widehat{\mathrm{HSIC}})$) qua $10$ lần lấy mẫu độc lập ($400/400$) giữa mô hình đối chứng không DP và DP-SGD.
@@ -579,30 +580,30 @@ Bảng~\ref{tab:mia_control} so sánh AUROC của ba tấn công MIA (ngưỡng 
 \toprule
 \thead[l]{Bộ dữ liệu} & \thead[l]{Chế độ} & \thead{Ngưỡng\\mất mát} & \thead{Mô hình\\tham chiếu} & \thead{Đầu ra\\$(p_0, \widehat{\mathrm{HSIC}})$} & \thead{CI 95\%\\đầu ra} \\
 \midrule
-\multirow{2}{*}{MIMIC-IV} & Không DP & $0.495{\pm}0.020$ & $0.495{\pm}0.026$ & $0.520$ & $[0.509, 0.532]$ \\
- & DP-SGD & $0.500{\pm}0.023$ & $0.508{\pm}0.017$ & $0.516$ & $[0.499, 0.532]$ \\
+\multirow{2}{*}{MIMIC-IV} & Không DP & $0.495 \pm 0.020$ & $0.495 \pm 0.026$ & $0.520$ & $[0.509, 0.532]$ \\
+ & DP-SGD & $0.500 \pm 0.023$ & $0.508 \pm 0.017$ & $0.516$ & $[0.499, 0.532]$ \\
 \midrule
-\multirow{2}{*}{ECG$^{\mathrm{a}}$} & Không DP & $0.446{\pm}0.020$ & $0.544{\pm}0.017$ & $0.372$ & $[0.326, 0.418]$ \\
- & DP-SGD & $0.410{\pm}0.020$ & $0.550{\pm}0.013$ & $0.303$ & $[0.267, 0.340]$ \\
+\multirow{2}{*}{ECG$^{\mathrm{a}}$} & Không DP & $0.446 \pm 0.020$ & $0.544 \pm 0.017$ & $0.372$ & $[0.326, 0.418]$ \\
+ & DP-SGD & $0.410 \pm 0.020$ & $0.550 \pm 0.013$ & $0.303$ & $[0.267, 0.340]$ \\
 \midrule
-\multirow{2}{*}{Adult} & Không DP & $0.507{\pm}0.015$ & $0.511{\pm}0.015$ & $0.527$ & $[0.512, 0.543]$ \\
- & DP-SGD & $0.510{\pm}0.009$ & $0.505{\pm}0.021$ & $0.526$ & $[0.509, 0.542]$ \\
+\multirow{2}{*}{Adult} & Không DP & $0.507 \pm 0.015$ & $0.511 \pm 0.015$ & $0.527$ & $[0.512, 0.543]$ \\
+ & DP-SGD & $0.510 \pm 0.009$ & $0.505 \pm 0.021$ & $0.526$ & $[0.509, 0.542]$ \\
 \midrule
-\multirow{2}{*}{HELOC} & Không DP & $0.520{\pm}0.015$ & $0.529{\pm}0.016$ & $0.489$ & $[0.478, 0.500]$ \\
- & DP-SGD & $0.507{\pm}0.018$ & $0.492{\pm}0.014$ & $0.486$ & $[0.472, 0.499]$ \\
+\multirow{2}{*}{HELOC} & Không DP & $0.520 \pm 0.015$ & $0.529 \pm 0.016$ & $0.489$ & $[0.478, 0.500]$ \\
+ & DP-SGD & $0.507 \pm 0.018$ & $0.492 \pm 0.014$ & $0.486$ & $[0.472, 0.499]$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Tập kiểm tra ECG gồm $6$ bệnh nhân tách biệt với $27$ bệnh nhân huấn luyện, và tấn công đầu ra dùng kiểm chứng chéo tách theo bệnh nhân; AUROC lệch xa $0.50$ phản ánh dịch chuyển phân phối giữa các bệnh nhân (tập kiểm tra có mất mát thấp hơn tập huấn luyện) mà DP mức nhịp không che được.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Tập kiểm tra ECG gồm $6$ bệnh nhân tách biệt với $27$ bệnh nhân huấn luyện, và tấn công đầu ra dùng kiểm chứng chéo tách theo bệnh nhân.}
 \end{table*}
 
-Trên MIMIC-IV, Adult và HELOC, cả hai tấn công mất mát và tham chiếu đều quanh $0.50$, còn tấn công từ đầu ra dao động sát $0.50$ ở cả mô hình DP-SGD lẫn không DP (riêng Adult còn tín hiệu rất nhỏ với CI $95\%$ nằm trên $0.50$). Việc mô hình đối chứng không DP cũng ít bị khai thác cho thấy mạng hai tầng ẩn có phạt biên vốn ít quá khớp, nên MIA hộp đen cơ bản không thay thế được chứng nhận ngân sách $\varepsilon$. Trên ECG, cả ba tấn công đều lệch xa $0.50$ do chênh lệch phân phối giữa $27$ bệnh nhân huấn luyện và $6$ bệnh nhân kiểm tra, minh họa giới hạn của bảo vệ mức nhịp.
+Trên MIMIC-IV, Adult và HELOC, mọi AUROC nằm trong khoảng $0.486$--$0.529$. Vài khoảng tin cậy không chứa $0.50$, nhưng độ lệch lớn nhất chỉ $0.029$. Việc mô hình đối chứng không DP cũng ít bị khai thác cho thấy mạng hai tầng ẩn có phạt biên vốn ít quá khớp, nên MIA hộp đen cơ bản không thay thế được chứng nhận ngân sách $\varepsilon$. Trên ECG, tập không thuộc huấn luyện chỉ gồm $6$ bệnh nhân nên phép đo này trộn lẫn tín hiệu thành viên với khác biệt phân phối giữa các bệnh nhân (ở tấn công đầu ra, mô hình DP có AUROC $0.303$ so với $0.372$ của không DP, mà kẻ tấn công đảo dấu sẽ thu $0.697$). Vì vậy, chúng tôi không dùng phép đo trên ECG để so sánh DP với không DP.
 
 \paragraph{Máy chủ bán trung thực và suy luận thuộc tính nhạy cảm.}
 Vì máy chủ chỉ nhận bản mã CKKS, tính an toàn ngữ nghĩa của lược đồ bảo đảm bản mã không mang lại lợi thế suy luận đáng kể cho máy chủ. Bảng~\ref{tab:attr_inv} so sánh hai tình huống khác trên cùng $n = 500$ mẫu kiểm tra và cùng hai bộ phân loại tấn công (hồi quy logistic và rừng ngẫu nhiên, báo cáo bộ mạnh hơn): máy chủ chạy bản rõ quan sát tầng ẩn $(h_1, h_2)$, và bên thứ ba chỉ nhận đầu ra đã giải mã $(p_0, \widehat{\mathrm{HSIC}})$. Bộ ECG không có mặt trong bảng này vì tuổi và giới tính đã được loại khỏi mô hình và tập kiểm tra ngoài chỉ gồm $6$ bệnh nhân. Lợi thế chuẩn hóa định nghĩa là $\max\big(0, (\text{Acc} - \text{Maj})/(1 - \text{Maj})\big)$, với $\text{Maj}$ là tỷ lệ lớp đa số.
 
 \begin{table*}[tbp]
 \centering
-\caption{Lợi thế chuẩn hóa suy luận thuộc tính nhạy cảm (càng thấp càng ít rò rỉ) trên cùng $n = 500$ mẫu và cùng hai bộ phân loại tấn công cho ba bộ dữ liệu còn giữ thuộc tính nhạy cảm trong đầu vào.}\label{tab:attr_inv}
+\caption{Lợi thế chuẩn hóa suy luận thuộc tính nhạy cảm (càng thấp càng ít rò rỉ) trên $n = 500$ mẫu và hai bộ phân loại tấn công cho ba bộ dữ liệu còn giữ thuộc tính nhạy cảm trong đầu vào.}\label{tab:attr_inv}
 \footnotesize
 \renewcommand{\theadfont}{\bfseries\scriptsize}
 \setlength{\tabcolsep}{1.6pt}
@@ -620,13 +621,13 @@ MIMIC-IV & Tuổi $>$ trung vị & $33.6\%$ & $54.8\%$ & $32.2\%$ ($0.756$) \\
 \end{tabular*}
 \end{table*}
 
-Rò rỉ từ đầu ra đã giải mã thấp hơn tầng ẩn máy chủ bản rõ trên cả $6/6$ thuộc tính, nhưng mức rò rỉ còn lại vẫn cao trên điểm rủi ro tín dụng của HELOC và các thuộc tính nhân khẩu trên Adult. Trên cả ba thuộc tính của Adult, đầu ra $(p_0, \widehat{\mathrm{HSIC}})$ thậm chí lộ nhiều hơn chính $x_0$ đã bỏ cột nhạy cảm (ví dụ chủng tộc tăng từ $2.6\%$ lên $33.3\%$). Đây là đánh đổi tự nhiên: che các cột nhân khẩu giúp phát hiện thiên lệch mô hình, nhưng khiến điểm HSIC phản ánh trực tiếp thuộc tính đó nếu máy khách chia sẻ kết quả sau khi giải mã.
+Rò rỉ từ đầu ra đã giải mã thấp hơn tầng ẩn máy chủ bản rõ trên sáu thuộc tính, nhưng vẫn ở mức cao trên điểm rủi ro tín dụng của HELOC và các thuộc tính nhân khẩu trên Adult. Trên ba thuộc tính của Adult, đầu ra $(p_0, \widehat{\mathrm{HSIC}})$ thậm chí lộ nhiều hơn $x_0$ đã bỏ cột nhạy cảm (ví dụ chủng tộc tăng từ $2.6\%$ lên $33.3\%$). Che các cột nhân khẩu giúp phát hiện thiên lệch mô hình, nhưng khiến điểm HSIC phản ánh trực tiếp thuộc tính đó nếu máy khách chia sẻ kết quả sau khi giải mã.
 
 \paragraph{Lộ khóa qua kết quả giải mã.}
-Chúng tôi bật cơ chế nhiễu giải mã ở \cfg{Lite}, \cfg{Flood} và \cfg{Deep+Flood} để đo chi phí và độ khớp thứ hạng ở Mục~\ref{sec:exp_runtime}, nhưng không thực thi tấn công khôi phục khóa thực nghiệm. Mức bảo vệ trước mối đe dọa này vì thế dựa trên phân tích lý thuyết và giới hạn tham số thư viện ở Mục~\ref{sec:disc_limits}.
+Chúng tôi bật cơ chế nhiễu giải mã ở \cfg{Lite}, \cfg{Flood} và \cfg{Deep+Flood} để đo chi phí và độ khớp thứ hạng ở Mục~\ref{sec:exp_runtime}, nhưng không thực thi tấn công khôi phục khóa thực nghiệm. Vì vậy, bài không có bằng chứng thực nghiệm cho mức bảo vệ này. Chúng tôi dựa vào phân tích trong \cite{li2022indcpad_dp} và các giới hạn nêu ở Mục~\ref{sec:disc_limits}.
 
 \paragraph{Trích xuất mô hình.}
-Bảng~\ref{tab:extraction} đo thống nhất bằng AUROC của mô hình thay thế theo nhãn dự đoán của mô hình gốc qua năm kịch bản. Ở $Q = 50$ truy vấn, xóa $m-1$ xác suất trên các mẫu nhiễu động hạ AUROC thay thế trên MIMIC-IV, Adult và HELOC (riêng ECG chỉ có $18$ biến dạng sóng trơn nên $50$ điểm thực vẫn đủ đạt AUROC cao); cộng thêm nhiễu $\sigma_{\text{out}} = 0.25$ hạ nhẹ tiếp trên cả bốn bộ.
+Bảng~\ref{tab:extraction} đo AUROC của mô hình thay thế theo nhãn dự đoán của mô hình gốc qua năm kịch bản. Chúng tôi thử kịch bản lộ $64$ xác suất trên mỗi truy vấn thay vì $512$ để so sánh ngang tổng $3{,}200$ cặp nhãn với kịch bản $Q = 3{,}200$ truy vấn độc lập. Ở $Q = 50$ truy vấn, xóa $m-1$ xác suất trên mẫu nhiễu động hạ AUROC thay thế trên MIMIC-IV, Adult và HELOC. Riêng trên ECG, AUROC lại tăng nhẹ từ $0.9815$ lên $0.9946$, vì trong không gian $18$ biến dạng sóng trơn, $50$ điểm gốc đã đủ khớp tốt còn các mẫu bị che nhị phân nằm ngoài đa tạp dữ liệu gây lệch nhẹ cho mô hình thay thế. Cộng thêm nhiễu $\sigma_{\text{out}} = 0.25$ hạ nhẹ AUROC trên bốn bộ dữ liệu.
 
 \begin{table*}[tbp]
 \centering
@@ -645,14 +646,14 @@ HELOC & $0.9886$ & $0.8521$ & $0.8353$ & $0.9941$ & $0.9825$ \\
 \end{tabular*}
 \end{table*}
 
-Tuy nhiên, khi cấp $Q = 3{,}200$ truy vấn độc lập (cùng tổng $3{,}200$ cặp nhãn như kịch bản lộ $64$ dự đoán), AUROC thay thế tăng trở lại mức $0.845$--$0.997$ (và $0.762$--$0.993$ dù bật $\sigma_{\text{out}} = 0.25$). Nếu kẻ tấn công lặp lại mỗi truy vấn $50$ lần trên $Q = 50$ điểm rồi lấy trung bình, nhiễu $\sigma_{\text{out}}$ suy giảm theo $1/\sqrt{50}$, đưa AUROC thay thế quay về sát kịch bản không nhiễu ($0.561$--$0.994$). Vì vậy, xóa xác suất phụ chỉ làm tăng số lượt truy vấn cần thiết và bắt buộc đi kèm giới hạn tốc độ truy vấn ở tầng dịch vụ.
+Khi cấp $Q = 3{,}200$ truy vấn độc lập (cùng tổng $3{,}200$ cặp nhãn), AUROC thay thế tăng trở lại mức $0.845$--$0.997$ (và $0.762$--$0.993$ dù bật $\sigma_{\text{out}} = 0.25$). Nếu kẻ tấn công lặp lại mỗi truy vấn $50$ lần trên $Q = 50$ điểm rồi lấy trung bình, nhiễu $\sigma_{\text{out}}$ suy giảm theo $1/\sqrt{50}$, đưa AUROC thay thế về sát kịch bản không nhiễu ($0.561$--$0.994$). Vì vậy, xóa xác suất trên mẫu nhiễu động chỉ làm tăng số lượt truy vấn cần thiết nên dịch vụ cần giới hạn số truy vấn.
 
 \subsection{Chi phí tính toán và độ khớp trên bản mã (RQ4)}\label{sec:exp_runtime}
-\textbf{Trả lời RQ4.} Trên cùng một máy chủ CPU Intel Xeon $2.20\text{ GHz}$ ($4$ lõi, chạy nối tiếp) ở chế độ che toàn bộ $d$ đặc trưng, cấu hình \cfg{Base} ($m = 512$, $n = 20$ truy vấn mỗi bộ) hoàn tất trong $53.6\text{ s}$ với $N_{\text{blk}} = 32$ (ECG, HELOC) và $71.4$--$71.5\text{ s}$ với $N_{\text{blk}} = 64$ (MIMIC-IV, Adult), đạt $\rho$ trung bình $0.971$--$0.997$ trên ba bộ và $0.897$ trên Adult; độ khớp giảm chủ yếu ở các truy vấn có xác suất dự đoán sát $0$ (Bảng~\ref{tab:live_openfhe}). Mạng bốn tầng ẩn \cfg{Deep} cũng gặp hiện tượng này ($\rho = 0.771$, Top-5 $96.0\%$, $n = 5$). Mở rộng $m$ gấp $16$ lần từ $32$ lên $512$ chỉ làm tăng tổng thời gian $12.8\%$; bật nhiễu giải mã ở \cfg{Flood} ($m = 512$) nâng thời gian lên khoảng $158\text{ s}$ và đạt $\rho \approx 0.97$--$0.98$, còn \cfg{Lite} rút thời gian xuống $22.0$--$31.5\text{ s}$ nhưng làm suy giảm mạnh thứ hạng đặc trưng.
+\textbf{Trả lời RQ4.} Cấu hình \cfg{Base} xử lý một truy vấn trong $54$--$71\text{ s}$, tùy số khối đặc trưng, và chỉ chậm thêm khoảng $13\%$ khi số mẫu nhiễu động tăng $16$ lần. Thứ hạng trên bản mã khớp với bản rõ ở ba bộ ($\rho \ge 0.97$), nhưng kém hơn trên Adult ($0.90$) và ở mạng bốn tầng ẩn ($0.77$). Bật nhiễu giải mã làm thời gian tăng hơn gấp đôi (Bảng~\ref{tab:live_openfhe}).
 
 \begin{table*}[tbp]
 \centering
-\caption{Thời gian xử lý và độ khớp giữa lời giải thích chạy trực tiếp trên bản mã OpenFHE với bản rõ khi chạy nối tiếp trên cùng một máy chủ CPU Intel Xeon $2.20\text{ GHz}$ ($4$ lõi, che toàn bộ $d$ đặc trưng; trung bình $\pm$ độ lệch chuẩn qua $n$ truy vấn).}\label{tab:live_openfhe}
+\caption{Thời gian xử lý và độ khớp giữa lời giải thích chạy trên bản mã OpenFHE với bản rõ (trung bình $\pm$ độ lệch chuẩn qua $n$ truy vấn).}\label{tab:live_openfhe}
 \fontsize{6.6}{7.9}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.2}{7.3}\selectfont}
 \setlength{\tabcolsep}{1.6pt}
@@ -677,32 +678,35 @@ Tuy nhiên, khi cấp $Q = 3{,}200$ truy vấn độc lập (cùng tổng $3{,}2
 \cfg{Deep+Flood}$^{\mathrm{b}}$ & MIMIC-IV & $1$ & $64$ & $281.06$ & $0.9909$ & $80.0\%$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Mô hình ECG dùng $18$ đặc trưng dạng sóng với miền sigmoid $[-16, 16]$ hiệu chuẩn từ tập huấn luyện--thẩm định (Mục~\ref{sec:exp_utility}). $^{\mathrm{b}}$Thử nghiệm sơ bộ kết hợp hai lần bootstrapping và nhiễu giải mã trên $n = 1$ truy vấn (Mục~\ref{sec:disc_limits}). Dung lượng khóa đánh giá và RAM nằm ở Bảng~\ref{tab:storage_budget}, Phụ lục~\ref{app:depth_api}.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Mô hình ECG dùng $18$ đặc trưng dạng sóng với miền sigmoid $[-16, 16]$ (Mục~\ref{sec:exp_utility}). $^{\mathrm{b}}$Thử nghiệm sơ bộ với $n = 1$ truy vấn (Mục~\ref{sec:disc_limits}). Dung lượng khóa và RAM nằm ở Bảng~\ref{tab:storage_budget}, Phụ lục~\ref{app:depth_api}.}
 \end{table*}
 
-\paragraph{Tính ổn định phần cứng, độ khớp ở \cfg{Base} và ví dụ minh họa.}
-Khi chạy nối tiếp trên cùng một máy chủ, thời gian xử lý của các bộ có cùng số khối $N_{\text{blk}}$ khớp nhau tới dưới $0.1\text{ s}$: MIMIC-IV và Adult ($N_{\text{blk}} = 64$) cùng đạt $71.4$--$71.5\text{ s}$, còn ECG và HELOC ($N_{\text{blk}} = 32$) cùng đạt $53.6\text{ s}$. Lượt đo kiểm chứng lại \cfg{Base} trên MIMIC-IV sau toàn bộ $3.3\text{ giờ}$ thực nghiệm đạt $68.0\text{ s}$, xác nhận không có suy giảm xung nhịp. Trên MIMIC-IV, ECG và HELOC, \cfg{Base} giữ $\rho$ trung bình $0.971$--$0.997$ và tỷ lệ trùng Top-5 từ $94.0\%$ đến $99.0\%$ (Bảng~\ref{tab:live_openfhe}).
-
-Trên Adult, trung vị $\rho$ đạt $0.9869$, nhưng năm truy vấn âm có xác suất rất nhỏ ($p_0 \approx 0.004$) chịu nhiễu làm tròn của mô-đun $38\text{ bit}$ làm đảo thứ tự các đặc trưng đuôi, khiến $\rho$ trung bình giảm còn $0.8968$ (tuy Top-5 vẫn đạt $95.0\%$). Hình~\ref{fig:case_study} minh họa lời giải thích trên một bệnh nhân kiểm tra tử vong nội viện thuộc MIMIC-IV: xác suất trên bản mã ($0.997$) bám sát bản rõ ($0.999$), phân bổ điểm quan trọng của Crypto-HSIC trên bản mã gần như trùng với bản rõ và khớp $4/5$ đặc trưng hàng đầu với KernelSHAP (\texttt{SpO2\_Min}, \texttt{SpO2\_Mean}, \texttt{SysBP\_Min}, \texttt{HeartRate\_Mean}).
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\textwidth]{figures/fig4_case_study_mimic.pdf}
-\caption{Ví dụ minh họa lời giải thích trên một bệnh nhân kiểm tra thuộc MIMIC-IV (tử vong nội viện, xác suất dự đoán trên bản mã $0.997$ so với bản rõ $0.999$): so sánh điểm quan trọng tương đối giữa Crypto-HSIC trên bản mã, Crypto-HSIC trên bản rõ và KernelSHAP trên bản rõ}\label{fig:case_study}
-\end{figure}
-
-\paragraph{Mở rộng theo $m$, mạng sâu và nhiễu giải mã.}
-Hình~\ref{fig:runtime_stages} phân tách thời gian theo công đoạn trên MIMIC-IV. Khi tăng $m$ gấp $16$ lần từ $32$ lên $512$ ở cấu hình \cfg{Base}, tổng thời gian chỉ tăng $12.8\%$ (từ $63.3\text{ s}$ lên $71.4\text{ s}$; riêng từ $64$ lên $512$ chỉ tăng $+6.2\%$) do chi phí suy luận mạng nơ-ron giữ gần như không đổi ($49.3$--$52.6\text{ s}$) khi toàn bộ $m$ mẫu nằm trong một bản mã ($m \cdot N_{\text{blk}} \le N/2$).
-
-Ở mạng bốn tầng ẩn \cfg{Deep} ($m = 512$, $n = 5$), hai lần bootstrapping chiếm $46.70\text{ s}$ trong tổng $134.48\text{ s}$. Trên bệnh nhân dương rủi ro cao ($p_0 = 0.995$), \cfg{Deep} đạt $\rho = 0.9916$ (Top-5 $100\%$); tuy nhiên ba ca âm có xác suất thấp ($p_0 \in [0.007, 0.068]$) chịu sai số cộng dồn của đa thức bậc $13$ và bootstrapping ($\approx 0.011$), làm $\rho$ trung bình giảm còn $0.7713$ dù Top-5 vẫn đạt $96.0\%$.
-
-Cấu hình \cfg{Flood} ($N = 131{,}072$, mô-đun $59/60\text{ bit}$) tăng độ trễ gấp $2.21\text{ lần}$ \cfg{Base} lên $157.9$--$158.3\text{ s}$ nhưng nâng $\rho$ trên $10$ truy vấn đầu của Adult từ $0.9434$ (ở \cfg{Base}) lên $0.9737$. Ngược lại, \cfg{Lite} làm $\rho$ giảm còn $0.598$--$0.778$, không phù hợp khi cần thứ hạng đặc trưng chính xác. Về thiết lập ngoại tuyến (Bảng~\ref{tab:storage_budget}, Phụ lục~\ref{app:depth_api}), bộ khóa đánh giá đo trực tiếp qua tuần tự hóa nhị phân chiếm $2.40$--$8.79\text{ GB}$ và RAM sử dụng khi thực thi nằm trong khoảng $7.1$--$17.0\text{ GB}$.
+\paragraph{Thời gian xử lý.}
+Trong cấu hình \cfg{Base} ($m = 512$), hai bộ có $N_{\text{blk}} = 64$ (MIMIC-IV, Adult) cần $71.4$--$71.5\text{ s}$, còn hai bộ có $N_{\text{blk}} = 32$ (ECG, HELOC) cần $53.6\text{ s}$. Một lượt đo lại \cfg{Base} trên MIMIC-IV sau $3.3\text{ giờ}$ cho $68.0\text{ s}$, tức dao động giữa các lượt chạy vào khoảng $5\%$. Hình~\ref{fig:runtime_stages} phân tách thời gian theo công đoạn trên MIMIC-IV: khi tăng $m$ từ $32$ lên $512$, tổng thời gian chỉ tăng $12.8\%$ (riêng từ $64$ lên $512$ chỉ tăng $6.2\%$) vì suy luận mạng nơ-ron giữ gần như không đổi ($49.3$--$52.6\text{ s}$) khi $m$ mẫu nằm trong một bản mã. Ở pha ngoại tuyến (Bảng~\ref{tab:storage_budget}, Phụ lục~\ref{app:depth_api}), bộ khóa đánh giá chiếm $2.40$--$8.79\text{ GB}$ và RAM thực thi nằm trong khoảng $7.3$--$17.0\text{ GB}$.
 
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\textwidth]{figures/fig5_runtime_stages.pdf}
-\caption{Phân tách thời gian xử lý theo từng công đoạn trên MIMIC-IV (chạy nối tiếp trên cùng máy chủ CPU $4$ lõi) cho cấu hình \cfg{Base} khi mở rộng $m = 32 \to 512$, mạng sâu \cfg{Deep}, chế độ nhiễu giải mã \cfg{Flood} và thử nghiệm sơ bộ \cfg{Deep+Flood}*}\label{fig:runtime_stages}
+\caption{Phân tách thời gian xử lý theo công đoạn trên MIMIC-IV cho \cfg{Base} ($m = 32 \to 512$), \cfg{Deep}, \cfg{Flood} và \cfg{Deep+Flood}* (*thử nghiệm sơ bộ với $n = 1, m = 64$)}\label{fig:runtime_stages}
 \end{figure}
+
+\paragraph{Độ khớp với bản rõ.}
+Trên MIMIC-IV, ECG và HELOC, cấu hình \cfg{Base} giữ $\rho$ trung bình từ $0.971$ đến $0.997$ và tỷ lệ trùng Top-5 từ $94.0\%$ đến $99.0\%$ (Bảng~\ref{tab:live_openfhe}). Trên Adult, trung vị $\rho$ đạt $0.9869$, nhưng năm truy vấn âm có xác suất rất nhỏ ($p_0 \approx 0.004$) chịu nhiễu làm tròn của mô-đun $38\text{ bit}$ làm đảo thứ tự các đặc trưng đuôi, kéo $\rho$ trung bình xuống $0.8968$ dù Top-5 vẫn đạt $95.0\%$.
+
+\paragraph{Mạng sâu và nhiễu giải mã.}
+Ở mạng bốn tầng ẩn \cfg{Deep} ($m = 512, n = 5$), hai lần bootstrapping chiếm $46.7\text{ s}$ trong tổng $134.5\text{ s}$. Trên bệnh nhân dương rủi ro cao ($p_0 = 0.995$), \cfg{Deep} đạt $\rho = 0.9916$ (Top-5 $100\%$). Tuy nhiên, ba ca âm có xác suất thấp ($p_0 \in [0.007, 0.068]$) chịu sai số cộng dồn của đa thức bậc $13$ và bootstrapping ($\approx 0.011$), làm $\rho$ trung bình giảm còn $0.7713$ dù Top-5 vẫn đạt $96.0\%$.
+
+Cấu hình \cfg{Flood} ($N = 131{,}072$, mô-đun $59/60\text{ bit}$) tăng độ trễ gấp $2.21\text{ lần}$ \cfg{Base} lên $158\text{ s}$, đổi lại giảm nhiễu làm tròn và nâng $\rho$ trên $10$ truy vấn đầu của Adult từ $0.943$ (ở \cfg{Base}) lên $0.974$. Ngược lại, \cfg{Lite} rút thời gian xuống $22.0$--$31.5\text{ s}$ nhưng làm $\rho$ giảm còn $0.598$--$0.778$, không phù hợp khi cần thứ hạng chính xác.
+
+\paragraph{Ví dụ minh họa.}
+Hình~\ref{fig:case_study} minh họa lời giải thích trên một bệnh nhân kiểm tra tử vong nội viện thuộc MIMIC-IV. Xác suất trên bản mã ($0.997$) bám sát bản rõ ($0.999$), phân bổ điểm quan trọng của Crypto-HSIC trên bản mã gần như trùng với bản rõ và khớp $4/5$ đặc trưng hàng đầu với KernelSHAP (\texttt{SpO2\_Min}, \texttt{SpO2\_Mean}, \texttt{SysBP\_Min}, \texttt{HeartRate\_Mean}).
+
+\begin{figure}[h!tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_case_study_mimic.pdf}
+\caption{Ví dụ minh họa lời giải thích trên một bệnh nhân kiểm tra thuộc MIMIC-IV (tử vong nội viện, xác suất trên bản mã $0.997$ so với bản rõ $0.999$): so sánh điểm quan trọng tương đối giữa Crypto-HSIC trên bản mã, Crypto-HSIC trên bản rõ và KernelSHAP trên bản rõ}\label{fig:case_study}
+\end{figure}
+\FloatBarrier
 
 %% =============================================================================
 %% MỤC 6: THẢO LUẬN VÀ HẠN CHẾ
@@ -710,38 +714,41 @@ Cấu hình \cfg{Flood} ($N = 131{,}072$, mô-đun $59/60\text{ bit}$) tăng đ�
 \section{Thảo luận và hạn chế}\label{sec:discussion}
 
 \subsection{Ý nghĩa thực tiễn}
-Kết quả thực nghiệm cho thấy có thể tính điểm quan trọng của từng đặc trưng trực tiếp trên bản mã mà không cần giải mã các dự đoán trung gian. Điểm then chốt là chọn tiêu chí HSIC vốn chỉ gồm phép cộng, phép nhân và phép xoay, thay vì chuyển bước hồi quy có trọng số sang miền mã hóa. Thời gian khoảng một phút ở chế độ chuẩn ($53.6$--$71.5\text{ s}$) và khoảng $2.6\text{ phút}$ ($158\text{ s}$) khi bật nhiễu giải mã trên CPU bốn lõi phù hợp với các quy trình không đòi hỏi phản hồi tức thời như rà soát hồ sơ hồi sức tích cực hay thẩm định hồ sơ tín dụng, nhưng chưa đáp ứng giám sát thời gian thực.
+Kết quả thực nghiệm cho thấy có thể tính điểm quan trọng của từng đặc trưng trên bản mã mà không cần giải mã các xác suất trên mẫu nhiễu động. Điều này làm được vì HSIC chỉ cần cộng, nhân và xoay, thay vì chuyển bước hồi quy có trọng số sang miền mã hóa. Thời gian khoảng một phút ở chế độ chuẩn ($54$--$71\text{ s}$) và khoảng $2.6\text{ phút}$ ($158\text{ s}$) khi bật nhiễu giải mã trên CPU bốn lõi phù hợp với các quy trình không đòi hỏi phản hồi tức thời như rà soát hồ sơ hồi sức tích cực hay thẩm định tín dụng, nhưng chưa đáp ứng giám sát thời gian thực.
 
-Kiến trúc tách bạch ba nguồn nhiễu cho ba mục tiêu độc lập. Nhiễu DP-SGD ($\sigma_{\text{dp}}$) chỉ tác động trong pha huấn luyện ngoại tuyến nên không làm sai lệch xác suất hay điểm quan trọng trong pha suy luận. Nhiễu giải mã bảo vệ khóa bí mật và do máy khách cộng vào khi giải mã. Nhiễu đầu ra ($\sigma_{\text{out}}$) là tùy chọn làm chậm trích xuất nhưng giảm độ chính xác dự đoán, nên cần tắt trong các ứng dụng lâm sàng yêu cầu xác suất trung thực.
+Giao thức dùng ba loại nhiễu, mỗi loại cho một mục đích. Nhiễu DP-SGD ($\sigma_{\text{dp}}$) được cộng khi huấn luyện, nên ảnh hưởng của nó đã nằm trong trọng số, còn pha suy luận không cộng thêm nhiễu này. Nhiễu giải mã bảo vệ khóa bí mật và do máy khách cộng vào khi giải mã. Nhiễu đầu ra ($\sigma_{\text{out}}$) là tùy chọn làm chậm trích xuất nhưng giảm độ chính xác dự đoán, nên cần tắt trong các ứng dụng lâm sàng yêu cầu xác suất trung thực.
 
-Giao thức hiện phù hợp nhất cho mạng MLP cỡ nhỏ trên dữ liệu bảng trong phạm vi một bản mã ($m \cdot N_{\text{blk}} \le N/2$). Với dữ liệu ảnh y khoa hoặc bài toán hàng nghìn chiều, cần gom đặc trưng theo nhóm và mở rộng sang nhiều bản mã. Các thư viện CKKS tăng tốc trên GPU như Cheddar \cite{choi2025cheddar} và Cerium \cite{jayashankar2025cerium} là hướng trực tiếp để rút ngắn độ trễ, vì phép nhân đường chéo BSGS và bốn nhánh Fourier có cấu trúc song song tự nhiên.
+Giao thức hiện phù hợp nhất cho mạng MLP cỡ nhỏ trên dữ liệu bảng trong phạm vi một bản mã ($m \cdot N_{\text{blk}} \le N/2$). Với dữ liệu ảnh y khoa hoặc bài toán hàng nghìn chiều, cần gom đặc trưng theo nhóm và mở rộng sang nhiều bản mã. Các thư viện CKKS tăng tốc trên GPU như Cheddar \cite{choi2025cheddar} và Cerium \cite{jayashankar2025cerium} có thể rút ngắn độ trễ, vì phép nhân đường chéo BSGS và bốn nhánh Fourier có cấu trúc song song tự nhiên.
 
 \subsection{Hạn chế}\label{sec:disc_limits}
 
 \paragraph{Giới hạn về nhiễu giải mã và hiệu chuẩn sai số.}
-Trong OpenFHE v1.5.1 ở chế độ một khóa, cơ chế nhiễu giải mã hiện cố định mức an toàn thống kê $30\text{ bit}$ cho đúng một kết quả giải mã được công bố; chia sẻ nhiều kết quả giải mã dưới cùng một khóa sẽ làm suy giảm mức bảo vệ và đòi hỏi đổi khóa định kỳ. Đồng thời, chúng tôi hiệu chuẩn sai số một lần trên mạch cố định với đầu vào đã cắt trong $[-4.5, 4.5]$ thay vì chứng minh chặn trường hợp xấu nhất \cite{guo2024nonworstcase,alexandru2024appaware}. Ngoài ra, chế độ nhiễu giải mã của OpenFHE v1.5.1 chưa hỗ trợ chính thức bootstrapping, nên \cfg{Deep+Flood} chỉ mang tính thử nghiệm sơ bộ, còn kết luận bảo mật chính áp dụng cho cấu hình phân tầng \cfg{Flood}.
+Trong OpenFHE v1.5.1 ở chế độ một khóa, cơ chế nhiễu giải mã hiện cố định mức an toàn thống kê $30\text{ bit}$ cho một kết quả giải mã được công bố. Chia sẻ nhiều kết quả dưới cùng một khóa sẽ làm suy giảm mức bảo vệ và đòi hỏi đổi khóa định kỳ. Đồng thời, chúng tôi hiệu chuẩn sai số một lần trên mạch cố định với đầu vào đã cắt trong $[-4.5, 4.5]$ thay vì chứng minh chặn trường hợp xấu nhất \cite{guo2024nonworstcase,alexandru2024appaware}. Ngoài ra, chế độ nhiễu giải mã của OpenFHE v1.5.1 chưa hỗ trợ chính thức bootstrapping, nên \cfg{Deep+Flood} chỉ mang tính thử nghiệm sơ bộ, còn kết luận bảo mật chính áp dụng cho cấu hình phân tầng \cfg{Flood}.
 
 \paragraph{Giới hạn về trích xuất mô hình và chia sẻ đầu ra.}
-Xóa các xác suất nhiễu động chỉ tăng chi phí số lượt gọi mà không chặn được kẻ tấn công có ngân sách truy vấn lớn (Bảng~\ref{tab:extraction}), nên triển khai thực tế bắt buộc kết hợp giới hạn tốc độ truy vấn. Bên cạnh đó, dù bản mã bảo vệ truy vấn trước máy chủ, đầu ra đã giải mã $(p_0, \widehat{\mathrm{HSIC}})$ vẫn phản ánh đáng kể các thuộc tính nhạy cảm tương quan mạnh với nhãn (Bảng~\ref{tab:attr_inv}), đòi hỏi máy khách quản lý chặt quyền chia sẻ lời giải thích.
+Xóa xác suất trên mẫu nhiễu động chỉ tăng số lượt gọi cần thiết mà không chặn được kẻ tấn công có ngân sách truy vấn lớn (Bảng~\ref{tab:extraction}), nên dịch vụ cần giới hạn số truy vấn. Bên cạnh đó, dù bản mã bảo vệ truy vấn trước máy chủ, đầu ra đã giải mã $(p_0, \widehat{\mathrm{HSIC}})$ vẫn phản ánh đáng kể các thuộc tính nhạy cảm bị che trong ma trận mặt nạ (Bảng~\ref{tab:attr_inv}), đòi hỏi máy khách quản lý chặt quyền chia sẻ lời giải thích.
 
 \paragraph{Phạm vi của ngân sách riêng tư vi phân.}
-Các giá trị $\varepsilon$ ở Bảng~\ref{tab:datasets} chỉ bao phủ riêng bước huấn luyện DP-SGD; trung vị điền khuyết, bước chọn đặc trưng Gini, trọng số lớp, bộ chuẩn hóa phân vị, giá trị nền trung bình và bước chọn điểm dừng trên tập thẩm định chưa được cộng vào ngân sách. Để đạt riêng tư vi phân cho toàn bộ quy trình, cần kết hợp giá trị nền công khai $x_{\text{base}} = \mathbf{0}$ (Bảng~\ref{tab:qff_ablation}) với tiền xử lý và chọn siêu tham số từ nguồn công khai hoặc qua cơ chế có kế toán ngân sách. Trên ECG, đơn vị bảo vệ hiện là từng nhịp tim chứ chưa ở mức bệnh nhân, nên không che được dịch chuyển phân phối giữa các bệnh nhân trong kiểm định MIA (Bảng~\ref{tab:mia_control}).
+Các giá trị $\varepsilon$ ở Bảng~\ref{tab:datasets} chỉ bao phủ bước huấn luyện DP-SGD. Trung vị điền khuyết, chọn đặc trưng Gini, trọng số lớp, trọng số cân bằng theo bệnh nhân (ECG), bộ chuẩn hóa phân vị, giá trị nền trung bình và điểm dừng trên tập thẩm định chưa được cộng vào ngân sách. Để đạt riêng tư vi phân cho cả quy trình, cần kết hợp giá trị nền công khai $x_{\text{base}} = \mathbf{0}$ (Bảng~\ref{tab:zero_base_ablation}) với tiền xử lý và chọn siêu tham số từ nguồn công khai hoặc qua cơ chế có kế toán ngân sách. Trên ECG, đơn vị bảo vệ hiện là từng nhịp tim chứ chưa ở mức bệnh nhân.
 
-\paragraph{Độ ổn định mặt nạ, sai số hạng ở xác suất cực biên và quy mô ECG.}
-Thứ hạng đặc trưng của Crypto-HSIC chịu phương sai lấy mẫu mặt nạ $\Mask$: ở $m = 512$, tương quan giữa các lần chạy đạt $0.451$--$0.723$, thấp hơn LIME ($0.725$--$0.879$) trên cả bốn bộ và thấp hơn KernelSHAP trên ba bộ (Hình~\ref{fig:stability}). Trên bản mã, lời giải thích kém tin cậy hơn khi xác suất dự đoán $p_0$ sát $0$ hoặc $1$, nơi nhiễu làm tròn CKKS và sai số đa thức có thể đảo thứ tự các đặc trưng đuôi (như ở Adult trên \cfg{Base} và ba ca âm trên \cfg{Deep}). Cuối cùng, tập Leipzig ECG chỉ gồm $39$ bệnh nhân (trong đó $24$ người có đủ cả hai lớp nhịp), khiến độ lệch chuẩn giữa các phần kiểm chứng chéo còn lớn và đòi hỏi kiểm chứng thêm trên bộ dữ liệu ECG đa trung tâm có quy mô bệnh nhân lớn hơn.
+\paragraph{Độ ổn định mặt nạ và sai số ở xác suất cực biên.}
+Thứ hạng đặc trưng của Crypto-HSIC chịu phương sai lấy mẫu mặt nạ $\Mask$: ở $m = 512$, tương quan giữa các lần chạy chỉ đạt $0.45$--$0.72$, thấp hơn LIME ($0.73$--$0.88$) và thấp hơn KernelSHAP trên ba bộ (Hình~\ref{fig:stability}). Trên bản mã, lời giải thích kém tin cậy hơn khi xác suất dự đoán $p_0$ sát $0$ hoặc $1$, nơi nhiễu làm tròn CKKS và sai số đa thức có thể đảo thứ tự các đặc trưng đuôi (như ở Adult trên \cfg{Base} và ba ca âm trên \cfg{Deep}).
+
+\paragraph{Quy mô bộ dữ liệu điện tâm đồ.}
+Tập Leipzig ECG chỉ gồm $39$ bệnh nhân (trong đó $24$ người có đủ hai lớp nhịp), khiến độ lệch chuẩn giữa các phần kiểm chứng chéo còn lớn và hạn chế khả năng kiểm định suy luận thành viên trên tập tách ngoài $6$ bệnh nhân. Việc đánh giá thêm trên bộ dữ liệu ECG đa trung tâm có quy mô bệnh nhân lớn hơn là cần thiết.
 
 %% =============================================================================
 %% MỤC 7: KẾT LUẬN
 %% =============================================================================
 \section{Kết luận}\label{sec:conclusion}
 
-Bài báo đề xuất Crypto-HSIC, giao thức cho phép máy chủ tính cả dự đoán mạng nơ-ron lẫn điểm quan trọng của đặc trưng trực tiếp trên bản mã CKKS từ một bản mã đầu vào duy nhất. Bằng cách thay bước hồi quy có trọng số của LIME và KernelSHAP bằng tiêu chí HSIC trên mặt nạ nhị phân, kết hợp cầu phương đối xứng và gộp mặt nạ vào tầng đầu, toàn bộ phép tính chỉ sử dụng phép cộng, phép nhân và phép xoay.
+Bài báo đề xuất Crypto-HSIC, giao thức cho phép máy chủ tính cả dự đoán mạng nơ-ron lẫn điểm quan trọng của đặc trưng trên bản mã CKKS từ một bản mã đầu vào duy nhất. Bằng cách thay bước hồi quy có trọng số của LIME và KernelSHAP bằng tiêu chí HSIC trên mặt nạ nhị phân, kết hợp cầu phương đối xứng và gộp mặt nạ vào tầng đầu, phép tính chỉ sử dụng phép cộng, phép nhân và phép xoay.
 
-Ở cùng ngân sách $512$ lượt gọi trên bản rõ qua bốn bộ dữ liệu y tế và tài chính (gồm đánh giá mức bệnh nhân trên toàn bộ $39$ bệnh nhân ECG chỉ dùng đặc trưng dạng sóng), Crypto-HSIC đạt độ đủ Suff@5 tốt hơn LIME và HSIC nhiễu Gauss có ý nghĩa thống kê trên cả bốn bộ, không khác biệt có ý nghĩa so với KernelSHAP trên ba bộ và nhỉnh hơn nhẹ trên MIMIC-IV. Trên thước đo huấn luyện lại toàn cục ROAR, không phương pháp nào tốt nhất trên cả bốn bộ: Crypto-HSIC dẫn đầu trên ECG, bằng LIME và KernelSHAP trên HELOC, nhưng thấp hơn LIME trên MIMIC-IV và Adult. Độ ổn định thứ hạng ở $m = 512$ đạt $0.451$--$0.723$, vẫn chịu phương sai lấy mẫu mặt nạ cao hơn LIME.
+Với cùng $512$ lượt gọi, lời giải thích của Crypto-HSIC có độ đủ tốt hơn LIME trên bốn bộ dữ liệu và ngang KernelSHAP. Lợi thế này không giữ được khi huấn luyện lại mô hình: LIME cho kết quả cao hơn trên MIMIC-IV và Adult. Thứ hạng cũng còn dao động giữa các lần lấy mẫu mặt nạ.
 
-Trên cùng một máy chủ CPU bốn lõi ở chế độ che toàn bộ đặc trưng, cấu hình \cfg{Base} tốn $53.6$--$71.5\text{ s}$, đạt tương quan hạng $\rho$ trung bình $0.971$--$0.997$ trên ba bộ và $0.897$ trên Adult (do năm truy vấn có $p_0$ sát $0$); mạng bốn tầng ẩn \cfg{Deep} đạt $\rho = 0.771$ (Top-5 $96.0\%$, $n = 5$); còn bật nhiễu giải mã ở \cfg{Flood} tốn khoảng $158\text{ s}$ và đạt $\rho \approx 0.97$--$0.98$.
+Một truy vấn mất khoảng một phút trên CPU bốn lõi, và khoảng $2.6\text{ phút}$ khi bật nhiễu giải mã. Kết quả trên bản mã kém tin cậy hơn khi xác suất dự đoán sát $0$, rõ nhất trên Adult và ở mạng bốn tầng ẩn.
 
-Hướng phát triển tiếp theo gồm triển khai Crypto-HSIC trên thư viện CKKS tăng tốc GPU để giảm độ trễ, mở rộng kế toán riêng tư vi phân cho toàn bộ quy trình kể cả tiền xử lý và bảo vệ mức bệnh nhân trên dữ liệu chuỗi sinh lý, giảm phương sai lấy mẫu mặt nạ, và kiểm chứng lâm sàng trên dữ liệu ECG đa trung tâm quy mô lớn hơn.
+Hai hướng phát triển tiếp theo là giảm phương sai lấy mẫu mặt nạ để tăng độ ổn định thứ hạng, và mở rộng kế toán riêng tư vi phân lên mức bệnh nhân trên dữ liệu chuỗi sinh lý.
 
 %% =============================================================================
 %% PHỤ LỤC
@@ -765,14 +772,14 @@ Xét tầng tuyến tính đầu tiên có ma trận trọng số $W_1$ (đệm 
 \widetilde{\mathrm{Diag}}_{g,s}[u' \cdot m + i] &= (W_1)_{u,v} \cdot \Mask_{i,v}, \nonumber \\
 u = (u' - g B_1) \bmod N_{\text{blk}}, &\qquad v = (u + g B_1 + s) \bmod N_{\text{blk}}, \label{eq:app_diag}
 \end{align}
-cùng $\tilde{\beta}_1[u \cdot m + i] = \big(W_1((\mathbf{1} - s^{(i)}) \odot x_{\text{base}})\big)_u + (\beta_1)_u$. Nhờ lát tuần hoàn các khối trên $\llbracket X_{\text{rep}} \rrbracket$, một phép nhân BSGS duy nhất với các đường chéo \eqref{eq:app_diag} cộng $\tilde{\beta}_1$ tái tạo chính xác \eqref{eq:app_z1} cho toàn bộ $m$ mẫu nhiễu động mà không tăng độ sâu nhân hay số phép xoay.
+cùng $\tilde{\beta}_1[u \cdot m + i] = \big(W_1((\mathbf{1} - s^{(i)}) \odot x_{\text{base}})\big)_u + (\beta_1)_u$. Nhờ lát tuần hoàn các khối trên $\llbracket X_{\text{rep}} \rrbracket$, một phép nhân BSGS duy nhất với các đường chéo \eqref{eq:app_diag} cộng $\tilde{\beta}_1$ tái tạo chính xác \eqref{eq:app_z1} cho $m$ mẫu nhiễu động mà không tăng độ sâu nhân hay số phép xoay.
 
 \subsection{Ngân sách độ sâu, tham số OpenFHE và bộ nhớ ngoại tuyến}\label{app:depth_api}
-Bảng~\ref{tab:depth_budget} thống kê độ sâu nhân và số phép xoay của từng công đoạn cho mạng hai tầng ẩn. Với mạng bốn tầng ẩn dùng đa thức bậc $13$ (giới hạn độ sâu $27$), cơ chế chia lại thang đo trễ trên OpenFHE thực hiện tổng cộng $38$ phép nhân tương ứng $37$ lần hạ mức RNS: bước lọc khe chưa hạ mức, bốn tầng ẩn hạ $4 \times 6 = 24$ mức, tầng đầu ra hạ $1$ mức (đạt mức $25$, bootstrapping lần~1 làm mới về mức $15$), hàm sigmoid bậc $13$ hạ $4$ mức (đạt mức $19$, bootstrapping lần~2 làm mới về mức $15$), và cụm HSIC kèm đóng gói hạ $8$ mức (kết thúc ở mức $23$). Hình~\ref{fig:depth_traj} minh họa quỹ đạo mức này.
+Bảng~\ref{tab:depth_budget} thống kê độ sâu nhân và số phép xoay của từng công đoạn cho mạng hai tầng ẩn. Với mạng bốn tầng ẩn dùng đa thức bậc $13$ (giới hạn độ sâu $27$), cơ chế chia lại thang đo trễ trên OpenFHE thực hiện $38$ phép nhân tương ứng $37$ lần hạ mức RNS: bước lọc khe chưa hạ mức, bốn tầng ẩn hạ $4 \times 6 = 24$ mức, tầng đầu ra hạ $1$ mức (đạt mức $25$, bootstrapping lần~1 làm mới về mức $15$), hàm sigmoid bậc $13$ hạ $4$ mức (đạt mức $19$, bootstrapping lần~2 làm mới về mức $15$), và cụm HSIC kèm đóng gói hạ $8$ mức (kết thúc ở mức $23$). Hình~\ref{fig:depth_traj} minh họa quỹ đạo mức này.
 
 \begin{table*}[h!tb]
 \centering
-\caption{Độ sâu nhân và số phép xoay theo công đoạn của mạng hai tầng ẩn (đa thức SiLU và sigmoid bậc $15$, tổng $29$ mức trong giới hạn độ sâu $30$).}\label{tab:depth_budget}
+\caption{Độ sâu nhân và số phép xoay theo công đoạn của mạng hai tầng ẩn (đa thức SiLU và sigmoid bậc $15$, tổng độ sâu $29$ trong giới hạn $30$).}\label{tab:depth_budget}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
@@ -784,7 +791,7 @@ Tầng ẩn 1 (gộp mặt nạ) và SiLU & $1 + 6 = 7$ & $\approx 2\sqrt{N_{\te
 Tầng ẩn 2 và SiLU & $1 + 6 = 7$ & $\approx 2\sqrt{N_{\text{blk}}}$ \\
 Tầng đầu ra và sigmoid & $1 + 5 = 6$ & $\log_2(N_{\text{blk}})$ \\
 Tính HSIC ($D = 4$) & $5 + 1 + 1 = 7$ & $8\log_2(m)$ \\
-Xóa dự đoán phụ và đóng gói & $1$ & $1$ \\
+Xóa xác suất trên mẫu nhiễu động và đóng gói & $1$ & $1$ \\
 \midrule
 \textbf{Tổng (mạng hai tầng ẩn)} & \textbf{29} & $O(\sqrt{N_{\text{blk}}} + \log_2 m)$ \\
 \bottomrule
@@ -794,11 +801,11 @@ Xóa dự đoán phụ và đóng gói & $1$ & $1$ \\
 \begin{figure}[h!tb]
 \centering
 \includegraphics[width=\textwidth]{figures/fig6_depth_trajectory.pdf}
-\caption{Quỹ đạo mức độ sâu thực tế của mạng bốn tầng ẩn \cfg{Deep} trên OpenFHE v1.5.1 qua hai lần bootstrapping tuần hoàn theo khe ($37$ lần hạ mức RNS tương ứng $38$ phép nhân, luôn nằm dưới giới hạn độ sâu $27$)}\label{fig:depth_traj}
+\caption{Quỹ đạo mức thực tế của mạng bốn tầng ẩn \cfg{Deep} trên OpenFHE v1.5.1 qua hai lần bootstrapping tuần hoàn theo khe ($37$ lần hạ mức RNS tương ứng $38$ phép nhân, luôn dưới giới hạn độ sâu $27$)}\label{fig:depth_traj}
 \end{figure}
 
 \FloatBarrier
-Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích trực tiếp từ ngữ cảnh mật mã OpenFHE v1.5.1 (bản 64-bit, \texttt{HEStd\_128\_classic}, \texttt{FLEXIBLEAUTO}). Khi kích hoạt \texttt{NOISE\_FLOODING\_DECRYPT} trên bản 64-bit, thư viện tự động nâng kích thước mô-đun tỷ lệ và mô-đun đầu lên $59/60\text{ bit}$. Bảng~\ref{tab:storage_budget} tổng hợp dung lượng bộ khóa đánh giá đo trực tiếp qua tuần tự hóa nhị phân trên OpenFHE v1.5.1, dung lượng bản rõ tầng đầu và RAM thực thi trên cùng máy chủ $2.20\text{ GHz}$.
+Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích từ ngữ cảnh mật mã OpenFHE v1.5.1 (bản 64-bit, \texttt{HEStd\_128\_classic}, \texttt{FLEXIBLEAUTO}). Khi kích hoạt \texttt{NOISE\_FLOODING\_DECRYPT} trên bản 64-bit, thư viện tự động nâng kích thước mô-đun tỷ lệ và mô-đun đầu lên $59/60\text{ bit}$. Bảng~\ref{tab:storage_budget} tổng hợp dung lượng bộ khóa đánh giá, dung lượng bản rõ tầng đầu và RAM thực thi.
 
 \begin{table*}[h!tb]
 \centering
@@ -822,7 +829,7 @@ Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích trực ti�
 
 \begin{table*}[h!tb]
 \centering
-\caption{Chi phí thiết lập ngoại tuyến và bộ nhớ RAM thực thi trên cùng máy chủ CPU $2.20\text{ GHz}$ (dung lượng bộ khóa đánh giá gồm khóa công khai, khóa nhân và khóa xoay đo trực tiếp qua tuần tự hóa nhị phân trên OpenFHE v1.5.1, tính theo hệ thập phân GB).}\label{tab:storage_budget}
+\caption{Chi phí thiết lập ngoại tuyến và bộ nhớ RAM thực thi (dung lượng khóa gồm khóa công khai, khóa nhân và khóa xoay đo từ tệp nhị phân OpenFHE v1.5.1, hệ thập phân GB).}\label{tab:storage_budget}
 \fontsize{6.6}{7.9}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.3}{7.4}\selectfont}
 \setlength{\tabcolsep}{1.8pt}
@@ -838,7 +845,7 @@ Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích trực ti�
 \cfg{Deep+Flood} ($131\text{K}$, $64$)$^{\mathrm{a}}$ & $64$ & $7.64\text{ GB}$ ($26$ + boot.) & $1.88\text{ GB}$ & $52.8$ & $16.98$ \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Dung lượng khóa tuần tự hóa đã bao gồm toàn bộ khóa xoay nội bộ sinh bởi \texttt{EvalBootstrapKeyGen} cùng khóa xoay ứng dụng. RAM thực thi ghi nhận mức bộ nhớ thường trú (RSS) của tiến trình khi đánh giá truy vấn.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\scriptsize $^{\mathrm{a}}$Dung lượng khóa đã bao gồm các khóa xoay nội bộ sinh bởi \texttt{EvalBootstrapKeyGen} cùng khóa xoay ứng dụng. RAM thực thi ghi nhận bộ nhớ thường trú (RSS) của tiến trình khi đánh giá truy vấn.}
 \end{table*}
 
 \FloatBarrier
@@ -846,17 +853,20 @@ Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích trực ti�
 \setcounter{table}{0}
 \setcounter{equation}{0}
 
-Hình~\ref{fig:mimic_cohort} minh họa quy trình lọc quần thể MIMIC-IV v2.2 từ $73{,}181$ lượt nằm ICU xuống $39{,}521$ bệnh nhân trưởng thành độc lập, còn Bảng~\ref{tab:mimic_vars} liệt kê đầy đủ $39$ biến gốc trích xuất trong cửa sổ $24\text{ giờ}$ đầu (sau mã hóa one-hot và bỏ cột tham chiếu cho giới tính cùng năm nhóm chủng tộc thu được $37 + 1 + 4 = 42$ đặc trưng), kèm mã \texttt{itemid}, khoảng lọc hợp lý sinh lý và tỷ lệ khuyết trước khi điền trung vị trên tập huấn luyện.
+\paragraph{Chi tiết tiền xử lý MIMIC-IV v2.2 và Leipzig ECG.}
+Hình~\ref{fig:mimic_cohort} minh họa quy trình lọc quần thể MIMIC-IV v2.2 từ $73{,}181$ lượt nằm ICU xuống $39{,}521$ bệnh nhân trưởng thành độc lập, còn Bảng~\ref{tab:mimic_vars} liệt kê $39$ biến gốc trích trong cửa sổ $24\text{ giờ}$ đầu cùng mã \texttt{itemid}, khoảng lọc sinh lý và tỷ lệ khuyết. Trong quần thể cuối, nhóm tử vong có $\text{SpO}_2$ nhỏ nhất trung bình $90.18\%$ (phân vị thứ~5 là $75.0\%$) và nhịp tim nhỏ nhất trung bình $73.69\text{ lần/phút}$ (phân vị thứ~5 là $47.0$).
+
+Với Leipzig ECG, tệp chú thích gốc gồm $113{,}924$ đỉnh nhịp (chuỗi tuổi ghi lỗi \texttt{.14.3} của bệnh nhân \texttt{x007} được chuẩn hóa về $14.3$, trung vị tuổi theo nhịp là $11.9$). Sau khi loại $78$ nhịp sát biên không đủ cửa sổ $0.6\text{ s}$ ($0.2\text{ s}$ trước đỉnh và $0.4\text{ s}$ sau đỉnh, tương đương $586$ mẫu tín hiệu), thu được $113{,}846$ nhịp hợp lệ. Trong nhóm nhãn $1$ ($76{,}693$ nhịp) có $13{,}780$ nhịp tiền kích thích \texttt{N-Prex}, $13{,}766$ nhịp máy tạo nhịp và $12{,}009$ nhịp blốc nhánh phải hoàn toàn. Năm bệnh nhân có nhiều nhịp nhất chiếm $61.5\%$ tổng số nhịp.
 
 \begin{figure*}[h!tb]
 \centering
-\resizebox{0.90\textwidth}{!}{\input{figures/fig7_mimic_cohort_tikz.tex}}
+\resizebox{0.88\textwidth}{!}{\input{figures/fig7_mimic_cohort_tikz.tex}}
 \caption{Quy trình chọn quần thể bệnh nhân trưởng thành trong $24\text{ giờ}$ đầu từ MIMIC-IV v2.2 ($39{,}521$ bệnh nhân độc lập)}\label{fig:mimic_cohort}
 \end{figure*}
 
 \begin{table*}[h!tb]
 \centering
-\caption{Danh mục $39$ biến lâm sàng gốc trích xuất trong cửa sổ $[t_{\text{vào}}, t_{\text{vào}} + 24\text{ giờ}]$ từ MIMIC-IV v2.2 ($39{,}521$ bệnh nhân trưởng thành độc lập). Mọi chỉ số xét nghiệm và sinh hiệu đều lấy ba thống kê Mean, Min, Max.}\label{tab:mimic_vars}
+\caption{Danh mục $39$ biến lâm sàng gốc trích trong cửa sổ $[t_{\text{vào}}, t_{\text{vào}} + 24\text{ giờ}]$ từ MIMIC-IV v2.2. Mọi chỉ số xét nghiệm và sinh hiệu lấy ba thống kê Mean, Min, Max.}\label{tab:mimic_vars}
 \fontsize{6.3}{7.6}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.0}{7.2}\selectfont}
 \setlength{\tabcolsep}{1.2pt}
@@ -883,22 +893,42 @@ Sinh hiệu & HeartRate (nhịp tim) & $220045$ & $[20, 260]\text{ bpm}$ & $0.00
 \end{tabular*}
 \end{table*}
 
-Bảng~\ref{tab:qff_ablation} trình bày khảo sát ảnh hưởng của số đặc trưng Fourier $D$, độ rộng nhân đầu ra $\sigma_p$ và giá trị nền công khai $x_{\text{base}} = \mathbf{0}$ (che toàn bộ $d$ đặc trưng, $m = 512$, so sánh trên cùng xác suất bản rõ).
+\FloatBarrier
+\paragraph{Khảo sát cầu phương và giá trị nền công khai.}
+Bảng~\ref{tab:qff_ablation} đối chiếu độ khớp thứ hạng của cầu phương Fourier theo $(D, \sigma_p)$ so với nhân Gauss chính xác trên cùng xác suất bản rõ ($m = 512$), còn Bảng~\ref{tab:zero_base_ablation} so sánh độ đủ Suff@5 khi thay giá trị nền trung bình bằng hằng số công khai $x_{\text{base}} = \mathbf{0}$.
 
 \begin{table*}[h!tb]
 \centering
-\caption{Khảo sát xấp xỉ cầu phương ($D, \sigma_p$) và giá trị nền công khai $x_{\text{base}} = \mathbf{0}$ so với nhân Gauss chính xác ($m = 512$, che toàn bộ $d$ đặc trưng; $n = 200$ trên MIMIC-IV, Adult, HELOC và $n = 195$ trên toàn bộ $39$ bệnh nhân ECG).}\label{tab:qff_ablation}
-\fontsize{6.2}{7.5}\selectfont
-\renewcommand{\theadfont}{\bfseries\fontsize{5.9}{7.0}\selectfont}
-\setlength{\tabcolsep}{0.9pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\caption{Độ khớp thứ hạng ($\rho$ và tỷ lệ trùng Top-5) của cầu phương Fourier so với nhân Gauss chính xác trên bản rõ ($m = 512$; $n = 200$ trên MIMIC-IV, Adult, HELOC và $n = 195$ trên ECG).}\label{tab:qff_ablation}
+\footnotesize
+\renewcommand{\theadfont}{\bfseries\scriptsize}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
 \toprule
-\thead[l]{Bộ dữ liệu} & \thead{$|\Delta p|{<}0.44$\\(\% cặp)} & \thead{$D{=}4, \sigma_p{=}0.40$\\$\rho$ / Top-5} & \thead{$D{=}8, \sigma_p{=}0.40$\\$\rho$ / Top-5} & \thead{$D{=}4, \sigma_p{=}0.80$\\$\rho$ / Top-5} & \thead{Suff@5\\$D{=}4, 0.40$} & \thead{Suff@5\\$D{=}4, 0.80$} & \thead{Suff@5\\nhân chuẩn} & \thead{Suff@5\\$x_{\text{base}}{=}\mathbf{0}$} \\
+\thead[l]{Bộ dữ liệu} & \thead{$|\Delta p| < 0.44$\\(\% cặp)} & \thead{$D=4, \, \sigma_p=0.40$\\$\rho$ / Top-5} & \thead{$D=8, \, \sigma_p=0.40$\\$\rho$ / Top-5} & \thead{$D=4, \, \sigma_p=0.80$\\$\rho$ / Top-5} \\
 \midrule
-MIMIC-IV & $99.7\%$ & $1.0000$ / $100.0\%$ & $1.0000$ / $100.0\%$ & $0.9990$ / $99.9\%$ & $0.0386$ & $0.0381$ & $0.0386$ & $0.0409$ \\
-ECG & $78.2\%$ & $0.9977$ / $99.7\%$ & $1.0000$ / $100.0\%$ & $0.9887$ / $97.8\%$ & $0.0877$ & $0.0898$ & $0.0883$ & $0.0853$ \\
-Adult & $92.5\%$ & $0.9990$ / $99.7\%$ & $1.0000$ / $100.0\%$ & $0.9902$ / $98.5\%$ & $0.0610$ & $0.0625$ & $0.0605$ & $0.0811$ \\
-HELOC & $84.2\%$ & $0.9983$ / $100.0\%$ & $1.0000$ / $100.0\%$ & $0.9861$ / $98.7\%$ & $0.0621$ & $0.0597$ & $0.0621$ & $0.0659$ \\
+MIMIC-IV & $99.7\%$ & $1.0000$ / $100.0\%$ & $1.0000$ / $100.0\%$ & $0.9990$ / $99.9\%$ \\
+ECG & $78.2\%$ & $0.9977$ / $99.7\%$ & $1.0000$ / $100.0\%$ & $0.9887$ / $97.8\%$ \\
+Adult & $92.5\%$ & $0.9990$ / $99.7\%$ & $1.0000$ / $100.0\%$ & $0.9902$ / $98.5\%$ \\
+HELOC & $84.2\%$ & $0.9983$ / $100.0\%$ & $1.0000$ / $100.0\%$ & $0.9861$ / $98.7\%$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[h!tb]
+\centering
+\caption{So sánh độ đủ Suff@5 ($\downarrow$) giữa cầu phương $D = 4$, nhân Gauss chính xác và giá trị nền công khai $x_{\text{base}} = \mathbf{0}$ (cùng tập mẫu như Bảng~\ref{tab:qff_ablation}).}\label{tab:zero_base_ablation}
+\footnotesize
+\renewcommand{\theadfont}{\bfseries\scriptsize}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccc@{}}
+\toprule
+\thead[l]{Bộ dữ liệu} & \thead{$D=4, \, \sigma_p=0.40$\\(mặc định)} & \thead{$D=4, \, \sigma_p=0.80$} & \thead{Nhân Gauss\\chính xác} & \thead{Giá trị nền công khai\\$x_{\text{base}} = \mathbf{0}$} \\
+\midrule
+MIMIC-IV & $0.0386$ & $0.0381$ & $0.0386$ & $0.0409$ \\
+ECG & $0.0877$ & $0.0898$ & $0.0883$ & $0.0853$ \\
+Adult & $0.0610$ & $0.0625$ & $0.0605$ & $0.0811$ \\
+HELOC & $0.0621$ & $0.0597$ & $0.0621$ & $0.0659$ \\
 \bottomrule
 \end{tabular*}
 \end{table*}

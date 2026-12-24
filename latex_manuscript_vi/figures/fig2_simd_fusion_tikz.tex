@@ -18,9 +18,9 @@
 ]
 
 % (a) Uploaded single-record ciphertext (total width = 2.40 + 2.75 + 2.75 + 0.65 + 3.55 = 12.10 cm)
-\node[steplbl] at (0, 0) {(a) Encrypted query $\llbracket c_{\text{in}} \rrbracket$ sent by client (record $x_0$ at copy~0):};
+\node[steplbl] at (0, 0) {(a) Encrypted query $\llbracket c_{\text{in}} \rrbracket$ sent by client (logical view by copy; $x_0$ at copy~0):};
 \node[slot, fill=q1blue!22, minimum width=2.40cm, anchor=west] (c0) at (0.05, -0.78) {\textbf{Copy 0:} $x_0$};
-\node[slot, fill=q1bg,      minimum width=2.75cm, anchor=west] (c1) at (c0.east) {Copy 1: $\mathbf{0}$ (filtered)};
+\node[slot, fill=q1bg,      minimum width=2.75cm, anchor=west] (c1) at (c0.east) {Copy 1: $\mathbf{0}$ (empty)};
 \node[slot, fill=q1bg,      minimum width=2.75cm, anchor=west] (c2) at (c1.east) {Copy 2: $\mathbf{0}$};
 \node[slot, fill=white,     minimum width=0.65cm, anchor=west] (cd) at (c2.east) {$\cdots$};
 \node[slot, fill=q1bg,      minimum width=3.55cm, anchor=west] (cm) at (cd.east) {Copy $m{-}1$: $\mathbf{0}$};
