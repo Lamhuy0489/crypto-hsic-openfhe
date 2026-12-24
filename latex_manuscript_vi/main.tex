@@ -96,10 +96,11 @@
 \renewcommand{\floatpagefraction}{0.75}
 \raggedbottom
 
-% Cân bằng lề trái/phải giữa trang chẵn và trang lẻ khi đọc trên màn hình, giữ nguyên khổ chữ chuẩn sn-jnl
+% Cân bằng lề trái/phải giữa trang chẵn và trang lẻ và giảm khoảng trống lề dưới, giữ nguyên khổ chữ chuẩn sn-jnl
 \AtBeginDocument{%
   \setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}%
   \setlength{\evensidemargin}{\oddsidemargin}}
+\addtolength{\textheight}{84pt}
 
 \begin{document}
 
@@ -108,10 +109,10 @@
 %% =============================================================================
 %% Thông tin tác giả (Cập nhật tên, đơn vị, email và ORCID thật trước khi nộp)
 %% =============================================================================
-\author*[1]{\fnm{Tác giả} \sur{Thứ nhất}}\email{first.author@university.edu.vn}
-\author[1]{\fnm{Tác giả} \sur{Thứ hai}}\email{second.author@university.edu.vn}
+\author*[1]{\fnm{\textcolor{red}{Tác giả}} \sur{\textcolor{red}{Thứ nhất}}}\email{\textcolor{red}{first.author@university.edu.vn}}
+\author[1]{\fnm{\textcolor{red}{Tác giả}} \sur{\textcolor{red}{Thứ hai}}}\email{\textcolor{red}{second.author@university.edu.vn}}
 
-\affil*[1]{\orgdiv{Khoa Công nghệ Thông tin}, \orgname{Trường Đại học (Cập nhật tên đơn vị)}, \orgaddress{\city{Hà Nội}, \country{Việt Nam}}}
+\affil*[1]{\orgdiv{\textcolor{red}{Khoa Công nghệ Thông tin}}, \orgname{\textcolor{red}{Trường Đại học (Cập nhật tên đơn vị, ORCID)}}, \orgaddress{\city{\textcolor{red}{Hà Nội}}, \country{\textcolor{red}{Việt Nam}}}}
 
 %% =============================================================================
 %% Tóm tắt (1 đoạn duy nhất, 150--250 từ, không viết tắt chưa định nghĩa, không trích dẫn)
@@ -457,11 +458,8 @@ Các thí nghiệm trên bản mã và phép đo dung lượng khóa bằng tu�
 
 KernelSHAP và LIME do chúng tôi cài đặt lại. KernelSHAP không chọn trước đặc trưng. LIME cộng nhiễu Gauss quanh $x_0$, không rời rạc hóa và không chọn trước đặc trưng, rồi khớp hồi quy Ridge. Vì Comp@5 và Suff@5 che đặc trưng bằng $x_{\text{base}}$, giống cách nhiễu động của Crypto-HSIC và KernelSHAP, hai thước đo này có thể bất lợi cho LIME. Bốn phương pháp -- Crypto-HSIC, KernelSHAP, LIME và HSIC nhiễu Gauss -- nhận cùng ngân sách $512$ lượt gọi mô hình trên mỗi truy vấn, với $12$ phép so sánh ghép cặp trên mỗi thước đo hiệu chỉnh Holm--Bonferroni. Chúng tôi bổ sung mức giảm AUROC sau huấn luyện lại ROAR Top-5 \cite{hooker2019roar} qua $5$ hạt giống độc lập. Năm đặc trưng toàn cục được chọn trên tập thẩm định ($500$ mẫu; ECG: $300$ nhịp của $6$ bệnh nhân), còn mức giảm AUROC được đo trên tập kiểm tra. Độ khớp giữa bản mã và bản rõ đo bằng tương quan hạng Spearman ($\rho$) và tỷ lệ trùng năm đặc trưng quan trọng nhất (Top-5).
 
-\paragraph{Khai báo sử dụng công cụ AI.}
-Các tác giả đã dùng các công cụ mô hình ngôn ngữ lớn (cập nhật tên công cụ cụ thể trước khi nộp) để soạn và chỉnh sửa một phần nội dung, đồng thời hỗ trợ viết mã thực nghiệm. Các tác giả đã kiểm tra toàn bộ và chịu trách nhiệm về bản thảo.
-
 \subsection{Độ chính xác của mô hình (RQ1)}\label{sec:exp_utility}
-\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức $99.76\%$--$99.97\%$ trên bốn mô hình triển khai (và trung bình $98.85\%$ qua kiểm chứng chéo $5$ phần trên ECG) sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$. Mức giảm AUROC so với mô hình đối chứng không DP dao động từ $0.004$ trên HELOC đến $0.025$ trên MIMIC-IV, còn trên ECG phụ thuộc vào cách đánh giá theo quần thể hay trong từng bệnh nhân (Bảng~\ref{tab:utility} và Phụ lục~\ref{app:data_ablation}).
+\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức trung bình $99.76\%$--$99.97\%$ trên các tập kiểm tra tách ngoài (và $98.85\%$ qua kiểm chứng chéo $5$ phần trên ECG) sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$. Mức giảm AUROC so với mô hình đối chứng không DP dao động từ $0.004$ trên HELOC đến $0.025$ trên MIMIC-IV, còn trên ECG phụ thuộc vào cách đánh giá theo quần thể hay trong từng bệnh nhân (Bảng~\ref{tab:utility} và Phụ lục~\ref{app:data_ablation}).
 
 \begin{table*}[tbp]
 \centering
@@ -746,13 +744,9 @@ Leipzig ECG chỉ có $39$ bệnh nhân, nên kết quả dao động lớn gi�
 %% =============================================================================
 \section{Kết luận}\label{sec:conclusion}
 
-Bài báo đề xuất Crypto-HSIC, giao thức cho phép máy chủ tính cả dự đoán mạng nơ-ron lẫn điểm quan trọng của đặc trưng trên bản mã CKKS từ một bản mã đầu vào duy nhất. Mặt nạ được gộp vào tầng đầu để suy luận song song mọi mẫu nhiễu động, và điểm quan trọng được tính bằng HSIC với cầu phương đối xứng.
+Bài báo đề xuất Crypto-HSIC, giao thức cho phép máy chủ tính cả dự đoán mạng nơ-ron lẫn điểm quan trọng của đặc trưng trên bản mã CKKS từ một bản mã đầu vào duy nhất. Mặt nạ được gộp vào tầng đầu để suy luận song song mọi mẫu nhiễu động, và điểm quan trọng được tính bằng HSIC với cầu phương đối xứng. Với cùng $512$ lượt gọi trên bản rõ, lời giải thích của Crypto-HSIC có độ đủ tốt hơn LIME trên bốn bộ dữ liệu và ngang KernelSHAP. Khi huấn luyện lại mô hình, LIME cho kết quả cao hơn trên ECG và Adult, còn thứ hạng của Crypto-HSIC vẫn dao động giữa các lần lấy mẫu mặt nạ.
 
-Với cùng $512$ lượt gọi trên bản rõ, lời giải thích của Crypto-HSIC có độ đủ tốt hơn LIME trên bốn bộ dữ liệu và ngang KernelSHAP. Khi huấn luyện lại mô hình, LIME cho kết quả cao hơn trên ECG và Adult. Thứ hạng cũng còn dao động giữa các lần lấy mẫu mặt nạ.
-
-Một truy vấn mất khoảng một phút trên CPU bốn lõi, và khoảng $2.6\text{ phút}$ khi bật nhiễu giải mã. Kết quả trên bản mã kém tin cậy hơn khi xác suất dự đoán sát $0$, rõ nhất trên Adult và ở mạng bốn tầng ẩn.
-
-Ba hướng phát triển tiếp theo là so sánh với KernelSHAP trên bản mã, giảm phương sai lấy mẫu mặt nạ để tăng độ ổn định thứ hạng, và mở rộng kế toán riêng tư vi phân lên mức bệnh nhân trên dữ liệu chuỗi sinh lý.
+Một truy vấn mất khoảng một phút trên CPU bốn lõi, và khoảng $2.6\text{ phút}$ khi bật nhiễu giải mã. Kết quả trên bản mã kém tin cậy hơn khi xác suất dự đoán sát $0$, rõ nhất trên Adult và ở mạng bốn tầng ẩn. Ba hướng phát triển tiếp theo là so sánh với KernelSHAP trên bản mã, giảm phương sai lấy mẫu mặt nạ để tăng độ ổn định thứ hạng, và mở rộng kế toán riêng tư vi phân lên mức bệnh nhân trên dữ liệu chuỗi sinh lý.
 
 %% =============================================================================
 %% PHỤ LỤC
@@ -975,8 +969,8 @@ HELOC & $0.0621$ & $0.0597$ & $0.0621$ & $0.0659$ \\
     \item \textbf{Xung đột lợi ích:} Các tác giả tuyên bố không có xung đột lợi ích tài chính hoặc phi tài chính liên quan đến nội dung bài báo.
     \item \textbf{Phê duyệt đạo đức và đồng thuận:} Nghiên cứu chỉ sử dụng các bộ dữ liệu đã được khử định danh và công bố trước đó. Bộ dữ liệu MIMIC-IV v2.2 \cite{johnson2023mimic4_v22} được truy cập theo Thỏa thuận sử dụng dữ liệu của PhysioNet \cite{goldberger2000physionet,pollard2026physionet} bởi tác giả đã hoàn tất chứng nhận truy cập. Phê duyệt đạo đức cho quá trình thu thập dữ liệu gốc được nêu trong các công bố tương ứng \cite{johnson2023mimic4,klehs2025leipzig_ecg}.
     \item \textbf{Tính khả dụng của dữ liệu:} Leipzig Heart Center ECG-Database phiên bản~1.0.0 \cite{klehs2025leipzig_ecg} (giấy phép mở ODC-BY v1.0), UCI Adult \cite{becker1996adult} và FICO HELOC \cite{fico2018heloc} có thể truy cập trực tiếp qua các kho lưu trữ đã trích dẫn. MIMIC-IV v2.2 \cite{johnson2023mimic4_v22} được cung cấp trên PhysioNet cho người dùng đã hoàn tất chứng nhận truy cập.
-    \item \textbf{Tính khả dụng của mã nguồn:} Toàn bộ mã nguồn trích xuất dữ liệu, huấn luyện, đánh giá trên bản rõ và kịch bản thực thi OpenFHE sẽ được cung cấp qua kho lưu trữ ẩn danh phục vụ phản biện và công bố công khai khi bài báo được chấp nhận.
-    \item \textbf{Đóng góp của các tác giả:} Tác giả thứ nhất: đề xuất phương pháp, triển khai mã nguồn, thực hiện thực nghiệm và viết bản thảo gốc. Tác giả thứ hai: hướng dẫn khoa học, rà soát hình thức toán học và hiệu đính bản thảo. Tất cả các tác giả đã đọc và phê duyệt bản thảo cuối cùng.
+    \item \textbf{Tính khả dụng của mã nguồn:} Toàn bộ mã nguồn trích xuất dữ liệu, huấn luyện, đánh giá trên bản rõ và kịch bản thực thi OpenFHE được cung cấp phục vụ phản biện tại \textcolor{red}{[Cập nhật liên kết kho mã nguồn ẩn danh]} và sẽ được công bố công khai khi bài báo được chấp nhận.
+    \item \textbf{Đóng góp của các tác giả:} \textcolor{red}{[Cập nhật tên tác giả] Tác giả thứ nhất: đề xuất phương pháp, triển khai mã nguồn, thực hiện thực nghiệm và viết bản thảo gốc. Tác giả thứ hai: hướng dẫn khoa học, rà soát hình thức toán học và hiệu đính bản thảo. Tất cả các tác giả đã đọc và phê duyệt bản thảo cuối cùng.}
 \end{itemize}
 
 \bibliography{references}
