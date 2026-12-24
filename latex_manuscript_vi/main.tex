@@ -392,14 +392,14 @@ Thực nghiệm nhằm trả lời bốn câu hỏi nghiên cứu:
 \subsection{Dữ liệu}\label{sec:exp_data}
 Chúng tôi đánh giá trên bốn bộ dữ liệu bảng thuộc hai lĩnh vực y tế và tài chính--kinh tế (Bảng~\ref{tab:datasets}). Từ Mục~\ref{sec:exp_setup} trở đi, bốn bộ được gọi gọn là MIMIC-IV, ECG, Adult và HELOC.
 
-\paragraph{MIMIC-IV v2.2 \cite{johnson2023mimic4,johnson2023mimic4_v22}.}
+\paragraph{MIMIC-IV v2.2.}
 Từ MIMIC-IV v2.2 \cite{johnson2023mimic4,johnson2023mimic4_v22} trên PhysioNet \cite{goldberger2000physionet,pollard2026physionet}, chúng tôi lấy lượt nằm hồi sức tích cực đầu tiên của $39{,}521$ bệnh nhân trưởng thành và dự đoán tử vong nội viện ($9.68\%$). Đầu vào gồm $42$ đặc trưng từ $24\text{ giờ}$ đầu: nhân khẩu học, xét nghiệm máu và dấu hiệu sinh tồn. Các ca nằm dưới $24\text{ giờ}$ hoặc tử vong trong $24\text{ giờ}$ đầu bị loại. Dữ liệu được chia phân tầng $70/15/15$, mỗi bệnh nhân chỉ thuộc một tập. Quy trình chọn mẫu ở Phụ lục~\ref{app:data_ablation}.
 
-\paragraph{Leipzig ECG \cite{klehs2025leipzig_ecg}.}
+\paragraph{Leipzig ECG.}
 Leipzig ECG \cite{klehs2025leipzig_ecg} gồm $113{,}846$ nhịp tim của $39$ bệnh nhân. Nhiệm vụ là phân biệt nhịp xoang bình thường ($32.6\%$) với các nhịp còn lại \cite{moody2001mitbih}. Chúng tôi bỏ tuổi và giới tính khỏi đầu vào, vì không bệnh nhân người lớn nào có nhịp thuộc lớp bình thường, và dùng $18$ đặc trưng dạng sóng. Mọi phép chia đều tách theo bệnh nhân: $27/6/6$ cho mô hình chạy trên bản mã, và kiểm chứng chéo $5$ phần để đánh giá độ chính xác. Chi tiết ở Phụ lục~\ref{app:data_ablation}.
 
-\paragraph{UCI Adult \cite{becker1996adult} và FICO HELOC \cite{fico2018heloc}.}
-UCI Adult gồm $45{,}222$ bản ghi sạch ($41$ đặc trưng sau mã hóa one-hot) dự đoán thu nhập vượt ngưỡng. FICO HELOC gồm $9{,}871$ hồ sơ tín dụng sạch ($23$ đặc trưng số) dự đoán rủi ro vỡ nợ. Cả hai được chia phân tầng $70/15/15$.
+\paragraph{UCI Adult và FICO HELOC.}
+UCI Adult \cite{becker1996adult} gồm $45{,}222$ bản ghi sạch ($41$ đặc trưng sau mã hóa one-hot) dự đoán thu nhập vượt ngưỡng. FICO HELOC \cite{fico2018heloc} gồm $9{,}871$ hồ sơ tín dụng sạch ($23$ đặc trưng số) dự đoán rủi ro vỡ nợ. Cả hai được chia phân tầng $70/15/15$.
 
 \begin{table*}[tbp]
 \centering
@@ -452,8 +452,11 @@ Các thí nghiệm trên bản mã và phép đo dung lượng khóa bằng tu�
 
 KernelSHAP và LIME do chúng tôi cài đặt lại. KernelSHAP không chọn trước đặc trưng. LIME cộng nhiễu Gauss quanh $x_0$, không rời rạc hóa và không chọn trước đặc trưng, rồi khớp hồi quy Ridge. Vì Comp@5 và Suff@5 che đặc trưng bằng $x_{\text{base}}$, giống cách nhiễu động của Crypto-HSIC và KernelSHAP, hai thước đo này có thể bất lợi cho LIME. Bốn phương pháp -- Crypto-HSIC, KernelSHAP, LIME và HSIC nhiễu Gauss -- nhận cùng ngân sách $512$ lượt gọi mô hình trên mỗi truy vấn, với $12$ phép so sánh ghép cặp trên mỗi thước đo hiệu chỉnh Holm--Bonferroni. Chúng tôi bổ sung mức giảm AUROC sau huấn luyện lại ROAR Top-5 \cite{hooker2019roar} qua $5$ hạt giống độc lập. Năm đặc trưng toàn cục được chọn trên tập thẩm định ($500$ mẫu; ECG: $300$ nhịp của $6$ bệnh nhân), còn mức giảm AUROC được đo trên tập kiểm tra. Độ khớp giữa bản mã và bản rõ đo bằng tương quan hạng Spearman ($\rho$) và tỷ lệ trùng năm đặc trưng quan trọng nhất (Top-5).
 
+\paragraph{Khai báo sử dụng công cụ AI.}
+Các tác giả đã dùng các công cụ mô hình ngôn ngữ lớn (cập nhật tên công cụ cụ thể trước khi nộp) để soạn và chỉnh sửa một phần nội dung, đồng thời hỗ trợ viết mã thực nghiệm. Các tác giả đã kiểm tra toàn bộ và chịu trách nhiệm về bản thảo.
+
 \subsection{Độ chính xác của mô hình (RQ1)}\label{sec:exp_utility}
-\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức $99.76\%$--$99.97\%$ sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$. Mức giảm AUROC so với mô hình đối chứng không DP dao động từ $0.004$ trên HELOC đến $0.025$ trên MIMIC-IV, còn trên ECG phụ thuộc vào cách đánh giá theo quần thể hay trong từng bệnh nhân (Bảng~\ref{tab:utility} và Phụ lục~\ref{app:data_ablation}).
+\textbf{Trả lời RQ1.} Các mô hình huấn luyện bằng DP-SGD không chuẩn hóa theo lô giữ nguyên nhãn dự đoán ở mức $99.76\%$--$99.97\%$ trên bốn mô hình triển khai (và trung bình $98.85\%$ qua kiểm chứng chéo $5$ phần trên ECG) sau khi xấp xỉ bằng đa thức Chebyshev bậc $15$. Mức giảm AUROC so với mô hình đối chứng không DP dao động từ $0.004$ trên HELOC đến $0.025$ trên MIMIC-IV, còn trên ECG phụ thuộc vào cách đánh giá theo quần thể hay trong từng bệnh nhân (Bảng~\ref{tab:utility} và Phụ lục~\ref{app:data_ablation}).
 
 \begin{table*}[tbp]
 \centering
@@ -467,7 +470,7 @@ KernelSHAP và LIME do chúng tôi cài đặt lại. KernelSHAP không chọn t
 \midrule
 MIMIC-IV & $0.8246{\pm}0.0028$ & $0.8396{\pm}0.0013$ & $0.8144{\pm}0.0017^{\mathrm{a}}$ & $3.88 / 3.40$ & $99.97\%$ \\
 ECG (tách $27/6/6$) & $0.7158{\pm}0.2385$ & $0.9253{\pm}0.0041$ & $0.9574{\pm}0.0011^{\mathrm{b}}$ & $1.96 / 1.64$ & $99.76\%$ \\
-\quad \emph{ECG CV 5 phần} & --- & $0.8748{\pm}0.1661$ & $0.8668{\pm}0.1574$ & $2.13 / 1.79$ & --- \\
+\quad \emph{ECG CV 5 phần} & $0.8381{\pm}0.1595$ & $0.8748{\pm}0.1661$ & $0.8668{\pm}0.1574$ & $2.13 / 1.79$ & $98.85\%$ \\
 Adult & $0.9072{\pm}0.0010$ & $0.9073{\pm}0.0021$ & $0.8936{\pm}0.0034$ & $3.86 / 3.38$ & $99.91\%$ \\
 HELOC & $0.7934{\pm}0.0016$ & $0.8071{\pm}0.0024$ & $0.8028{\pm}0.0015$ & $5.22 / 4.61$ & $99.77\%$ \\
 \bottomrule
@@ -484,7 +487,7 @@ So với mạng SiLU không DP, huấn luyện DP-SGD làm giảm AUROC $0.025$ 
 
 \begin{table*}[tbp]
 \centering
-\caption{Độ trung thực giải thích trên bản rõ với ngân sách $512$ lượt gọi ($n_{\text{eval}} = 500$ mẫu phân tầng trên MIMIC-IV, Adult, HELOC; đánh giá mức bệnh nhân trên ECG$^{\mathrm{a}}$). $\pholm$ là giá trị $\pval$ Wilcoxon ghép cặp sau hiệu chỉnh Holm--Bonferroni ($12$ phép so sánh mỗi thước đo). \textbf{In đậm}: tốt nhất từng bộ.}\label{tab:faithfulness_n500}
+\caption{Độ trung thực giải thích trên bản rõ với ngân sách $512$ lượt gọi ($n_{\text{eval}} = 500$ mẫu phân tầng trên MIMIC-IV, Adult, HELOC; đánh giá mức bệnh nhân trên ECG$^{\mathrm{a}}$). $\pholm$ là giá trị $\pval$ Wilcoxon ghép cặp sau hiệu chỉnh Holm--Bonferroni ($12$ phép so sánh mỗi thước đo; ---: phương pháp tham chiếu). \textbf{In đậm}: tốt nhất từng bộ.}\label{tab:faithfulness_n500}
 \fontsize{7.1}{8.5}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.8}{8.0}\selectfont}
 \setlength{\tabcolsep}{1.5pt}
@@ -542,7 +545,7 @@ HELOC & $0.0067 \pm 0.0021$ & $0.0067 \pm 0.0021$ & $0.0031 \pm 0.0064$ \\
 \end{tabular*}
 \end{table*}
 
-Không phương pháp nào tốt nhất trên cả bốn bộ. Crypto-HSIC có trung bình cao hơn trên MIMIC-IV, còn LIME cao hơn trên ECG và Adult. Trên ECG, Crypto-HSIC không vượt loại ngẫu nhiên. Trên HELOC, hai phương pháp bằng nhau và chưa tách rõ khỏi loại ngẫu nhiên. Với $5$ hạt giống mỗi bộ, chúng tôi không kết luận về ý nghĩa thống kê. Sự khác biệt giữa Bảng~\ref{tab:faithfulness_n500} và Bảng~\ref{tab:roar} phản ánh hai cơ chế đánh giá: ROAR đo năm đặc trưng quan trọng toàn cục sau huấn luyện lại, còn Suff@5 đo độ trung thực trên từng mẫu và có thể nghiêng về phương pháp dùng chung toán tử che như đã lưu ý ở Mục~\ref{sec:related}.
+Không phương pháp nào tốt nhất trên cả bốn bộ. Crypto-HSIC có trung bình cao hơn trên MIMIC-IV, còn LIME cao hơn trên ECG và Adult. Trên ECG, Crypto-HSIC không vượt loại ngẫu nhiên. Trên HELOC, hai phương pháp bằng nhau và chưa tách rõ khỏi loại ngẫu nhiên. Với $5$ hạt giống mỗi bộ, chúng tôi không kết luận về ý nghĩa thống kê. Sự khác biệt giữa Bảng~\ref{tab:faithfulness_n500} và Bảng~\ref{tab:roar} phản ánh hai cơ chế đánh giá: ROAR đo năm đặc trưng quan trọng toàn cục sau huấn luyện lại, còn Suff@5 đo độ trung thực trên từng mẫu và có thể nghiêng về phương pháp dùng chung toán tử che như đã lưu ý ở Mục~\ref{sec:exp_setup}.
 
 \paragraph{Độ ổn định thứ hạng.}
 Hình~\ref{fig:stability} đo tương quan hạng Spearman trung bình giữa $3$ lần lấy mẫu độc lập ($n = 50$). Với $512$ mẫu, tương quan giữa các lần chạy Crypto-HSIC đạt $0.45$--$0.72$, và tăng lên $0.55$--$0.82$ tại $m = 1{,}024$. Ở cùng $512$ lượt gọi, LIME ổn định hơn trên cả bốn bộ ($0.73$--$0.88$), có thể nhờ điều chuẩn Ridge trong hồi quy cục bộ. KernelSHAP cũng ổn định hơn ($0.78$--$0.84$), trừ trên Adult -- nơi phần lớn cột là biến one-hot ($0.41$ so với $0.45$). Nói cách khác, hai lần giải thích cùng một bản ghi bằng Crypto-HSIC vẫn có thể cho thứ tự đặc trưng khác nhau do phương sai mặt nạ.
@@ -740,7 +743,7 @@ Leipzig ECG chỉ có $39$ bệnh nhân, nên kết quả dao động lớn gi�
 
 Bài báo đề xuất Crypto-HSIC, giao thức cho phép máy chủ tính cả dự đoán mạng nơ-ron lẫn điểm quan trọng của đặc trưng trên bản mã CKKS từ một bản mã đầu vào duy nhất. Mặt nạ được gộp vào tầng đầu để suy luận song song mọi mẫu nhiễu động, và điểm quan trọng được tính bằng HSIC với cầu phương đối xứng.
 
-Với cùng $512$ lượt gọi, lời giải thích của Crypto-HSIC có độ đủ tốt hơn LIME trên bốn bộ dữ liệu và ngang KernelSHAP. Khi huấn luyện lại mô hình, LIME cho kết quả cao hơn trên ECG và Adult. Thứ hạng cũng còn dao động giữa các lần lấy mẫu mặt nạ.
+Với cùng $512$ lượt gọi trên bản rõ, lời giải thích của Crypto-HSIC có độ đủ tốt hơn LIME trên bốn bộ dữ liệu và ngang KernelSHAP. Khi huấn luyện lại mô hình, LIME cho kết quả cao hơn trên ECG và Adult. Thứ hạng cũng còn dao động giữa các lần lấy mẫu mặt nạ.
 
 Một truy vấn mất khoảng một phút trên CPU bốn lõi, và khoảng $2.6\text{ phút}$ khi bật nhiễu giải mã. Kết quả trên bản mã kém tin cậy hơn khi xác suất dự đoán sát $0$, rõ nhất trên Adult và ở mạng bốn tầng ẩn.
 
@@ -852,30 +855,6 @@ Bảng~\ref{tab:openfhe_api} ghi nhận tham số thực tế trích từ ngữ 
 \paragraph{Chi tiết tiền xử lý MIMIC-IV v2.2.}
 Hình~\ref{fig:mimic_cohort} minh họa quy trình lọc quần thể MIMIC-IV v2.2 từ $73{,}181$ lượt nằm ICU xuống $50{,}920$ bệnh nhân trưởng thành ($\ge 18$ tuổi, giữ lượt nằm đầu tiên), còn $40{,}033$ bệnh nhân sau khi loại ca nằm dưới $24\text{ giờ}$ hoặc tử vong trong $24\text{ giờ}$ đầu, và $39{,}521$ bệnh nhân độc lập sau khi giữ các ca có đủ ít nhất một xét nghiệm máu và một dấu hiệu sinh tồn hợp lệ (tuổi $18$--$91$, trung vị $66$, $56.7\%$ nam, $3{,}827$ ca tử vong nội viện). Cửa sổ $24\text{ giờ}$ đầu và việc loại các ca tử vong sớm giúp hạn chế rò rỉ giai đoạn hấp hối. Trong quần thể cuối, nhóm tử vong có $\text{SpO}_2$ nhỏ nhất trung bình $90.18\%$ (phân vị thứ~5 là $75.0\%$) và nhịp tim nhỏ nhất trung bình $73.69\text{ lần/phút}$ (phân vị thứ~5 là $47.0$). Bảng~\ref{tab:mimic_vars} liệt kê $39$ biến gốc tạo thành $42$ đặc trưng sau mã hóa one-hot và bỏ cột tham chiếu ($37$ cột số, $1$ cột giới tính, $4$ cột chủng tộc).
 
-\paragraph{Phân tích bổ sung trên Leipzig ECG.}
-Leipzig ECG phiên bản~1.0.0 gồm bản ghi điện tâm đồ ($977\text{ Hz}$) của $39$ bệnh nhân: $29$ trẻ em mắc rối loạn nhịp nhanh trên thất và $10$ người lớn mắc bệnh tim bẩm sinh (tuổi $5.0$--$64.2$, trung vị theo bệnh nhân là $14.8$; chuỗi tuổi ghi lỗi \texttt{.14.3} của bệnh nhân \texttt{x007} được chuẩn hóa về $14.3$, trung vị tuổi theo nhịp là $11.9$). Từ $113{,}924$ đỉnh nhịp gốc, sau khi loại $78$ nhịp sát biên không đủ cửa sổ $0.6\text{ s}$ ($0.2\text{ s}$ trước đỉnh và $0.4\text{ s}$ sau đỉnh, tương đương $586$ mẫu tín hiệu), thu được $113{,}846$ nhịp giữ nguyên mã \texttt{subject\_id}. Nhãn $0$ gồm $37{,}153$ nhịp xoang bình thường không kèm nhãn phụ ($32.63\%$); nhãn $1$ gồm $76{,}693$ nhịp còn lại ($67.37\%$), trong đó có $13{,}780$ nhịp tiền kích thích \texttt{N-Prex}, $13{,}766$ nhịp máy tạo nhịp và $12{,}009$ nhịp blốc nhánh phải hoàn toàn. Trong $39$ bệnh nhân, $24$ người có đủ hai lớp, $14$ người chỉ có nhãn $1$ và $1$ người chỉ có nhãn $0$; năm bệnh nhân nhiều nhịp nhất chiếm $61.5\%$ tổng số nhịp. Cả $10$ bệnh nhân người lớn không có nhịp thuộc nhãn $0$ ($17{,}766$ nhịp), khiến riêng biến tuổi đã đạt AUROC $0.735$.
-
-Do đó, chúng tôi bỏ tuổi và giới tính, chọn $18$ đặc trưng dạng sóng bằng độ quan trọng Gini trong $30$ đặc trưng miền thời gian, khoảng RR, Hjorth và phổ Welch. Phép tách ngoài $27/6/6$ bệnh nhân ($84{,}780 / 19{,}918 / 9{,}148$ nhịp) chọn $18$ đặc trưng trên $27$ bệnh nhân huấn luyện, còn kiểm chứng chéo $5$ phần phân tầng theo bệnh nhân chia tỷ lệ $3/1/1$ ($\approx 60\%$ huấn luyện, $20\%$ thẩm định, $20\%$ kiểm tra) và chọn lại $18$ đặc trưng bên trong từng phần huấn luyện. Bảng~\ref{tab:ecg_supp} tổng hợp phân tích bổ sung theo từng bệnh nhân và khi loại nhịp \texttt{N-Prex}.
-
-\begin{table*}[h!tb]
-\centering
-\caption{Phân tích AUROC bổ sung trên Leipzig ECG (trung bình $\pm$ độ lệch chuẩn; trung vị trong từng bệnh nhân là $0.9788$ / $0.9763$ trên mọi nhịp và $0.9876$ / $0.9851$ sau khi bỏ \texttt{N-Prex}).}\label{tab:ecg_supp}
-\footnotesize
-\renewcommand{\theadfont}{\bfseries\scriptsize}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
-\toprule
-\thead[l]{Cách đánh giá} & \thead{Không DP} & \thead{DP-SGD} \\
-\midrule
-Trong từng bệnh nhân, mọi nhịp ($24$ người) & $0.9448 \pm 0.1392$ & $0.8877 \pm 0.2218$ \\
-Kiểm chứng chéo $5$ phần, bỏ \texttt{N-Prex} & $0.9775 \pm 0.0096$ & $0.9504 \pm 0.0368$ \\
-Trong từng bệnh nhân, bỏ \texttt{N-Prex} ($24$ người) & $0.9599 \pm 0.1246$ & $0.9485 \pm 0.1343$ \\
-\bottomrule
-\end{tabular*}
-\end{table*}
-
-Mô hình DP phân loại sai $89.6\%$ nhịp \texttt{N-Prex}, so với $5.8\%$--$16.7\%$ ở các nhóm nhịp còn lại. Khi bỏ nhóm này và huấn luyện lại, chênh lệch giữa hai mô hình trong từng bệnh nhân giảm từ $0.057$ còn $0.011$. Phần lớn mức giảm do DP-SGD vì vậy gắn với nhóm nhịp này. Kết quả chưa loại trừ khả năng mô hình khai thác khác biệt giữa các bệnh nhân. Ngoài ra, $5$ bệnh nhân mang nhịp \texttt{N-Prex} nằm ở tập huấn luyện ($3$ người) và tập thẩm định ($2$ người), không có mặt trong $6$ bệnh nhân kiểm tra của phép tách ngoài $27/6/6$.
-
 \begin{figure*}[h!tb]
 \centering
 \resizebox{0.88\textwidth}{!}{\input{figures/fig7_mimic_cohort_tikz.tex}}
@@ -910,6 +889,31 @@ Sinh hiệu & HeartRate (nhịp tim) & $220045$ & $[20, 260]\text{ bpm}$ & $0.00
 \bottomrule
 \end{tabular*}
 \end{table*}
+
+\FloatBarrier
+\paragraph{Phân tích bổ sung trên Leipzig ECG.}
+Leipzig ECG phiên bản~1.0.0 gồm bản ghi điện tâm đồ ($977\text{ Hz}$) của $39$ bệnh nhân: $29$ trẻ em mắc rối loạn nhịp nhanh trên thất và $10$ người lớn mắc bệnh tim bẩm sinh (tuổi $5.0$--$64.2$, trung vị theo bệnh nhân là $14.8$; chuỗi tuổi ghi lỗi \texttt{.14.3} của bệnh nhân \texttt{x007} được chuẩn hóa về $14.3$, trung vị tuổi theo nhịp là $11.9$). Từ $113{,}924$ đỉnh nhịp gốc, sau khi loại $78$ nhịp sát biên không đủ cửa sổ $0.6\text{ s}$ ($0.2\text{ s}$ trước đỉnh và $0.4\text{ s}$ sau đỉnh, tương đương $586$ mẫu tín hiệu), thu được $113{,}846$ nhịp giữ nguyên mã \texttt{subject\_id}. Nhãn $0$ gồm $37{,}153$ nhịp xoang bình thường không kèm nhãn phụ ($32.63\%$); nhãn $1$ gồm $76{,}693$ nhịp còn lại ($67.37\%$), trong đó có $13{,}780$ nhịp tiền kích thích \texttt{N-Prex}, $13{,}766$ nhịp máy tạo nhịp và $12{,}009$ nhịp blốc nhánh phải hoàn toàn. Trong $39$ bệnh nhân, $24$ người có đủ hai lớp, $14$ người chỉ có nhãn $1$ và $1$ người chỉ có nhãn $0$; năm bệnh nhân nhiều nhịp nhất chiếm $61.5\%$ tổng số nhịp. Cả $10$ bệnh nhân người lớn không có nhịp thuộc nhãn $0$ ($17{,}766$ nhịp), khiến riêng biến tuổi đã đạt AUROC $0.735$.
+
+Do đó, chúng tôi bỏ tuổi và giới tính, chọn $18$ đặc trưng dạng sóng bằng độ quan trọng Gini trong $30$ đặc trưng miền thời gian, khoảng RR, Hjorth và phổ Welch. Phép tách ngoài $27/6/6$ bệnh nhân ($84{,}780 / 19{,}918 / 9{,}148$ nhịp) chọn $18$ đặc trưng trên $27$ bệnh nhân huấn luyện, còn kiểm chứng chéo $5$ phần phân tầng theo bệnh nhân chia tỷ lệ $3/1/1$ ($\approx 60\%$ huấn luyện, $20\%$ thẩm định, $20\%$ kiểm tra) và chọn lại $18$ đặc trưng bên trong từng phần huấn luyện. Bảng~\ref{tab:ecg_supp} tổng hợp phân tích bổ sung theo từng bệnh nhân và khi loại nhịp \texttt{N-Prex}.
+
+\begin{table*}[h!tb]
+\centering
+\caption{Phân tích AUROC bổ sung trên Leipzig ECG (trung bình $\pm$ độ lệch chuẩn; trung vị trong từng bệnh nhân là $0.9788$ / $0.9763$ trên mọi nhịp và $0.9876$ / $0.9851$ sau khi bỏ \texttt{N-Prex}).}\label{tab:ecg_supp}
+\footnotesize
+\renewcommand{\theadfont}{\bfseries\scriptsize}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\thead[l]{Cách đánh giá} & \thead{Không DP} & \thead{DP-SGD} \\
+\midrule
+Trong từng bệnh nhân, mọi nhịp ($24$ người) & $0.9448 \pm 0.1392$ & $0.8877 \pm 0.2218$ \\
+Kiểm chứng chéo $5$ phần, bỏ \texttt{N-Prex} & $0.9775 \pm 0.0096$ & $0.9504 \pm 0.0368$ \\
+Trong từng bệnh nhân, bỏ \texttt{N-Prex} ($24$ người) & $0.9599 \pm 0.1246$ & $0.9485 \pm 0.1343$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+Mô hình DP phân loại sai $89.6\%$ nhịp \texttt{N-Prex}, so với $5.8\%$--$16.7\%$ ở các nhóm nhịp còn lại. Khi bỏ nhóm này và huấn luyện lại, chênh lệch giữa hai mô hình trong từng bệnh nhân giảm từ $0.057$ còn $0.011$. Trong phép đo theo từng bệnh nhân, phần lớn mức giảm do DP-SGD vì vậy gắn với nhóm nhịp này. Tuy nhiên, trong kiểm chứng chéo theo quần thể, chênh lệch lại tăng từ $0.008$ lên $0.027$ khi bỏ nhóm này, nên nhịp \texttt{N-Prex} không giải thích được toàn bộ ảnh hưởng của DP-SGD. Kết quả chưa loại trừ khả năng mô hình khai thác khác biệt giữa các bệnh nhân. Ngoài ra, $5$ bệnh nhân mang nhịp \texttt{N-Prex} nằm ở tập huấn luyện ($3$ người) và tập thẩm định ($2$ người), không có mặt trong $6$ bệnh nhân kiểm tra của phép tách ngoài $27/6/6$.
 
 \FloatBarrier
 \paragraph{Khảo sát cầu phương và giá trị nền công khai.}

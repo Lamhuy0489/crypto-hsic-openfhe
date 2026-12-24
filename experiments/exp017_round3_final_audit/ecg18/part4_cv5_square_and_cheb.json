@@ -1,0 +1,31 @@
+{
+  "fold_square_nondp_auroc": [
+    0.7608,
+    0.9405,
+    0.9272,
+    0.5928,
+    0.9691
+  ],
+  "square_nondp_mean": 0.8381,
+  "square_nondp_std": 0.1595,
+  "fold_dp_auroc_verify": [
+    0.9885,
+    0.823,
+    0.963,
+    0.6095,
+    0.9501
+  ],
+  "dp_auroc_verify_mean": 0.8668,
+  "dp_auroc_verify_std": 0.1574,
+  "fold_dp_cheb_agree_pct": [
+    99.37,
+    99.68,
+    98.96,
+    97.5,
+    98.75
+  ],
+  "dp_cheb_agree_mean_pct": 98.85,
+  "dp_cheb_agree_std_pct": 0.84,
+  "dp_cheb_rmse_mean": 0.0308,
+  "elapsed_s": 150.2
+}
