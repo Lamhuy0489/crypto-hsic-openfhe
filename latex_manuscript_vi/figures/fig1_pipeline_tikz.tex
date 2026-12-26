@@ -33,13 +33,13 @@
 
 % ==================== ROW 1: OFFLINE PREPARATION ==============================
 \node[qwhite=q1slate, text width=5.45cm, minimum height=1.35cm] (off1) at (0, 0) {%
-    \textbf{Differentially Private Training}\\
-    No-BN neural network, bounded acts
+    \textbf{DP-SGD Model Training}\\
+    No-BN SiLU MLP with $\mathcal{R}_{\text{bound}}$
 };
 
 \node[qwhite=q1slate, text width=5.45cm, minimum height=1.35cm, right=7mm of off1] (off2) {%
     \textbf{Plaintext Pre-Encoding}\\
-    Fused layer-1 weights \& mask $S$
+    Sobol-Antithetic mask $S$, fused $W_1$, $\bar{s}_k$
 };
 
 \begin{pgfonlayer}{background}
@@ -85,7 +85,7 @@
 
 \node[qbox=q1teal, text width=5.45cm, minimum height=1.30cm, below=13.5mm of srv3] (srv4) {%
     \textbf{(4) Encrypted HSIC Attribution}\\
-    Binary kernel \& Fourier quad. ($D{=}4$)
+    Rank-1 $\bar{s}_k$ \& sym.\ QFF ($D{=}4$, $4\log_2 m$ rots)
 };
 
 \node[qbox=q1teal, text width=11.65cm, minimum height=1.25cm, below=8.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
