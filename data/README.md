@@ -1,17 +1,17 @@
 # Datasets Setup Guide (`data/`)
 
-Raw dataset CSV files are **not committed** to this repository to comply with PhysioNet credentialed data use agreements (MIMIC-IV) and third-party dataset licensing terms. Follow the official sources below and place the four CSV files in this directory (`data/`).
+Raw dataset files are **not committed** to this repository in strict compliance with the PhysioNet Credentialed Health Data Use Agreement 1.5.0 (MIMIC-IV v2.2) and third-party dataset licensing terms. Follow the official sources and extraction scripts below to reproduce all four datasets locally inside `data/`.
 
-| Dataset | Expected Filename | Samples ($n$) | Features ($d$) | Positive Rate | Official Source |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **MIMIC-IV (ICU Mortality)** | `mimic_icu_mortality_cfe_12671.csv` | 12,671 | 40 | 41.95% | [PhysioNet MIMIC-IV](https://physionet.org/content/mimiciv/) (Johnson et al., *Scientific Data* 2023, DOI: `10.1038/s41597-022-01899-x`; PhysioNet: Goldberger et al., *Circulation* 2000; Pollard et al., *Nature Health* 2026) |
-| **Leipzig Heart Center ECG** | `extracted_ecg_features_optimized_20.csv` | 21,460 | 20 | 3.00% | [PhysioNet Leipzig Heart Center ECG-Database v1.0.0](https://physionet.org/content/leipzig-heart-center-ecg/) (Klehs et al., *PhysioNet* 2025, DOI: `10.13026/7a4j-vn37`, ODC-BY v1.0) |
-| **UCI Adult Census 48K** | `adult_census_openml_48k.csv` | 45,222 (clean) | 41 | 24.78% | [UCI ML Repository (ID 2)](https://archive.ics.uci.edu/dataset/2/adult) / OpenML `adult` (Becker & Kohavi, 1996, DOI: `10.24432/C5XW20`) |
-| **FICO HELOC** | `fico_heloc_xai_10k.csv` | 9,871 (clean) | 23 | 52.03% | [FICO Explainable ML Challenge](https://community.fico.com/s/explainable-machine-learning-challenge) (FICO / NeurIPS 2018) |
+| Dataset | Cohort / Samples | Features ($d$) | Positive Rate | Split Protocol | Official Source |
+| :--- | :---: | :---: | :---: | :--- | :--- |
+| **MIMIC-IV v2.2** (ICU Mortality) | 39,521 unique adult ICU patients (first stay, $\ge 24\text{ h}$) | 42 (from 39 raw clinical vars in first 24 h) | 9.68% | Patient-level stratified 70 / 15 / 15 | [PhysioNet MIMIC-IV v2.2](https://physionet.org/content/mimiciv/2.2/) (Johnson et al., *Scientific Data* 2023, DOI: `10.1038/s41597-022-01899-x`; PhysioNet: Goldberger et al., 2000; Pollard et al., *Nature Health* 2026) |
+| **Leipzig Heart Center ECG v1.0.0** | 113,846 beats from 39 patients (29 pediatric, 10 adult) | 18 waveform features (selected from 30; age/sex excluded) | 67.37% | Patient-disjoint 5-fold CV (accuracy) & 27/6/6 holdout (OpenFHE) | [PhysioNet Leipzig Heart Center ECG-Database v1.0.0](https://physionet.org/content/leipzig-heart-center-ecg/1.0.0/) (Klehs et al., *PhysioNet* 2025, DOI: `10.13026/7a4j-vn37`, ODC-BY v1.0) |
+| **UCI Adult Census** | 45,222 complete records | 41 (after one-hot) | 24.78% | Stratified 70 / 15 / 15 | [UCI ML Repository (ID 2)](https://archive.ics.uci.edu/dataset/2/adult) (Becker & Kohavi, 1996, DOI: `10.24432/C5XW20`) |
+| **FICO HELOC** | 9,871 valid credit applications | 23 | 52.03% | Stratified 70 / 15 / 15 | [FICO Explainable ML Challenge](https://community.fico.com/s/explainable-machine-learning-challenge) (FICO, 2018) |
 
-## Split-First Anti-Leakage Protocol
+## Extraction & Anti-Leakage Protocol
 
-All training and evaluation scripts (`experiments/exp005`, `exp007`, `exp010`, `exp011`) strictly enforce:
-1. **Stratified `70 / 15 / 15` train / validation / test split** *before* any statistics or scaling are computed.
-2. `QuantileTransformer` (Gaussian normal output, clipped to `[-4.5, 4.5]`) and `OneHotEncoder` are fit **exclusively on the training split**.
-3. Class imbalance (notably 3.00% positive rate in Leipzig ECG) is handled via BCE `pos_weight` rather than pre-split SMOTE.
+1. **MIMIC-IV v2.2 Cohort Extraction:** Download the credentialed MIMIC-IV v2.2 tables (`icustays`, `patients`, `admissions`, `labevents`, `chartevents`) from PhysioNet and run the cohort extraction script in `experiments/exp016_round2_clean_datasets/` to build the 39,521-patient first-24h cohort (physiological range filters documented in Appendix B, Table B1 of the manuscript).
+2. **Leipzig ECG v1.0.0 Feature Extraction:** Download the public ODC-BY WFDB records from PhysioNet and run the waveform extractor in `experiments/exp016_round2_clean_datasets/` and `experiments/exp017_round3_final_audit/` to extract the 30 time-domain, RR-interval, Hjorth, and Welch spectral features (`age` and `sex` excluded to prevent subject-identity shortcutting). Inside each training split/fold, the top-18 waveform features are selected strictly on training patients via patient-balanced ExtraTrees Gini importance.
+3. **Split-First Preprocessing:** All imputers, scalers (`QuantileTransformer` clipped to `[-4.5, 4.5]`), and encoders are fit exclusively on the training split. For the raw-CSV DP pipeline (Section 6.5, Table 13), public physiological/census bounds, public midpoint imputation, differentially private Gaussian mean/std estimation ($\varepsilon_{\text{pre}} = 0.20, \delta_{\text{pre}} = 10^{-6}$), and public zero baseline $x_{\text{base}} = \mathbf{0}$ are used.
+4. **Zero Private Data Needed for Verification:** To verify the entire mathematical, DP-SGD, pure-Sobol, and live 128-bit OpenFHE CKKS pipeline without downloading any third-party datasets, run `python scripts/reproduce_demo.py` (uses `sklearn.datasets.load_breast_cancer`).

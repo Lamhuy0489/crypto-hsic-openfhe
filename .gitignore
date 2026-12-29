@@ -9,6 +9,7 @@ data/*.parquet
 data/**/*.parquet
 data/*.tsv
 experiments/**/eval_bundle_dataset/*.npz
+experiments/**/openfhe_v3_eval_bundle/
 *.npz
 
 # 2. Third-Party Copyrighted Reference PDFs/XMLs (metadata & BibTeX ARE tracked)

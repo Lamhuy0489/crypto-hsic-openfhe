@@ -1,0 +1,1698 @@
+{
+  "sobol_properties_audit": {
+    "collisions": {
+      "18": {
+        "Sobol_m64": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m64": {
+          "min": 5,
+          "max": 5,
+          "mean": 5.0
+        },
+        "Sobol_m128": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m128": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        }
+      },
+      "23": {
+        "Sobol_m64": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0
+        },
+        "Sobol_Antithetic_m64": {
+          "min": 11,
+          "max": 11,
+          "mean": 11.0
+        },
+        "Sobol_m128": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m128": {
+          "min": 1,
+          "max": 1,
+          "mean": 1.0
+        },
+        "Sobol_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        }
+      },
+      "41": {
+        "Sobol_m64": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "Sobol_Antithetic_m64": {
+          "min": 39,
+          "max": 39,
+          "mean": 39.0
+        },
+        "Sobol_m128": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m128": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "Sobol_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        }
+      },
+      "42": {
+        "Sobol_m64": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "Sobol_Antithetic_m64": {
+          "min": 41,
+          "max": 41,
+          "mean": 41.0
+        },
+        "Sobol_m128": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m128": {
+          "min": 13,
+          "max": 13,
+          "mean": 13.0
+        },
+        "Sobol_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m256": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m512": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        },
+        "Sobol_Antithetic_m1024": {
+          "min": 0,
+          "max": 0,
+          "mean": 0.0
+        }
+      }
+    },
+    "scramble_bitflip_check": {
+      "18": {
+        "seed101_vs_seed202_exact_or_comp_cols": "18/18",
+        "seed101_vs_unscrambled_exact_or_comp_cols": "18/18"
+      },
+      "23": {
+        "seed101_vs_seed202_exact_or_comp_cols": "23/23",
+        "seed101_vs_unscrambled_exact_or_comp_cols": "23/23"
+      },
+      "41": {
+        "seed101_vs_seed202_exact_or_comp_cols": "41/41",
+        "seed101_vs_unscrambled_exact_or_comp_cols": "41/41"
+      },
+      "42": {
+        "seed101_vs_seed202_exact_or_comp_cols": "42/42",
+        "seed101_vs_unscrambled_exact_or_comp_cols": "42/42"
+      }
+    }
+  },
+  "m_ref": 32768,
+  "n_queries": 50,
+  "n_draws": 5,
+  "datasets": {
+    "MIMIC-IV": {
+      "hsic_by_m": {
+        "64": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.2639,
+            "stab_rho_ci95": [
+              0.2472,
+              0.2806
+            ],
+            "stab_tau": 0.1819,
+            "stab_top5_pct": 47.1,
+            "ref_rho": 0.4143,
+            "ref_top5_pct": 60.5
+          },
+          "Sobol": {
+            "stab_rho": 0.6834,
+            "stab_rho_ci95": [
+              0.6652,
+              0.703
+            ],
+            "stab_tau": 0.5211,
+            "stab_top5_pct": 67.8,
+            "ref_rho": 0.5262,
+            "ref_top5_pct": 57.5
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.4832,
+            "stab_rho_ci95": [
+              0.4485,
+              0.5135
+            ],
+            "stab_tau": 0.3622,
+            "stab_top5_pct": 46.8,
+            "ref_rho": 0.3068,
+            "ref_top5_pct": 37.4
+          }
+        },
+        "128": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.3995,
+            "stab_rho_ci95": [
+              0.3842,
+              0.4152
+            ],
+            "stab_tau": 0.2817,
+            "stab_top5_pct": 59.9,
+            "ref_rho": 0.5461,
+            "ref_top5_pct": 71.4
+          },
+          "Sobol": {
+            "stab_rho": 0.8346,
+            "stab_rho_ci95": [
+              0.8175,
+              0.8515
+            ],
+            "stab_tau": 0.6737,
+            "stab_top5_pct": 89.5,
+            "ref_rho": 0.8563,
+            "ref_top5_pct": 90.3
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.7536,
+            "stab_rho_ci95": [
+              0.7349,
+              0.7706
+            ],
+            "stab_tau": 0.5931,
+            "stab_top5_pct": 72.7,
+            "ref_rho": 0.5808,
+            "ref_top5_pct": 59.7
+          }
+        },
+        "256": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.5246,
+            "stab_rho_ci95": [
+              0.5059,
+              0.5441
+            ],
+            "stab_tau": 0.379,
+            "stab_top5_pct": 71.1,
+            "ref_rho": 0.6549,
+            "ref_top5_pct": 79.8
+          },
+          "Sobol": {
+            "stab_rho": 0.9163,
+            "stab_rho_ci95": [
+              0.906,
+              0.9263
+            ],
+            "stab_tau": 0.7826,
+            "stab_top5_pct": 93.1,
+            "ref_rho": 0.9292,
+            "ref_top5_pct": 92.6
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8717,
+            "stab_rho_ci95": [
+              0.8552,
+              0.8878
+            ],
+            "stab_tau": 0.723,
+            "stab_top5_pct": 91.5,
+            "ref_rho": 0.9058,
+            "ref_top5_pct": 92.6
+          }
+        },
+        "512": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.6461,
+            "stab_rho_ci95": [
+              0.6287,
+              0.6643
+            ],
+            "stab_tau": 0.4825,
+            "stab_top5_pct": 77.8,
+            "ref_rho": 0.7633,
+            "ref_top5_pct": 84.6
+          },
+          "Sobol": {
+            "stab_rho": 0.9553,
+            "stab_rho_ci95": [
+              0.9494,
+              0.9613
+            ],
+            "stab_tau": 0.8512,
+            "stab_top5_pct": 95.0,
+            "ref_rho": 0.9602,
+            "ref_top5_pct": 94.4
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9289,
+            "stab_rho_ci95": [
+              0.9191,
+              0.939
+            ],
+            "stab_tau": 0.8051,
+            "stab_top5_pct": 94.2,
+            "ref_rho": 0.9463,
+            "ref_top5_pct": 93.5
+          }
+        },
+        "1024": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.762,
+            "stab_rho_ci95": [
+              0.7495,
+              0.7746
+            ],
+            "stab_tau": 0.5907,
+            "stab_top5_pct": 84.2,
+            "ref_rho": 0.8458,
+            "ref_top5_pct": 88.7
+          },
+          "Sobol": {
+            "stab_rho": 0.9759,
+            "stab_rho_ci95": [
+              0.9726,
+              0.9792
+            ],
+            "stab_tau": 0.8988,
+            "stab_top5_pct": 95.9,
+            "ref_rho": 0.9751,
+            "ref_top5_pct": 95.0
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9596,
+            "stab_rho_ci95": [
+              0.9538,
+              0.9655
+            ],
+            "stab_tau": 0.8616,
+            "stab_top5_pct": 95.4,
+            "ref_rho": 0.966,
+            "ref_top5_pct": 95.0
+          }
+        }
+      },
+      "fair_m512_all_explainers": {
+        "Random_Bernoulli": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.6461,
+            "stab_rho_ci95": [
+              0.6287,
+              0.6643
+            ],
+            "stab_tau": 0.4825,
+            "stab_top5_pct": 77.8,
+            "ref_rho": 0.7633,
+            "ref_top5_pct": 84.6
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8692,
+            "stab_rho_ci95": [
+              0.8549,
+              0.8824
+            ],
+            "stab_tau": 0.7155,
+            "stab_top5_pct": 90.4,
+            "ref_rho": 0.9185,
+            "ref_top5_pct": 92.3
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.6872,
+            "stab_rho_ci95": [
+              0.6451,
+              0.7259
+            ],
+            "stab_tau": 0.5248,
+            "stab_top5_pct": 79.2,
+            "ref_rho": 0.7832,
+            "ref_top5_pct": 83.8
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.8122,
+            "stab_rho_ci95": [
+              0.7801,
+              0.8398
+            ],
+            "stab_tau": 0.6519,
+            "stab_top5_pct": 86.7,
+            "ref_rho": 0.8714,
+            "ref_top5_pct": 89.2
+          }
+        },
+        "Sobol": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.9553,
+            "stab_rho_ci95": [
+              0.9494,
+              0.9613
+            ],
+            "stab_tau": 0.8512,
+            "stab_top5_pct": 95.0,
+            "ref_rho": 0.9602,
+            "ref_top5_pct": 94.4
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.953,
+            "stab_rho_ci95": [
+              0.9451,
+              0.9608
+            ],
+            "stab_tau": 0.8503,
+            "stab_top5_pct": 95.0,
+            "ref_rho": 0.9675,
+            "ref_top5_pct": 95.8
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.9238,
+            "stab_rho_ci95": [
+              0.91,
+              0.9373
+            ],
+            "stab_tau": 0.801,
+            "stab_top5_pct": 94.4,
+            "ref_rho": 0.9396,
+            "ref_top5_pct": 93.8
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9584,
+            "stab_rho_ci95": [
+              0.9517,
+              0.965
+            ],
+            "stab_tau": 0.8607,
+            "stab_top5_pct": 94.9,
+            "ref_rho": 0.9561,
+            "ref_top5_pct": 94.2
+          }
+        },
+        "Sobol_Antithetic": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.9289,
+            "stab_rho_ci95": [
+              0.9191,
+              0.939
+            ],
+            "stab_tau": 0.8051,
+            "stab_top5_pct": 94.2,
+            "ref_rho": 0.9463,
+            "ref_top5_pct": 93.5
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9214,
+            "stab_rho_ci95": [
+              0.9106,
+              0.9334
+            ],
+            "stab_tau": 0.7944,
+            "stab_top5_pct": 93.2,
+            "ref_rho": 0.9487,
+            "ref_top5_pct": 94.2
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.907,
+            "stab_rho_ci95": [
+              0.8908,
+              0.9226
+            ],
+            "stab_tau": 0.7736,
+            "stab_top5_pct": 92.9,
+            "ref_rho": 0.9287,
+            "ref_top5_pct": 92.8
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.932,
+            "stab_rho_ci95": [
+              0.9217,
+              0.9424
+            ],
+            "stab_tau": 0.812,
+            "stab_top5_pct": 93.5,
+            "ref_rho": 0.9412,
+            "ref_top5_pct": 93.6
+          }
+        },
+        "KernelSHAP_Paired": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.5881,
+            "stab_rho_ci95": [
+              0.5587,
+              0.617
+            ],
+            "stab_tau": 0.4355,
+            "stab_top5_pct": 63.7,
+            "ref_rho": 0.2184,
+            "ref_top5_pct": 58.6
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8817,
+            "stab_rho_ci95": [
+              0.8649,
+              0.8987
+            ],
+            "stab_tau": 0.7338,
+            "stab_top5_pct": 88.0,
+            "ref_rho": 0.8978,
+            "ref_top5_pct": 88.3
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.9216,
+            "stab_rho_ci95": [
+              0.9082,
+              0.9345
+            ],
+            "stab_tau": 0.7936,
+            "stab_top5_pct": 91.0,
+            "ref_rho": 0.9522,
+            "ref_top5_pct": 92.6
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9216,
+            "stab_rho_ci95": [
+              0.9082,
+              0.9345
+            ],
+            "stab_tau": 0.7936,
+            "stab_top5_pct": 91.0,
+            "ref_rho": 0.9522,
+            "ref_top5_pct": 92.6
+          }
+        }
+      }
+    },
+    "Leipzig ECG": {
+      "hsic_by_m": {
+        "64": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.3927,
+            "stab_rho_ci95": [
+              0.3662,
+              0.422
+            ],
+            "stab_tau": 0.2875,
+            "stab_top5_pct": 57.8,
+            "ref_rho": 0.5025,
+            "ref_top5_pct": 65.9
+          },
+          "Sobol": {
+            "stab_rho": 0.7786,
+            "stab_rho_ci95": [
+              0.7589,
+              0.7974
+            ],
+            "stab_tau": 0.6296,
+            "stab_top5_pct": 85.0,
+            "ref_rho": 0.7652,
+            "ref_top5_pct": 82.3
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.6765,
+            "stab_rho_ci95": [
+              0.6438,
+              0.7072
+            ],
+            "stab_tau": 0.5418,
+            "stab_top5_pct": 75.0,
+            "ref_rho": 0.5571,
+            "ref_top5_pct": 69.8
+          }
+        },
+        "128": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.506,
+            "stab_rho_ci95": [
+              0.47,
+              0.5394
+            ],
+            "stab_tau": 0.3769,
+            "stab_top5_pct": 68.4,
+            "ref_rho": 0.6258,
+            "ref_top5_pct": 75.8
+          },
+          "Sobol": {
+            "stab_rho": 0.88,
+            "stab_rho_ci95": [
+              0.8659,
+              0.8938
+            ],
+            "stab_tau": 0.7522,
+            "stab_top5_pct": 89.6,
+            "ref_rho": 0.8607,
+            "ref_top5_pct": 89.1
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8155,
+            "stab_rho_ci95": [
+              0.8001,
+              0.8315
+            ],
+            "stab_tau": 0.675,
+            "stab_top5_pct": 88.4,
+            "ref_rho": 0.8049,
+            "ref_top5_pct": 84.6
+          }
+        },
+        "256": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.6082,
+            "stab_rho_ci95": [
+              0.5805,
+              0.6363
+            ],
+            "stab_tau": 0.4615,
+            "stab_top5_pct": 77.4,
+            "ref_rho": 0.7174,
+            "ref_top5_pct": 81.7
+          },
+          "Sobol": {
+            "stab_rho": 0.9389,
+            "stab_rho_ci95": [
+              0.9294,
+              0.9489
+            ],
+            "stab_tau": 0.8407,
+            "stab_top5_pct": 91.8,
+            "ref_rho": 0.9297,
+            "ref_top5_pct": 92.6
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8973,
+            "stab_rho_ci95": [
+              0.8848,
+              0.9111
+            ],
+            "stab_tau": 0.7803,
+            "stab_top5_pct": 90.5,
+            "ref_rho": 0.8789,
+            "ref_top5_pct": 90.6
+          }
+        },
+        "512": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.7129,
+            "stab_rho_ci95": [
+              0.6848,
+              0.7426
+            ],
+            "stab_tau": 0.5615,
+            "stab_top5_pct": 82.4,
+            "ref_rho": 0.805,
+            "ref_top5_pct": 85.7
+          },
+          "Sobol": {
+            "stab_rho": 0.963,
+            "stab_rho_ci95": [
+              0.9569,
+              0.969
+            ],
+            "stab_tau": 0.8897,
+            "stab_top5_pct": 94.4,
+            "ref_rho": 0.9523,
+            "ref_top5_pct": 94.5
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9502,
+            "stab_rho_ci95": [
+              0.9409,
+              0.9593
+            ],
+            "stab_tau": 0.8645,
+            "stab_top5_pct": 92.6,
+            "ref_rho": 0.9407,
+            "ref_top5_pct": 93.4
+          }
+        },
+        "1024": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.7681,
+            "stab_rho_ci95": [
+              0.7358,
+              0.7961
+            ],
+            "stab_tau": 0.6256,
+            "stab_top5_pct": 85.9,
+            "ref_rho": 0.8385,
+            "ref_top5_pct": 88.2
+          },
+          "Sobol": {
+            "stab_rho": 0.9766,
+            "stab_rho_ci95": [
+              0.9725,
+              0.9807
+            ],
+            "stab_tau": 0.923,
+            "stab_top5_pct": 96.8,
+            "ref_rho": 0.9742,
+            "ref_top5_pct": 97.0
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9679,
+            "stab_rho_ci95": [
+              0.9618,
+              0.9734
+            ],
+            "stab_tau": 0.9035,
+            "stab_top5_pct": 95.4,
+            "ref_rho": 0.9555,
+            "ref_top5_pct": 94.9
+          }
+        }
+      },
+      "fair_m512_all_explainers": {
+        "Random_Bernoulli": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.7129,
+            "stab_rho_ci95": [
+              0.6848,
+              0.7426
+            ],
+            "stab_tau": 0.5615,
+            "stab_top5_pct": 82.4,
+            "ref_rho": 0.805,
+            "ref_top5_pct": 85.7
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8615,
+            "stab_rho_ci95": [
+              0.835,
+              0.8876
+            ],
+            "stab_tau": 0.7336,
+            "stab_top5_pct": 89.6,
+            "ref_rho": 0.9089,
+            "ref_top5_pct": 91.8
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.6758,
+            "stab_rho_ci95": [
+              0.6306,
+              0.7143
+            ],
+            "stab_tau": 0.5338,
+            "stab_top5_pct": 81.4,
+            "ref_rho": 0.7785,
+            "ref_top5_pct": 86.3
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.8235,
+            "stab_rho_ci95": [
+              0.7907,
+              0.8531
+            ],
+            "stab_tau": 0.6884,
+            "stab_top5_pct": 88.3,
+            "ref_rho": 0.8679,
+            "ref_top5_pct": 89.4
+          }
+        },
+        "Sobol": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.963,
+            "stab_rho_ci95": [
+              0.9569,
+              0.969
+            ],
+            "stab_tau": 0.8897,
+            "stab_top5_pct": 94.4,
+            "ref_rho": 0.9523,
+            "ref_top5_pct": 94.5
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9595,
+            "stab_rho_ci95": [
+              0.9485,
+              0.9691
+            ],
+            "stab_tau": 0.8941,
+            "stab_top5_pct": 94.9,
+            "ref_rho": 0.9612,
+            "ref_top5_pct": 94.4
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.8905,
+            "stab_rho_ci95": [
+              0.8669,
+              0.9092
+            ],
+            "stab_tau": 0.7753,
+            "stab_top5_pct": 90.5,
+            "ref_rho": 0.9154,
+            "ref_top5_pct": 92.4
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9703,
+            "stab_rho_ci95": [
+              0.9635,
+              0.9768
+            ],
+            "stab_tau": 0.913,
+            "stab_top5_pct": 95.6,
+            "ref_rho": 0.9473,
+            "ref_top5_pct": 93.1
+          }
+        },
+        "Sobol_Antithetic": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.9502,
+            "stab_rho_ci95": [
+              0.9409,
+              0.9593
+            ],
+            "stab_tau": 0.8645,
+            "stab_top5_pct": 92.6,
+            "ref_rho": 0.9407,
+            "ref_top5_pct": 93.4
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9426,
+            "stab_rho_ci95": [
+              0.93,
+              0.9538
+            ],
+            "stab_tau": 0.8597,
+            "stab_top5_pct": 93.2,
+            "ref_rho": 0.9497,
+            "ref_top5_pct": 93.8
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.8774,
+            "stab_rho_ci95": [
+              0.8526,
+              0.8967
+            ],
+            "stab_tau": 0.7561,
+            "stab_top5_pct": 88.6,
+            "ref_rho": 0.911,
+            "ref_top5_pct": 91.4
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9564,
+            "stab_rho_ci95": [
+              0.9479,
+              0.9646
+            ],
+            "stab_tau": 0.8801,
+            "stab_top5_pct": 94.1,
+            "ref_rho": 0.9421,
+            "ref_top5_pct": 92.9
+          }
+        },
+        "KernelSHAP_Paired": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.6257,
+            "stab_rho_ci95": [
+              0.5982,
+              0.6553
+            ],
+            "stab_tau": 0.4833,
+            "stab_top5_pct": 70.1,
+            "ref_rho": 0.3331,
+            "ref_top5_pct": 62.9
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8852,
+            "stab_rho_ci95": [
+              0.8687,
+              0.9022
+            ],
+            "stab_tau": 0.7636,
+            "stab_top5_pct": 90.1,
+            "ref_rho": 0.9001,
+            "ref_top5_pct": 91.4
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.9323,
+            "stab_rho_ci95": [
+              0.9207,
+              0.9429
+            ],
+            "stab_tau": 0.832,
+            "stab_top5_pct": 92.1,
+            "ref_rho": 0.9576,
+            "ref_top5_pct": 95.1
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9323,
+            "stab_rho_ci95": [
+              0.9207,
+              0.9429
+            ],
+            "stab_tau": 0.832,
+            "stab_top5_pct": 92.1,
+            "ref_rho": 0.9576,
+            "ref_top5_pct": 95.1
+          }
+        }
+      }
+    },
+    "UCI Adult": {
+      "hsic_by_m": {
+        "64": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.2397,
+            "stab_rho_ci95": [
+              0.2218,
+              0.2581
+            ],
+            "stab_tau": 0.1666,
+            "stab_top5_pct": 54.2,
+            "ref_rho": 0.2867,
+            "ref_top5_pct": 61.4
+          },
+          "Sobol": {
+            "stab_rho": 0.5721,
+            "stab_rho_ci95": [
+              0.5457,
+              0.5981
+            ],
+            "stab_tau": 0.4327,
+            "stab_top5_pct": 82.0,
+            "ref_rho": 0.3465,
+            "ref_top5_pct": 59.6
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.6391,
+            "stab_rho_ci95": [
+              0.6068,
+              0.6695
+            ],
+            "stab_tau": 0.4888,
+            "stab_top5_pct": 69.1,
+            "ref_rho": 0.2281,
+            "ref_top5_pct": 35.4
+          }
+        },
+        "128": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.2732,
+            "stab_rho_ci95": [
+              0.256,
+              0.2907
+            ],
+            "stab_tau": 0.1911,
+            "stab_top5_pct": 64.3,
+            "ref_rho": 0.3672,
+            "ref_top5_pct": 71.2
+          },
+          "Sobol": {
+            "stab_rho": 0.6611,
+            "stab_rho_ci95": [
+              0.6357,
+              0.6881
+            ],
+            "stab_tau": 0.506,
+            "stab_top5_pct": 88.4,
+            "ref_rho": 0.5708,
+            "ref_top5_pct": 88.0
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.6357,
+            "stab_rho_ci95": [
+              0.609,
+              0.6611
+            ],
+            "stab_tau": 0.4891,
+            "stab_top5_pct": 84.4,
+            "ref_rho": 0.3897,
+            "ref_top5_pct": 59.2
+          }
+        },
+        "256": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.3653,
+            "stab_rho_ci95": [
+              0.3444,
+              0.3863
+            ],
+            "stab_tau": 0.2612,
+            "stab_top5_pct": 73.7,
+            "ref_rho": 0.4638,
+            "ref_top5_pct": 79.4
+          },
+          "Sobol": {
+            "stab_rho": 0.7995,
+            "stab_rho_ci95": [
+              0.7796,
+              0.8185
+            ],
+            "stab_tau": 0.6428,
+            "stab_top5_pct": 93.1,
+            "ref_rho": 0.6922,
+            "ref_top5_pct": 92.7
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.7226,
+            "stab_rho_ci95": [
+              0.7006,
+              0.7468
+            ],
+            "stab_tau": 0.5646,
+            "stab_top5_pct": 90.7,
+            "ref_rho": 0.6068,
+            "ref_top5_pct": 89.8
+          }
+        },
+        "512": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.4521,
+            "stab_rho_ci95": [
+              0.4271,
+              0.4748
+            ],
+            "stab_tau": 0.3273,
+            "stab_top5_pct": 80.2,
+            "ref_rho": 0.5574,
+            "ref_top5_pct": 85.4
+          },
+          "Sobol": {
+            "stab_rho": 0.8644,
+            "stab_rho_ci95": [
+              0.8493,
+              0.8787
+            ],
+            "stab_tau": 0.7247,
+            "stab_top5_pct": 97.3,
+            "ref_rho": 0.776,
+            "ref_top5_pct": 97.1
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8273,
+            "stab_rho_ci95": [
+              0.811,
+              0.8427
+            ],
+            "stab_tau": 0.6746,
+            "stab_top5_pct": 95.8,
+            "ref_rho": 0.714,
+            "ref_top5_pct": 94.8
+          }
+        },
+        "1024": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.5545,
+            "stab_rho_ci95": [
+              0.5262,
+              0.5785
+            ],
+            "stab_tau": 0.4123,
+            "stab_top5_pct": 85.2,
+            "ref_rho": 0.6396,
+            "ref_top5_pct": 88.9
+          },
+          "Sobol": {
+            "stab_rho": 0.9096,
+            "stab_rho_ci95": [
+              0.8954,
+              0.9225
+            ],
+            "stab_tau": 0.7913,
+            "stab_top5_pct": 98.2,
+            "ref_rho": 0.8357,
+            "ref_top5_pct": 97.5
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8731,
+            "stab_rho_ci95": [
+              0.8558,
+              0.8881
+            ],
+            "stab_tau": 0.7385,
+            "stab_top5_pct": 98.2,
+            "ref_rho": 0.7936,
+            "ref_top5_pct": 97.5
+          }
+        }
+      },
+      "fair_m512_all_explainers": {
+        "Random_Bernoulli": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.4521,
+            "stab_rho_ci95": [
+              0.4271,
+              0.4748
+            ],
+            "stab_tau": 0.3273,
+            "stab_top5_pct": 80.2,
+            "ref_rho": 0.5574,
+            "ref_top5_pct": 85.4
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.6034,
+            "stab_rho_ci95": [
+              0.5706,
+              0.6333
+            ],
+            "stab_tau": 0.4537,
+            "stab_top5_pct": 88.6,
+            "ref_rho": 0.6865,
+            "ref_top5_pct": 91.7
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.3783,
+            "stab_rho_ci95": [
+              0.3407,
+              0.4122
+            ],
+            "stab_tau": 0.2712,
+            "stab_top5_pct": 69.1,
+            "ref_rho": 0.4887,
+            "ref_top5_pct": 76.3
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.5072,
+            "stab_rho_ci95": [
+              0.4668,
+              0.5418
+            ],
+            "stab_tau": 0.3738,
+            "stab_top5_pct": 82.6,
+            "ref_rho": 0.5907,
+            "ref_top5_pct": 86.6
+          }
+        },
+        "Sobol": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.8644,
+            "stab_rho_ci95": [
+              0.8493,
+              0.8787
+            ],
+            "stab_tau": 0.7247,
+            "stab_top5_pct": 97.3,
+            "ref_rho": 0.776,
+            "ref_top5_pct": 97.1
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8476,
+            "stab_rho_ci95": [
+              0.8276,
+              0.8644
+            ],
+            "stab_tau": 0.7092,
+            "stab_top5_pct": 97.4,
+            "ref_rho": 0.8067,
+            "ref_top5_pct": 97.8
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.6481,
+            "stab_rho_ci95": [
+              0.6143,
+              0.6814
+            ],
+            "stab_tau": 0.4961,
+            "stab_top5_pct": 89.8,
+            "ref_rho": 0.6716,
+            "ref_top5_pct": 92.6
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.8494,
+            "stab_rho_ci95": [
+              0.8273,
+              0.869
+            ],
+            "stab_tau": 0.7154,
+            "stab_top5_pct": 98.1,
+            "ref_rho": 0.7622,
+            "ref_top5_pct": 95.9
+          }
+        },
+        "Sobol_Antithetic": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.8273,
+            "stab_rho_ci95": [
+              0.811,
+              0.8427
+            ],
+            "stab_tau": 0.6746,
+            "stab_top5_pct": 95.8,
+            "ref_rho": 0.714,
+            "ref_top5_pct": 94.8
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.7995,
+            "stab_rho_ci95": [
+              0.7834,
+              0.8145
+            ],
+            "stab_tau": 0.647,
+            "stab_top5_pct": 94.2,
+            "ref_rho": 0.7346,
+            "ref_top5_pct": 94.6
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.6659,
+            "stab_rho_ci95": [
+              0.6347,
+              0.6953
+            ],
+            "stab_tau": 0.5122,
+            "stab_top5_pct": 89.7,
+            "ref_rho": 0.6636,
+            "ref_top5_pct": 90.8
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.7883,
+            "stab_rho_ci95": [
+              0.763,
+              0.8097
+            ],
+            "stab_tau": 0.6394,
+            "stab_top5_pct": 94.5,
+            "ref_rho": 0.716,
+            "ref_top5_pct": 92.8
+          }
+        },
+        "KernelSHAP_Paired": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.3884,
+            "stab_rho_ci95": [
+              0.3568,
+              0.42
+            ],
+            "stab_tau": 0.28,
+            "stab_top5_pct": 61.6,
+            "ref_rho": 0.2362,
+            "ref_top5_pct": 63.9
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.5656,
+            "stab_rho_ci95": [
+              0.523,
+              0.6048
+            ],
+            "stab_tau": 0.4237,
+            "stab_top5_pct": 86.6,
+            "ref_rho": 0.6409,
+            "ref_top5_pct": 89.9
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.5711,
+            "stab_rho_ci95": [
+              0.5305,
+              0.6152
+            ],
+            "stab_tau": 0.4314,
+            "stab_top5_pct": 85.8,
+            "ref_rho": 0.659,
+            "ref_top5_pct": 90.1
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.5711,
+            "stab_rho_ci95": [
+              0.5305,
+              0.6152
+            ],
+            "stab_tau": 0.4314,
+            "stab_top5_pct": 85.8,
+            "ref_rho": 0.659,
+            "ref_top5_pct": 90.1
+          }
+        }
+      }
+    },
+    "FICO HELOC": {
+      "hsic_by_m": {
+        "64": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.4174,
+            "stab_rho_ci95": [
+              0.3986,
+              0.4378
+            ],
+            "stab_tau": 0.2999,
+            "stab_top5_pct": 61.0,
+            "ref_rho": 0.5165,
+            "ref_top5_pct": 69.1
+          },
+          "Sobol": {
+            "stab_rho": 0.7351,
+            "stab_rho_ci95": [
+              0.7126,
+              0.7576
+            ],
+            "stab_tau": 0.5771,
+            "stab_top5_pct": 82.8,
+            "ref_rho": 0.7355,
+            "ref_top5_pct": 83.3
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.6418,
+            "stab_rho_ci95": [
+              0.6083,
+              0.6744
+            ],
+            "stab_tau": 0.5025,
+            "stab_top5_pct": 72.0,
+            "ref_rho": 0.3736,
+            "ref_top5_pct": 56.0
+          }
+        },
+        "128": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.5009,
+            "stab_rho_ci95": [
+              0.4771,
+              0.5243
+            ],
+            "stab_tau": 0.3691,
+            "stab_top5_pct": 67.0,
+            "ref_rho": 0.6141,
+            "ref_top5_pct": 73.8
+          },
+          "Sobol": {
+            "stab_rho": 0.8571,
+            "stab_rho_ci95": [
+              0.842,
+              0.8713
+            ],
+            "stab_tau": 0.7134,
+            "stab_top5_pct": 89.0,
+            "ref_rho": 0.8446,
+            "ref_top5_pct": 88.2
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.781,
+            "stab_rho_ci95": [
+              0.7571,
+              0.8044
+            ],
+            "stab_tau": 0.6288,
+            "stab_top5_pct": 85.2,
+            "ref_rho": 0.7954,
+            "ref_top5_pct": 85.8
+          }
+        },
+        "256": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.608,
+            "stab_rho_ci95": [
+              0.5847,
+              0.632
+            ],
+            "stab_tau": 0.4596,
+            "stab_top5_pct": 75.8,
+            "ref_rho": 0.7201,
+            "ref_top5_pct": 81.1
+          },
+          "Sobol": {
+            "stab_rho": 0.9226,
+            "stab_rho_ci95": [
+              0.9121,
+              0.933
+            ],
+            "stab_tau": 0.8074,
+            "stab_top5_pct": 93.1,
+            "ref_rho": 0.9111,
+            "ref_top5_pct": 91.9
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.8764,
+            "stab_rho_ci95": [
+              0.8605,
+              0.8911
+            ],
+            "stab_tau": 0.7408,
+            "stab_top5_pct": 89.8,
+            "ref_rho": 0.8691,
+            "ref_top5_pct": 89.6
+          }
+        },
+        "512": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.722,
+            "stab_rho_ci95": [
+              0.7008,
+              0.7444
+            ],
+            "stab_tau": 0.5655,
+            "stab_top5_pct": 82.4,
+            "ref_rho": 0.8007,
+            "ref_top5_pct": 86.6
+          },
+          "Sobol": {
+            "stab_rho": 0.9552,
+            "stab_rho_ci95": [
+              0.9487,
+              0.962
+            ],
+            "stab_tau": 0.868,
+            "stab_top5_pct": 94.4,
+            "ref_rho": 0.9465,
+            "ref_top5_pct": 93.4
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9311,
+            "stab_rho_ci95": [
+              0.9207,
+              0.9405
+            ],
+            "stab_tau": 0.821,
+            "stab_top5_pct": 93.7,
+            "ref_rho": 0.9212,
+            "ref_top5_pct": 92.4
+          }
+        },
+        "1024": {
+          "Random_Bernoulli": {
+            "stab_rho": 0.8086,
+            "stab_rho_ci95": [
+              0.7879,
+              0.8278
+            ],
+            "stab_tau": 0.6559,
+            "stab_top5_pct": 85.9,
+            "ref_rho": 0.8686,
+            "ref_top5_pct": 90.2
+          },
+          "Sobol": {
+            "stab_rho": 0.9753,
+            "stab_rho_ci95": [
+              0.9711,
+              0.9794
+            ],
+            "stab_tau": 0.9128,
+            "stab_top5_pct": 96.3,
+            "ref_rho": 0.9688,
+            "ref_top5_pct": 95.8
+          },
+          "Sobol_Antithetic": {
+            "stab_rho": 0.9594,
+            "stab_rho_ci95": [
+              0.9529,
+              0.9659
+            ],
+            "stab_tau": 0.877,
+            "stab_top5_pct": 94.7,
+            "ref_rho": 0.9507,
+            "ref_top5_pct": 93.9
+          }
+        }
+      },
+      "fair_m512_all_explainers": {
+        "Random_Bernoulli": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.722,
+            "stab_rho_ci95": [
+              0.7008,
+              0.7444
+            ],
+            "stab_tau": 0.5655,
+            "stab_top5_pct": 82.4,
+            "ref_rho": 0.8007,
+            "ref_top5_pct": 86.6
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.8735,
+            "stab_rho_ci95": [
+              0.8485,
+              0.8969
+            ],
+            "stab_tau": 0.7425,
+            "stab_top5_pct": 90.0,
+            "ref_rho": 0.9141,
+            "ref_top5_pct": 93.0
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.6495,
+            "stab_rho_ci95": [
+              0.5881,
+              0.7133
+            ],
+            "stab_tau": 0.5133,
+            "stab_top5_pct": 75.6,
+            "ref_rho": 0.7481,
+            "ref_top5_pct": 80.6
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.7783,
+            "stab_rho_ci95": [
+              0.72,
+              0.8341
+            ],
+            "stab_tau": 0.6489,
+            "stab_top5_pct": 84.6,
+            "ref_rho": 0.8327,
+            "ref_top5_pct": 86.6
+          }
+        },
+        "Sobol": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.9552,
+            "stab_rho_ci95": [
+              0.9487,
+              0.962
+            ],
+            "stab_tau": 0.868,
+            "stab_top5_pct": 94.4,
+            "ref_rho": 0.9465,
+            "ref_top5_pct": 93.4
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9597,
+            "stab_rho_ci95": [
+              0.9513,
+              0.9678
+            ],
+            "stab_tau": 0.8842,
+            "stab_top5_pct": 95.8,
+            "ref_rho": 0.9651,
+            "ref_top5_pct": 96.3
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.8891,
+            "stab_rho_ci95": [
+              0.8576,
+              0.916
+            ],
+            "stab_tau": 0.7718,
+            "stab_top5_pct": 90.8,
+            "ref_rho": 0.9085,
+            "ref_top5_pct": 91.3
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9593,
+            "stab_rho_ci95": [
+              0.9501,
+              0.9681
+            ],
+            "stab_tau": 0.8859,
+            "stab_top5_pct": 96.1,
+            "ref_rho": 0.9324,
+            "ref_top5_pct": 92.8
+          }
+        },
+        "Sobol_Antithetic": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.9311,
+            "stab_rho_ci95": [
+              0.9207,
+              0.9405
+            ],
+            "stab_tau": 0.821,
+            "stab_top5_pct": 93.7,
+            "ref_rho": 0.9212,
+            "ref_top5_pct": 92.4
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9345,
+            "stab_rho_ci95": [
+              0.9215,
+              0.9469
+            ],
+            "stab_tau": 0.8353,
+            "stab_top5_pct": 94.5,
+            "ref_rho": 0.9477,
+            "ref_top5_pct": 95.3
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.8676,
+            "stab_rho_ci95": [
+              0.83,
+              0.8992
+            ],
+            "stab_tau": 0.7431,
+            "stab_top5_pct": 89.2,
+            "ref_rho": 0.8911,
+            "ref_top5_pct": 89.9
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9391,
+            "stab_rho_ci95": [
+              0.9264,
+              0.9509
+            ],
+            "stab_tau": 0.8452,
+            "stab_top5_pct": 95.2,
+            "ref_rho": 0.9201,
+            "ref_top5_pct": 92.1
+          }
+        },
+        "KernelSHAP_Paired": {
+          "Crypto_HSIC": {
+            "stab_rho": 0.6877,
+            "stab_rho_ci95": [
+              0.6633,
+              0.7128
+            ],
+            "stab_tau": 0.5359,
+            "stab_top5_pct": 78.5,
+            "ref_rho": 0.3328,
+            "ref_top5_pct": 68.2
+          },
+          "Binary_Mask_LIME": {
+            "stab_rho": 0.9171,
+            "stab_rho_ci95": [
+              0.905,
+              0.9288
+            ],
+            "stab_tau": 0.7964,
+            "stab_top5_pct": 93.2,
+            "ref_rho": 0.9251,
+            "ref_top5_pct": 90.6
+          },
+          "KernelSHAP_ShapleyW": {
+            "stab_rho": 0.9285,
+            "stab_rho_ci95": [
+              0.9061,
+              0.9474
+            ],
+            "stab_tau": 0.8249,
+            "stab_top5_pct": 92.6,
+            "ref_rho": 0.9519,
+            "ref_top5_pct": 94.9
+          },
+          "KernelSHAP_OLS": {
+            "stab_rho": 0.9285,
+            "stab_rho_ci95": [
+              0.9061,
+              0.9474
+            ],
+            "stab_tau": 0.8249,
+            "stab_top5_pct": 92.6,
+            "ref_rho": 0.9519,
+            "ref_top5_pct": 94.9
+          }
+        }
+      }
+    }
+  },
+  "elapsed_s": 184.9
+}

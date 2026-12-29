@@ -1,0 +1,631 @@
+{
+  "a2_proposition1_stats": {
+    "MIMIC-IV": {
+      "theo_quad_bound_mean": 1.995e-05,
+      "E_quad_emp_mean": 2.212e-08,
+      "E_act_emp_mean": 8.158e-05,
+      "E_trig_emp_mean": 2.149e-11,
+      "total_pairs": 17220,
+      "certified_pairs": 1514,
+      "certified_pct": 8.8,
+      "uncertified_pairs": 15706,
+      "uncertified_preserved_pct": 95.1,
+      "rank5_vs_rank6_certified": "0/20 (0%)",
+      "rank5_vs_rank6_preserved": "16/20 (80%)"
+    },
+    "Leipzig ECG": {
+      "theo_quad_bound_mean": 0.07128,
+      "E_quad_emp_mean": 0.004126,
+      "E_act_emp_mean": 0.005035,
+      "E_trig_emp_mean": 1.949e-10,
+      "total_pairs": 3060,
+      "certified_pairs": 806,
+      "certified_pct": 26.3,
+      "uncertified_pairs": 2254,
+      "uncertified_preserved_pct": 95.3,
+      "rank5_vs_rank6_certified": "0/20 (0%)",
+      "rank5_vs_rank6_preserved": "17/20 (85%)"
+    },
+    "UCI Adult": {
+      "theo_quad_bound_mean": 0.02274,
+      "E_quad_emp_mean": 0.001519,
+      "E_act_emp_mean": 0.0003378,
+      "E_trig_emp_mean": 9.312e-11,
+      "total_pairs": 16400,
+      "certified_pairs": 2295,
+      "certified_pct": 14.0,
+      "uncertified_pairs": 14105,
+      "uncertified_preserved_pct": 97.0,
+      "rank5_vs_rank6_certified": "2/20 (10%)",
+      "rank5_vs_rank6_preserved": "19/20 (95%)"
+    },
+    "FICO HELOC": {
+      "theo_quad_bound_mean": 0.05315,
+      "E_quad_emp_mean": 0.0005857,
+      "E_act_emp_mean": 0.0004472,
+      "E_trig_emp_mean": 1.702e-10,
+      "total_pairs": 5060,
+      "certified_pairs": 2267,
+      "certified_pct": 44.8,
+      "uncertified_pairs": 2793,
+      "uncertified_preserved_pct": 98.7,
+      "rank5_vs_rank6_certified": "6/20 (30%)",
+      "rank5_vs_rank6_preserved": "20/20 (100%)"
+    }
+  },
+  "b3_rbound_self_calibrated": {
+    "MIMIC-IV": {
+      "A0_NonDP_NoRbound": {
+        "auroc": 0.8372,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -9.0,
+              9.0
+            ]
+          ],
+          "logit_B": 9.0,
+          "max_abs_logit": 9.33,
+          "oob_max_pct": 0.0058,
+          "cheb15_rmse": 0.48196,
+          "cheb15_agree_pct": 99.8
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -10.0,
+              10.0
+            ],
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -13.0,
+              13.0
+            ]
+          ],
+          "logit_B": 13.0,
+          "max_abs_logit": 9.33,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.01121,
+          "cheb15_agree_pct": 99.27
+        }
+      },
+      "A1_DPSGD_NoRbound": {
+        "auroc": 0.8152,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -9.0,
+              9.0
+            ]
+          ],
+          "logit_B": 9.0,
+          "max_abs_logit": 10.51,
+          "oob_max_pct": 0.023,
+          "cheb15_rmse": 0.37058,
+          "cheb15_agree_pct": 99.87
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -10.0,
+              10.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -14.0,
+              14.0
+            ]
+          ],
+          "logit_B": 14.0,
+          "max_abs_logit": 10.51,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.01219,
+          "cheb15_agree_pct": 100.0
+        }
+      },
+      "A2_DPSGD_WithRbound": {
+        "auroc": 0.8164,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -9.0,
+              9.0
+            ]
+          ],
+          "logit_B": 9.0,
+          "max_abs_logit": 7.52,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00208,
+          "cheb15_agree_pct": 99.97
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -9.0,
+              9.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -11.0,
+              11.0
+            ]
+          ],
+          "logit_B": 11.0,
+          "max_abs_logit": 7.52,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00523,
+          "cheb15_agree_pct": 99.95
+        }
+      }
+    },
+    "Leipzig ECG": {
+      "A0_NonDP_NoRbound": {
+        "auroc": 0.9128,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 13.01,
+          "oob_max_pct": 0.7373,
+          "cheb15_rmse": 1293.78609,
+          "cheb15_agree_pct": 98.05
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -13.0,
+              13.0
+            ],
+            [
+              -19.0,
+              19.0
+            ],
+            [
+              -36.0,
+              36.0
+            ]
+          ],
+          "logit_B": 36.0,
+          "max_abs_logit": 13.01,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.07857,
+          "cheb15_agree_pct": 99.75
+        }
+      },
+      "A1_DPSGD_NoRbound": {
+        "auroc": 0.9625,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 18.9,
+          "oob_max_pct": 10.2016,
+          "cheb15_rmse": 211878.58247,
+          "cheb15_agree_pct": 79.82
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -14.0,
+              14.0
+            ],
+            [
+              -22.0,
+              22.0
+            ],
+            [
+              -46.0,
+              46.0
+            ]
+          ],
+          "logit_B": 46.0,
+          "max_abs_logit": 18.9,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.1053,
+          "cheb15_agree_pct": 99.03
+        }
+      },
+      "A2_DPSGD_WithRbound": {
+        "auroc": 0.9124,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -11.0,
+              11.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 8.71,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00529,
+          "cheb15_agree_pct": 99.9
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -14.0,
+              14.0
+            ],
+            [
+              -14.0,
+              14.0
+            ],
+            [
+              -14.0,
+              14.0
+            ]
+          ],
+          "logit_B": 14.0,
+          "max_abs_logit": 8.71,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.01416,
+          "cheb15_agree_pct": 99.68
+        }
+      }
+    },
+    "UCI Adult": {
+      "A0_NonDP_NoRbound": {
+        "auroc": 0.9104,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 46.88,
+          "oob_max_pct": 1.6935,
+          "cheb15_rmse": 172802847692.67844,
+          "cheb15_agree_pct": 98.04
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -10.0,
+              10.0
+            ],
+            [
+              -18.0,
+              18.0
+            ],
+            [
+              -51.0,
+              51.0
+            ]
+          ],
+          "logit_B": 51.0,
+          "max_abs_logit": 46.88,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.10622,
+          "cheb15_agree_pct": 97.67
+        }
+      },
+      "A1_DPSGD_NoRbound": {
+        "auroc": 0.9012,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 14.39,
+          "oob_max_pct": 1.6993,
+          "cheb15_rmse": 29211657649.77389,
+          "cheb15_agree_pct": 98.61
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -10.0,
+              10.0
+            ],
+            [
+              -13.0,
+              13.0
+            ],
+            [
+              -16.0,
+              16.0
+            ]
+          ],
+          "logit_B": 16.0,
+          "max_abs_logit": 14.39,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.0233,
+          "cheb15_agree_pct": 99.01
+        }
+      },
+      "A2_DPSGD_WithRbound": {
+        "auroc": 0.8987,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -10.0,
+              10.0
+            ]
+          ],
+          "logit_B": 10.0,
+          "max_abs_logit": 8.77,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00353,
+          "cheb15_agree_pct": 99.96
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -9.0,
+              9.0
+            ],
+            [
+              -9.0,
+              9.0
+            ],
+            [
+              -11.0,
+              11.0
+            ]
+          ],
+          "logit_B": 11.0,
+          "max_abs_logit": 8.77,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00552,
+          "cheb15_agree_pct": 99.93
+        }
+      }
+    },
+    "FICO HELOC": {
+      "A0_NonDP_NoRbound": {
+        "auroc": 0.8087,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -6.0,
+              6.0
+            ],
+            [
+              -7.0,
+              7.0
+            ]
+          ],
+          "logit_B": 7.0,
+          "max_abs_logit": 4.04,
+          "oob_max_pct": 0.0002,
+          "cheb15_rmse": 0.00073,
+          "cheb15_agree_pct": 100.0
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -10.0,
+              10.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -6.0,
+              6.0
+            ]
+          ],
+          "logit_B": 6.0,
+          "max_abs_logit": 4.04,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00575,
+          "cheb15_agree_pct": 99.86
+        }
+      },
+      "A1_DPSGD_NoRbound": {
+        "auroc": 0.7968,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -6.0,
+              6.0
+            ],
+            [
+              -7.0,
+              7.0
+            ]
+          ],
+          "logit_B": 7.0,
+          "max_abs_logit": 5.69,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.0007,
+          "cheb15_agree_pct": 99.93
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ]
+          ],
+          "logit_B": 8.0,
+          "max_abs_logit": 5.69,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00226,
+          "cheb15_agree_pct": 99.86
+        }
+      },
+      "A2_DPSGD_WithRbound": {
+        "auroc": 0.7969,
+        "shared_A2_domain": {
+          "bounds": [
+            [
+              -7.0,
+              7.0
+            ],
+            [
+              -6.0,
+              6.0
+            ],
+            [
+              -7.0,
+              7.0
+            ]
+          ],
+          "logit_B": 7.0,
+          "max_abs_logit": 5.61,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00071,
+          "cheb15_agree_pct": 100.0
+        },
+        "self_calibrated_domain": {
+          "bounds": [
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ],
+            [
+              -8.0,
+              8.0
+            ]
+          ],
+          "logit_B": 8.0,
+          "max_abs_logit": 5.61,
+          "oob_max_pct": 0.0,
+          "cheb15_rmse": 0.00233,
+          "cheb15_agree_pct": 99.66
+        }
+      }
+    }
+  },
+  "a7_mimic_calibration_diagnostic": {
+    "NonDP_posw5": {
+      "pos_w_used": 5.0,
+      "true_pos_rate": 0.0968,
+      "mean_pred_prob": 0.2454,
+      "pct_pred_ge_05": 18.59,
+      "auroc": 0.8378,
+      "f1_at_05": 0.4153,
+      "f1_optimal": 0.4253,
+      "optimal_threshold": 0.55,
+      "brier": 0.1114
+    },
+    "DP_eps8_posw5": {
+      "pos_w_used": 5.0,
+      "true_pos_rate": 0.0968,
+      "mean_pred_prob": 0.065,
+      "pct_pred_ge_05": 1.8,
+      "auroc": 0.8204,
+      "f1_at_05": 0.1674,
+      "f1_optimal": 0.401,
+      "optimal_threshold": 0.09,
+      "brier": 0.0764
+    }
+  },
+  "elapsed_s": 178.1
+}
