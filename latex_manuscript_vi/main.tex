@@ -240,7 +240,7 @@ $\pval, \, \pholm, \, \ptost$ & Giá trị $P$ Wilcoxon, sau hiệu chỉnh Holm
 \end{table*}
 
 \subsection{Mô hình hệ thống và mô hình đe dọa}\label{sec:threat}
-Hệ thống gồm hai thực thể: \emph{máy khách} nắm giữ bản ghi nhạy cảm $x_0 \in \mathbb{R}^d$ cùng cặp khóa mật mã $(pk, sk)$, và \emph{máy chủ} sở hữu mô hình đã huấn luyện $f_\theta$ cùng ma trận mặt nạ $\Mask \in \{0, 1\}^{m \times d}$. Mục tiêu là tính dự đoán $p_0 = f_\theta(x_0)$ và véc-tơ điểm quan trọng $\tilde{h} \in \mathbb{R}^d$ sao cho máy chủ không quan sát được $x_0$ hay đầu ra, còn máy khách không nhận được trọng số $\theta$ cũng như $m - 1$ xác suất trung gian trên các mẫu nhiễu động. Chúng tôi xét bốn mối đe dọa:
+Hệ thống gồm hai thực thể: \emph{máy khách} nắm giữ bản ghi nhạy cảm $x_0 \in \mathbb{R}^d$ cùng cặp khóa mật mã $(pk, sk)$, và \emph{máy chủ} sở hữu mô hình đã huấn luyện $f_\theta$ cùng ma trận mặt nạ $\Mask \in \{0, 1\}^{m \times d}$. Mục tiêu là tính dự đoán $p_0 = f_\theta(x_0)$ và véc-tơ điểm quan trọng $\tilde{h} \in \mathbb{R}^d$ sao cho máy chủ không quan sát được $x_0$ hay đầu ra, còn máy khách không nhận được trọng số $\theta$ cũng như $m - 1$ xác suất trung gian trên các mẫu nhiễu động. Giao thức phục vụ trường hợp máy khách sử dụng lời giải thích trong nội bộ, không chia sẻ kết quả giải mã ra bên ngoài. Chúng tôi xét bốn mối đe dọa:
 \begin{enumerate}
     \item \textbf{Suy luận thành viên (MIA):} Kẻ tấn công quan sát đầu ra $(p_0, \tilde{h})$ nhằm phân biệt bản ghi có thuộc tập huấn luyện $\Dset$ hay không \cite{shokri2017mia,shokri2021xai_privacy}.
     \item \textbf{Máy chủ bán trung thực:} Máy chủ thực thi đúng giao thức nhưng tìm cách suy luận thuộc tính nhạy cảm của $x_0$ từ các bản mã và trạng thái trung gian nhận được.
@@ -436,11 +436,11 @@ Từ $|\tilde{h}_k - h_k| \le E$ và $|\tilde{h}_l - h_l| \le E$, ta có $\tilde
 
 Mệnh đề~\ref{prop:ranking} giải thích hành vi thực nghiệm trên bản mã: các đặc trưng dẫn đầu có thể giữ thứ hạng ổn định hơn phần đuôi danh sách, còn ở các truy vấn có xác suất dự đoán sát $0$ (như một số hồ sơ trên Adult hoặc mạng \cfg{Deep}), toàn bộ $h_k$ suy giảm về gần $0$ làm biên $h_k - h_l$ thu hẹp xuống dưới $2E$ ở đuôi danh sách và gây đảo thứ hạng.
 
-Bảng~\ref{tab:error_decomp} kiểm chứng từng thành phần sai số trong \eqref{eq:error_decomp} và tỷ lệ cặp đặc trưng thỏa điều kiện \eqref{eq:rank_preserve} trên bốn bộ dữ liệu ($n = 20$ truy vấn/bộ, mặt nạ Sobol $m = 512$). Hai nguồn sai số chi phối là $E_{\text{quad}}$ và $E_{\text{act}}$ trên ECG, Adult và HELOC ($3.4 \times 10^{-4}$--$5.0 \times 10^{-3}$, lớn nhất trên ECG do miền sigmoid $[-16, 16]$); riêng trên MIMIC-IV (nơi $99.7\%$ cặp có $|\Delta p| < 0.44$, Bảng~\ref{tab:qff_ablation}), $E_{\text{quad}} = 2.21 \times 10^{-8}$ nhỏ hơn cả $E_{\text{CKKS}} = 1.41 \times 10^{-7}$ nên $E_{\text{act}} = 8.16 \times 10^{-5}$ là nguồn chi phối chính. Sai số $E_{\text{trig}}$ ở mức $\sim 10^{-11}$--$10^{-10}$ và $E_{\text{CKKS}}$ ở mức $\sim 10^{-8}$--$10^{-7}$. Với ngưỡng $E$ tính từ tổng sai số đa thức--lượng giác bản rõ (do $E_{\text{CKKS}}$ nhỏ hơn $E_{\text{act}}$ từ $3$ đến $4$ bậc độ lớn), điều kiện \eqref{eq:rank_preserve} phủ $16.5\%$ tổng số cặp đặc trưng ($6{,}882/41{,}740$, từ $8.8\%$ đến $44.8\%$ tùy bộ dữ liệu); đúng như Mệnh đề~\ref{prop:ranking}, không cặp nào trong số này bị đảo. Với $83.5\%$ cặp nằm ngoài phạm vi bảo đảm, $96.2\%$ ($33{,}524/34{,}858$, từ $95.1\%$ đến $98.7\%$ tùy bộ) vẫn giữ nguyên thứ tự trong thực nghiệm; tương tự tại ranh giới hạng $5$--$6$, điều kiện \eqref{eq:rank_preserve} chỉ phủ $8/80$ truy vấn ($10\%$) dù $72/80$ ($90\%$) giữ nguyên ranh giới thực tế. Chặn này vì vậy khá thận trọng.
+Bảng~\ref{tab:error_decomp} kiểm chứng từng thành phần sai số trong \eqref{eq:error_decomp} và tỷ lệ cặp đặc trưng thỏa điều kiện \eqref{eq:rank_preserve} trên bốn bộ dữ liệu ($n = 20$ truy vấn/bộ, mặt nạ Sobol $m = 512$). Hai nguồn sai số chi phối là $E_{\text{quad}}$ và $E_{\text{act}}$ trên ECG, Adult và HELOC ($3.4 \times 10^{-4}$--$5.0 \times 10^{-3}$, lớn nhất trên ECG do miền sigmoid $[-16, 16]$); riêng trên MIMIC-IV (nơi $99.7\%$ cặp có $|\Delta p| < 0.44$, Bảng~\ref{tab:qff_ablation}), $E_{\text{quad}} = 2.21 \times 10^{-8}$ nhỏ hơn cả $E_{\text{CKKS}} = 1.41 \times 10^{-7}$ nên $E_{\text{act}} = 8.16 \times 10^{-5}$ là nguồn chi phối chính. Sai số $E_{\text{trig}}$ ở mức $\sim 10^{-11}$--$10^{-10}$ và $E_{\text{CKKS}}$ ở mức $\sim 10^{-8}$--$10^{-7}$. Xét riêng mạch đa thức trên bản rõ ($E$ chưa gồm $E_{\text{CKKS}}$), điều kiện \eqref{eq:rank_preserve} phủ $16.5\%$ tổng số cặp đặc trưng ($6{,}882/41{,}740$, từ $8.8\%$ đến $44.8\%$ tùy bộ dữ liệu); đúng như Mệnh đề~\ref{prop:ranking}, không cặp nào trong số này bị đảo. Ở các truy vấn có $p_0$ sát $0$, $E_{\text{CKKS}}$ có thể lớn hơn sai số đa thức, nên tỷ lệ này không áp dụng trực tiếp cho bản mã. Với $83.5\%$ cặp nằm ngoài phạm vi bảo đảm trên mạch đa thức bản rõ, $96.2\%$ ($33{,}524/34{,}858$, từ $95.1\%$ đến $98.7\%$ tùy bộ) vẫn giữ nguyên thứ tự; tương tự tại ranh giới hạng $5$--$6$, điều kiện \eqref{eq:rank_preserve} phủ $8/80$ truy vấn ($10\%$) dù $72/80$ ($90\%$) giữ nguyên ranh giới. Kiểm tra trực tiếp bằng tổng sai số bản mã $E = \max_k |\tilde{h}_k - h_k|$ trên hai bộ lưu đầy đủ véc-tơ giải mã ($n = 50$, Mục~\ref{sec:exp_runtime}) cho thấy điều kiện \eqref{eq:rank_preserve} phủ $9.6\%$ cặp trên MIMIC-IV ($4{,}147/43{,}050$) và $12.4\%$ cặp trên Adult ($5{,}070/41{,}000$) với $0$ cặp đảo, trong khi tỷ lệ giữ thứ tự ngoài điều kiện trên bản mã giảm xuống $94.1\%$ (MIMIC-IV) và $91.9\%$ (Adult) do ảnh hưởng của $E_{\text{CKKS}}$ tại các truy vấn đuôi. Chặn này vì vậy khá thận trọng.
 
 \begin{table*}[tbp]
 \centering
-\caption{Phân rã bốn thành phần sai số theo \eqref{eq:error_decomp} và tỷ lệ cặp thỏa điều kiện bảo toàn thứ hạng \eqref{eq:rank_preserve} ($m = 512$, mặt nạ Sobol, $D = 4$, $\sigma_p = 0.40$; $E_{\text{CKKS}}$ đo trên bản mã OpenFHE ở Mục~\ref{sec:exp_baselines}).}\label{tab:error_decomp}
+\caption{Phân rã bốn thành phần sai số theo \eqref{eq:error_decomp} và tỷ lệ cặp thỏa điều kiện bảo toàn thứ hạng \eqref{eq:rank_preserve} trên mạch đa thức bản rõ ($m = 512$, mặt nạ Sobol, $D = 4$, $\sigma_p = 0.40$; $E_{\text{CKKS}}$ đo trên bản mã OpenFHE ở Mục~\ref{sec:exp_baselines}).}\label{tab:error_decomp}
 \fontsize{6.5}{7.8}\selectfont
 \renewcommand{\theadfont}{\bfseries\fontsize{6.1}{7.2}\selectfont}
 \setlength{\tabcolsep}{0.9pt}
@@ -454,7 +454,7 @@ Adult & $2.27{\times}10^{-2}$ & $1.52{\times}10^{-3}$ & $3.38{\times}10^{-4}$ & 
 HELOC & $5.32{\times}10^{-2}$ & $5.86{\times}10^{-4}$ & $4.47{\times}10^{-4}$ & $1.70{\times}10^{-10}$ & $8.46{\times}10^{-8}$ & $44.8\%$ ($98.7\%$) \\
 \bottomrule
 \end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont Tỷ lệ cặp tính theo sai số mạch đa thức--lượng giác bản rõ $E = \max_k |h_k - \hat{h}_k^{\text{poly}}|$ ($E_{\text{CKKS}}$ nhỏ hơn từ $580$ đến $57{,}000$ lần so với sai số đa thức). Tổng cặp thỏa \eqref{eq:rank_preserve}: $6{,}882 / 41{,}740$ ($16.5\%$, $0$ cặp đảo); trong $34{,}858$ cặp ngoài điều kiện, $33{,}524$ cặp ($96.2\%$) giữ nguyên thứ tự. Tại ranh giới hạng $5$--$6$: $8/80$ ($10\%$) thỏa điều kiện, $72/80$ ($90\%$) giữ nguyên ranh giới.}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont Cột cuối tính riêng theo sai số mạch đa thức--lượng giác bản rõ $E = \max_k |h_k - \hat{h}_k^{\text{poly}}|$ (chưa gồm $E_{\text{CKKS}}$; tổng $6{,}882 / 41{,}740 = 16.5\%$ cặp thỏa \eqref{eq:rank_preserve}, $0$ cặp đảo; $33{,}524 / 34{,}858 = 96.2\%$ cặp ngoài điều kiện giữ nguyên thứ tự; ranh giới hạng $5$--$6$: $8/80$ thỏa điều kiện, $72/80$ giữ nguyên ranh giới). Tính trung bình trên $20$ truy vấn, $E_{\text{CKKS}}$ nhỏ hơn $E_{\text{act}}$ từ $580$ đến $57{,}000$ lần, nhưng có thể chi phối ở truy vấn đuôi có $p_0 \approx 0$ (đối chiếu tổng sai số bản mã trên $n = 50$ trình bày trong thân bài).}
 \end{table*}
 
 \paragraph{Phân tích độ phức tạp mạch so với KernelSHAP-CKKS.}
@@ -560,12 +560,12 @@ Gọi $T_5(x_0) \subset \{1, \dots, d\}$ là tập $5$ đặc trưng có điểm
 Đánh giá sử dụng $n_{\text{eval}} = 500$ mẫu phân tầng trên MIMIC-IV, Adult, HELOC và kiểm chứng chéo $5$ phần trên toàn bộ $39$ bệnh nhân ($15$ nhịp/bệnh nhân, tổng $585$ nhịp, kiểm định Wilcoxon mức bệnh nhân $n = 39$) trên ECG. Bên cạnh \eqref{eq:comp_suff}, chúng tôi bổ sung \emph{đánh giá loại bỏ đặc trưng toàn cục và huấn luyện lại} (biến thể toàn cục của ROAR \cite{hooker2019roar}): chọn $5$ đặc trưng có điểm trung bình cao nhất trên tập thẩm định, gỡ bỏ khỏi tập huấn luyện, huấn luyện lại $5$ hạt giống và đo mức giảm AUROC trên tập kiểm tra.
 
 \paragraph{Công bố sử dụng công cụ AI hỗ trợ.}
-\textcolor{red}{Trong quá trình chuẩn bị bản thảo, nhóm tác giả sử dụng [tên công cụ, phiên bản] để [soạn thảo/biên tập câu chữ, hỗ trợ viết mã]. Nhóm tác giả đã kiểm tra, chỉnh sửa và chịu trách nhiệm về toàn bộ nội dung (cập nhật đúng thực tế hoặc xóa mục này nếu không áp dụng trước khi nộp).}
+\textcolor{red}{Trong quá trình chuẩn bị bản thảo, nhóm tác giả sử dụng [tên công cụ, phiên bản] để [soạn thảo/biên tập câu chữ, hỗ trợ viết mã]. Nhóm tác giả đã kiểm tra, chỉnh sửa và chịu trách nhiệm về toàn bộ nội dung (cập nhật đúng công cụ, phiên bản và phạm vi sử dụng trước khi nộp).}
 
 \subsection{Độ chính xác dự đoán và xấp xỉ đa thức (RQ1)}\label{sec:exp_utility}
-Bảng~\ref{tab:utility} tổng hợp AUROC kiểm tra và độ khớp nhãn sau khi thay SiLU và sigmoid bằng đa thức Chebyshev bậc $15$. Với ECG, kết quả kiểm chứng chéo $5$ phần tách theo bệnh nhân phản ánh năng lực tổng quát hóa chính ($0.8668 \pm 0.1574$ so với $0.8748 \pm 0.1661$ khi không DP), còn phép tách ngoài $27/6/6$ có AUROC cao hơn ($0.9574$) do $6$ bệnh nhân kiểm tra không chứa nhóm nhịp tiền kích thích \texttt{N-Prex} (vốn bị phân loại sai $89.6\%$, Phụ lục~\ref{app:data_ablation}). So với mạng SiLU không DP, huấn luyện DP-SGD giảm AUROC $0.025$ trên MIMIC-IV, $0.014$ trên Adult, $0.004$ trên HELOC, và giảm $0.008$ trên ECG CV $5$ phần ($0.057$ khi tính trong từng bệnh nhân).
+Bảng~\ref{tab:utility} tổng hợp AUROC kiểm tra và độ khớp nhãn sau khi thay SiLU và sigmoid bằng đa thức Chebyshev bậc $15$. Với ECG, kết quả kiểm chứng chéo $5$ phần tách theo bệnh nhân phản ánh năng lực tổng quát hóa chính ($0.8668 \pm 0.1574$ so với $0.8748 \pm 0.1661$ khi không DP), còn phép tách ngoài $27/6/6$ có AUROC cao hơn ($0.9574$) vì tập kiểm tra không có nhóm nhịp \texttt{N-Prex} khó phân loại (Phụ lục~\ref{app:data_ablation}). So với mạng SiLU không DP, huấn luyện DP-SGD giảm AUROC $0.025$ trên MIMIC-IV, $0.014$ trên Adult, $0.004$ trên HELOC, và giảm $0.008$ trên ECG CV $5$ phần ($0.057$ khi tính trong từng bệnh nhân).
 
-Xấp xỉ đa thức Chebyshev bậc $15$ duy trì độ khớp nhãn trung bình $99.76\%$--$99.97\%$ trên các tập tách ngoài ($98.85\%$ trên ECG CV $5$ phần). Sai số RMSE xác suất trung bình qua ba hạt giống không quá $0.006$ trên ba bộ đầu và đạt $0.018$ trên ECG (riêng mô hình ECG hạt giống $42$ triển khai trên bản mã đạt AUROC $= 0.9580$, khớp nhãn $99.72\%$ và RMSE $= 0.0203$). Ngược lại, mạng kích hoạt bình phương kiểu CryptoNets \cite{giladbachrach2016cryptonets} cho logit vượt $200$ và RMSE trên ECG tăng gần mười lần lên $0.174$.
+Xấp xỉ đa thức Chebyshev bậc $15$ duy trì độ khớp nhãn trung bình $99.76\%$--$99.97\%$ trên các tập tách ngoài ($98.85\%$ trên ECG CV $5$ phần). Sai số RMSE xác suất trung bình qua ba hạt giống không quá $0.006$ trên ba bộ đầu và đạt $0.018$ trên ECG (chi tiết mô hình triển khai bản mã ở chú thích Bảng~\ref{tab:utility}). Ngược lại, mạng kích hoạt bình phương kiểu CryptoNets \cite{giladbachrach2016cryptonets} cho logit vượt $200$ và RMSE trên ECG tăng gần mười lần lên $0.174$.
 
 \begin{table*}[tbp]
 \centering
@@ -666,28 +666,10 @@ HELOC & $0.7934{\pm}0.0016$ & $0.8071{\pm}0.0024$ & $0.8028{\pm}0.0015$ & $5.22 
 \par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont BL: Binary-Mask LIME (Sobol). Tổng số mẫu ghép cặp: $n = 500$ trên MIMIC-IV, Adult, HELOC và $n = 39$ bệnh nhân trên ECG. $^{\mathrm{a}}$Trên HELOC Comp@5, tỷ lệ trùng Top-5 cao ($328/500$ và $220/500$ cặp bằng $0$) kéo trung vị về $0$ khiến Wilcoxon-TOST nhỏ, nhưng trung bình $\bar{\Delta}$ là $+0.0146$ và $+0.0212$ (vượt $0.010$; $t$-TOST $\ge 0.96$ cho thấy Crypto-HSIC cao hơn rõ rệt trên các cặp khác không). $^{\mathrm{b}}$Trên Adult Suff@5 so với KernelSHAP, CI $95\%$ $[-0.0073, -0.0024]$ vượt biên $-0.005$ ($t$-TOST $= 0.47$ tại $0.005$, $4.4 \times 10^{-5}$ tại $0.010$); tương đương theo trung bình chỉ đạt tại biên $\pm 0.010$.}
 \end{table*}
 
-Đối chiếu Bảng~\ref{tab:fair_xai} và Bảng~\ref{tab:fair_xai_paired} làm rõ ba khía cạnh. Trước hết, khi chuyển LIME sang dùng cùng toán tử mặt nạ nhị phân Sobol (\texttt{Binary-Mask LIME}), khoảng cách so với \texttt{Gaussian LIME} thu hẹp mạnh (Suff@5 giảm từ $0.1144$ xuống $0.0533$ trên Adult và từ $0.1522$ xuống $0.0910$ trên ECG), chứng tỏ phần lớn lợi thế so với \texttt{Gaussian LIME} xuất phát từ toán tử che dữ liệu bảng theo $x_{\text{base}}$. Kế đến, khi dùng chung mặt nạ Sobol, khác biệt giữa Crypto-HSIC và \texttt{Binary-Mask LIME} trên MIMIC-IV và Adult rất nhỏ ($|\bar{\Delta}| \le 0.0005$, chỉ $146$--$197/500$ truy vấn có tập Top-5 khác nhau, thỏa TOST ngay cả ở biên $0.005$); riêng trên HELOC Comp@5, Crypto-HSIC đạt điểm cao hơn \texttt{Binary-Mask LIME} ($+0.0146$, CI $[+0.0095, +0.0203]$, $\pholm = 2.4 \times 10^{-7}$). Cuối cùng, so với \texttt{KernelSHAP}, mặt nạ Sobol giúp Crypto-HSIC đạt chênh lệch có ý nghĩa thống kê theo hướng tốt hơn trên MIMIC-IV (Comp@5 $+0.0009$, Suff@5 $-0.0022$), Adult (Comp@5 $+0.0013$, Suff@5 $-0.0049$) và HELOC (Comp@5 $+0.0212$, CI $[+0.0136, +0.0290]$). Khoảng tin cậy $95\%$ của chênh lệch Suff@5 nằm trong $\pm 0.005$ trên MIMIC-IV, ECG và HELOC, và trong $\pm 0.010$ trên Adult (tại biên $0.005$ trên Adult, CI vượt $-0.005$ và $t$-TOST cho $\pval = 0.47$, còn tại biên $0.010$ cả $t$-TOST lẫn Wilcoxon-TOST đều dưới $5.4 \times 10^{-5}$). Ở các bộ mà chênh lệch trung bình nhỏ hơn $0.005$ (MIMIC-IV, Adult Comp@5), hai phương pháp cho độ trung thực gần như tương đương trong thực hành dù $\pholm$ nhỏ nhờ cỡ mẫu $n = 500$.
+Đối chiếu Bảng~\ref{tab:fair_xai} và Bảng~\ref{tab:fair_xai_paired} làm rõ ba khía cạnh. Trước hết, khi chuyển LIME sang dùng cùng toán tử mặt nạ nhị phân Sobol (\texttt{Binary-Mask LIME}), khoảng cách so với \texttt{Gaussian LIME} thu hẹp mạnh (Suff@5 giảm từ $0.1144$ xuống $0.0533$ trên Adult và từ $0.1522$ xuống $0.0910$ trên ECG), chứng tỏ phần lớn lợi thế so với \texttt{Gaussian LIME} xuất phát từ toán tử che dữ liệu bảng theo $x_{\text{base}}$. Kế đến, khi dùng chung mặt nạ Sobol, khác biệt giữa Crypto-HSIC và \texttt{Binary-Mask LIME} trên MIMIC-IV và Adult rất nhỏ ($|\bar{\Delta}| \le 0.0005$, chỉ $146$--$197/500$ truy vấn có tập Top-5 khác nhau, thỏa TOST ngay cả ở biên $0.005$); riêng trên HELOC Comp@5, Crypto-HSIC đạt điểm cao hơn \texttt{Binary-Mask LIME} ($+0.0146$, CI $[+0.0095, +0.0203]$, $\pholm = 2.4 \times 10^{-7}$). Cuối cùng, so với \texttt{KernelSHAP}, mặt nạ Sobol giúp Crypto-HSIC đạt chênh lệch có ý nghĩa thống kê theo hướng tốt hơn trên MIMIC-IV (Comp@5 $+0.0009$, Suff@5 $-0.0022$), Adult (Comp@5 $+0.0013$, Suff@5 $-0.0049$) và HELOC (Comp@5 $+0.0212$, CI $[+0.0136, +0.0290]$). Khoảng tin cậy $95\%$ của chênh lệch Suff@5 nằm trong $\pm 0.005$ trên MIMIC-IV, ECG và HELOC, và trong $\pm 0.010$ trên Adult (chi tiết $t$-TOST ở chú thích Bảng~\ref{tab:fair_xai_paired}). Ở các bộ mà chênh lệch trung bình nhỏ hơn $0.005$ (MIMIC-IV, Adult Comp@5), hai phương pháp cho độ trung thực gần như tương đương trong thực hành dù $\pholm$ nhỏ nhờ cỡ mẫu $n = 500$.
 
 \paragraph{Đánh giá loại bỏ đặc trưng toàn cục và huấn luyện lại (Global ROAR).}
-Bảng~\ref{tab:roar} báo cáo Global ROAR qua $5$ hạt giống mặt nạ và $5$ hạt giống huấn luyện lại thống nhất bằng bộ phân loại \texttt{MLPClassifier} (ReLU, tối đa $35$ vòng lặp, lấy mẫu huấn luyện tối đa $20{,}000$ dòng; chọn Top-5 trên $500$ mẫu thẩm định và đo mức giảm AUROC trên tập kiểm tra). Trên MIMIC-IV, cả hai biến thể Crypto-HSIC tạo mức giảm lớn nhất ($0.0169$ so với $0.0119$ của KernelSHAP/\texttt{Binary-Mask LIME} và $0.0131$ của \texttt{Gaussian LIME}). Trên Adult, các phương pháp dùng mặt nạ nhị phân cho cùng mức giảm ($0.0356$), thấp hơn \texttt{Gaussian LIME} ($0.0393$). Trên HELOC, năm phương pháp chọn cùng năm đặc trưng ($0.0067$) và khoảng dao động vẫn chồng lên loại ngẫu nhiên ($0.0031 \pm 0.0064$). Trên ECG, Crypto-HSIC (Sobol), \texttt{KernelSHAP} và \texttt{Binary-Mask LIME} chọn cùng năm đặc trưng ($0.0309 \pm 0.0230$, trong khi \texttt{Gaussian LIME} và HSIC Bernoulli chọn thêm \texttt{pre\_rr} nên đạt $0.1120$--$0.1352$); vì tập kiểm tra tách ngoài của ECG chỉ có $6$ bệnh nhân khiến độ lệch chuẩn lớn ($\pm 0.023$--$0.052$), chúng tôi không rút kết luận ưu thế trên bộ này.
-
-\begin{table*}[tbp]
-\centering
-\caption{Đánh giá loại bỏ năm đặc trưng toàn cục và huấn luyện lại (Global ROAR, mức giảm AUROC $\uparrow$ qua $5$ hạt giống huấn luyện lại \texttt{MLPClassifier}; Top-5 chọn trung bình qua $5$ hạt giống mặt nạ trên $500$ mẫu thẩm định, đo trên tập kiểm tra).}\label{tab:roar}
-\fontsize{6.4}{7.7}\selectfont
-\renewcommand{\theadfont}{\bfseries\fontsize{6.1}{7.2}\selectfont}
-\setlength{\tabcolsep}{0.9pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
-\toprule
-\thead[l]{Bộ dữ liệu} & \thead{Crypto-HSIC\\(Sobol)} & \thead{Crypto-HSIC\\(Bernoulli)} & \thead{KernelSHAP} & \thead{Bin.-Mask\\LIME (Sobol)} & \thead{Gaussian\\LIME} & \thead{Loại\\ngẫu nhiên} \\
-\midrule
-MIMIC-IV & $\mathbf{0.0169{\pm}0.0029}$ & $\mathbf{0.0169{\pm}0.0029}$ & $0.0119{\pm}0.0045$ & $0.0119{\pm}0.0045$ & $0.0131{\pm}0.0016$ & $0.0031{\pm}0.0037$ \\
-ECG & $0.0309{\pm}0.0230$ & $0.1120{\pm}0.0501$ & $0.0309{\pm}0.0230$ & $0.0309{\pm}0.0230$ & $\mathbf{0.1352{\pm}0.0519}$ & $0.0180{\pm}0.0468$ \\
-Adult & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $\mathbf{0.0393{\pm}0.0006}$ & $0.0125{\pm}0.0119$ \\
-HELOC & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0031{\pm}0.0064$ \\
-\bottomrule
-\end{tabular*}
-\end{table*}
+Trên kiểm định huấn luyện lại Global ROAR (bảng chi tiết tại Bảng~\ref{tab:roar}, Phụ lục~\ref{app:data_ablation}), Crypto-HSIC tạo mức giảm AUROC lớn nhất trên MIMIC-IV ($0.0169$ so với $0.0119$ của \texttt{KernelSHAP}/\texttt{Binary-Mask LIME} và $0.0131$ của \texttt{Gaussian LIME}), trong khi trên Adult các phương pháp mặt nạ nhị phân cho cùng mức giảm ($0.0356$, thấp hơn $0.0393$ của \texttt{Gaussian LIME}) và trên HELOC năm phương pháp chọn cùng năm đặc trưng ($0.0067$, chồng lên loại ngẫu nhiên). Trên ECG, tập kiểm tra tách ngoài chỉ có $6$ bệnh nhân khiến độ lệch chuẩn lớn ($\pm 0.023$--$0.052$) nên chúng tôi không rút kết luận ưu thế trên bộ này.
 
 \paragraph{Khảo sát công bằng chiến lược lấy mẫu mặt nạ: độ ổn định và độ khớp mốc tham chiếu.}
 Để kiểm tra xem dãy Sobol chỉ làm giảm phương sai lặp lại hay thực sự tiến gần lời giải thích chuẩn, đồng thời so sánh công bằng khi cùng cấp mặt nạ Sobol cho các đối chuẩn, Bảng~\ref{tab:mask_sampling} và Hình~\ref{fig:stability} đo đồng thời \emph{độ ổn định cặp đôi} (Spearman $\rho$ và Kendall's $\tau$ giữa $5$ lần rút độc lập) và \emph{độ khớp mốc tham chiếu} ($\rho_{\text{ref}}$ và trùng Top-5 so với chính phương pháp đó tại $m_{\text{ref}} = 2^{15} = 32{,}768$ mẫu ngẫu nhiên) trên $n = 50$ truy vấn/bộ tại $m = 512$.
@@ -833,33 +815,7 @@ HELOC & $23$ & $4.00 / 3.52$ & $0.8032$ & $0.8059$ & $0.1806$ & $0.2285$ & $0.04
 \end{table*}
 
 \paragraph{Đánh giá thực nghiệm các tấn công bảo mật (MIA, suy luận thuộc tính và trích xuất mô hình).}
-Với tấn công suy luận thành viên, Bảng~\ref{tab:mia_control} cho thấy trên MIMIC-IV, Adult và HELOC, mọi AUROC đều nằm quanh mức đoán ngẫu nhiên ($0.486$--$0.529$) kể cả khi không DP, nhiều khả năng vì mạng nhỏ và có phạt biên nên ít quá khớp; bảo đảm của DP-SGD do đó đến từ ngân sách hình thức $\varepsilon$ chứ không phải từ mức giảm thực nghiệm trên phép đo này. Riêng trên ECG, tập không thuộc huấn luyện chỉ gồm $6$ bệnh nhân khác biệt với $27$ bệnh nhân huấn luyện, dẫn tới dịch chuyển phân phối khiến AUROC tấn công đầu ra đảo hướng xuống dưới $0.50$ ($0.372$ không DP và $0.303$ DP-SGD -- tương đương $0.628$ và $0.697$ nếu đối phương đảo dấu điểm dự đoán); vì vậy phép đo ECG phản ánh dịch chuyển liên bệnh nhân hơn là rò rỉ thành viên đơn thuần.
-
-\begin{table*}[tbp]
-\centering
-\caption{AUROC tấn công suy luận thành viên MIA (trung bình $\pm$ độ lệch chuẩn qua $10$ lần lấy mẫu $400/400$, gần $0.50$ là đoán ngẫu nhiên) giữa mô hình không DP và DP-SGD.}\label{tab:mia_control}
-\fontsize{6.6}{7.9}\selectfont
-\renewcommand{\theadfont}{\bfseries\fontsize{6.2}{7.3}\selectfont}
-\setlength{\tabcolsep}{1.5pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
-\toprule
-\thead[l]{Bộ dữ liệu} & \thead[l]{Chế độ} & \thead{Ngưỡng\\mất mát} & \thead{Mô hình\\tham chiếu} & \thead{Đầu ra\\$(p_0, \widehat{\mathrm{HSIC}})$} & \thead{CI 95\%\\đầu ra} \\
-\midrule
-\multirow{2}{*}{MIMIC-IV} & Không DP & $0.495 \pm 0.020$ & $0.495 \pm 0.026$ & $0.520$ & $[0.509, 0.532]$ \\
- & DP-SGD & $0.500 \pm 0.023$ & $0.508 \pm 0.017$ & $0.516$ & $[0.499, 0.532]$ \\
-\midrule
-\multirow{2}{*}{ECG$^{\mathrm{a}}$} & Không DP & $0.446 \pm 0.020$ & $0.544 \pm 0.017$ & $0.372$ & $[0.326, 0.418]$ \\
- & DP-SGD & $0.410 \pm 0.020$ & $0.550 \pm 0.013$ & $0.303$ & $[0.267, 0.340]$ \\
-\midrule
-\multirow{2}{*}{Adult} & Không DP & $0.507 \pm 0.015$ & $0.511 \pm 0.015$ & $0.527$ & $[0.512, 0.543]$ \\
- & DP-SGD & $0.510 \pm 0.009$ & $0.505 \pm 0.021$ & $0.526$ & $[0.509, 0.542]$ \\
-\midrule
-\multirow{2}{*}{HELOC} & Không DP & $0.520 \pm 0.015$ & $0.529 \pm 0.016$ & $0.489$ & $[0.478, 0.500]$ \\
- & DP-SGD & $0.507 \pm 0.018$ & $0.492 \pm 0.014$ & $0.486$ & $[0.472, 0.499]$ \\
-\bottomrule
-\end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont $^{\mathrm{a}}$Tập kiểm tra ECG chỉ gồm $6$ bệnh nhân tách biệt; AUROC $< 0.50$ phản ánh dịch chuyển phân phối liên bệnh nhân khiến bộ phân loại tấn công đảo hướng dự đoán.}
-\end{table*}
+Với tấn công suy luận thành viên (chi tiết ba kiểu tấn công tại Bảng~\ref{tab:mia_control}, Phụ lục~\ref{app:data_ablation}), mọi AUROC trên MIMIC-IV, Adult và HELOC đều nằm quanh mức đoán ngẫu nhiên ($0.486$--$0.529$) kể cả khi không DP do mạng nhỏ có phạt biên ít quá khớp; bảo đảm của DP-SGD vì vậy đến từ ngân sách hình thức $\varepsilon$ hơn là mức giảm trên phép đo này. Riêng trên ECG, tập không thuộc huấn luyện chỉ có $6$ bệnh nhân tách biệt nên dịch chuyển liên bệnh nhân kéo AUROC đầu ra xuống dưới $0.50$ ($0.372$ không DP và $0.303$ DP-SGD).
 
 Với suy luận thuộc tính nhạy cảm, Bảng~\ref{tab:attr_inv} tách riêng ba điều kiện quan sát đầu ra giải mã: \texttt{chỉ dự đoán ($p_0$)}, \texttt{chỉ lời giải thích ($\widehat{\mathrm{HSIC}}$)} và \texttt{đầy đủ $(p_0, \widehat{\mathrm{HSIC}})$}, đặt cạnh tầng ẩn bản rõ. Kết quả cho thấy trên Adult, \texttt{chỉ $p_0$} có lợi thế $0.0\%$ đối với giới tính và chủng tộc, nhưng riêng véc-tơ \texttt{HSIC} nâng lợi thế lên $84.6\%$ (giới tính) và $59.0\%$ (chủng tộc) -- nguồn rò rỉ thuộc tính nhân khẩu nằm chủ yếu ở chính điểm HSIC phản ánh trực tiếp cột bị che, còn trên HELOC (\texttt{ExternalRiskEstimate}) rò rỉ đến từ cả $p_0$ ($65.4\%$) lẫn HSIC ($53.8\%$). Điều này củng cố khuyến nghị không chia sẻ công khai lời giải thích sau giải mã.
 
@@ -885,26 +841,7 @@ MIMIC & Tuổi $>$ trung vị & $33.6\%$ & $54.8\%$ & $5.4\%$ ($0.712$) & $26.6\
 \end{tabular*}
 \end{table*}
 
-Với trích xuất mô hình khai thác đầy đủ lời giải thích $(p_0, \widehat{\mathrm{HSIC}})$, Bảng~\ref{tab:extraction} đánh giá hai bộ tấn công thay thế -- mô hình gắn trọng số đặc trưng $\sqrt{\widehat{\mathrm{HSIC}}}$ và mô hình căn chỉnh biên độ gradient -- cùng đánh đổi phòng thủ--tiện ích của nhiễu đầu ra $\sigma_{\text{out}}$. Ở ngân sách thấp $Q = 50$, bổ sung trọng số $\sqrt{\widehat{\mathrm{HSIC}}}$ nâng AUROC thay thế trên hai bộ -- MIMIC-IV ($0.7805 \to 0.8145$) và HELOC ($0.9872 \to 0.9937$) -- nhưng không làm tăng trên Adult ($0.9833 \to 0.9825$), còn bộ căn chỉnh gradient trên ECG đạt $0.8828$. Ở ngân sách $Q = 500$, mô hình thay thế gắn trọng số đạt AUROC $0.974$--$0.999$ (bộ căn chỉnh gradient đạt $0.7921$ trên MIMIC-IV và $0.9824$--$0.9884$ trên ba bộ còn lại). Khi bật $\sigma_{\text{out}} = 0.10$ ở $Q = 500$ (đo trên bộ căn chỉnh gradient), nhiễu làm giảm AUROC trích xuất trên MIMIC-IV từ $0.7921$ xuống $0.6298$ (do xác suất gốc tập trung quanh tỷ lệ dương $9.68\%$ bị nhiễu $0.10$ che lấp), nhưng đồng thời làm AUROC dự đoán lâm sàng giảm mạnh ($-0.1626$); trên ba bộ còn lại, $\sigma_{\text{out}} = 0.10$ chỉ làm đổi AUROC trích xuất từ $-0.012$ đến $+0.003$ trong khi giảm độ khớp Top-5 xuống $89.2\%$--$94.2\%$. Do đó, giới hạn số lượt truy vấn theo định danh phải là biện pháp chính, còn $\sigma_{\text{out}}$ cần tắt trong ứng dụng lâm sàng.
-
-\begin{table*}[tbp]
-\centering
-\caption{Trích xuất mô hình khai thác đầu ra đầy đủ $(p_0, \widehat{\mathrm{HSIC}})$ (AUROC thay thế theo nhãn mô hình gốc $\downarrow$) và tổn thất tiện ích dự đoán / giải thích khi cộng nhiễu đầu ra $\sigma_{\text{out}} = 0.10$.}\label{tab:extraction}
-\fontsize{6.5}{7.8}\selectfont
-\renewcommand{\theadfont}{\bfseries\fontsize{6.1}{7.2}\selectfont}
-\setlength{\tabcolsep}{0.85pt}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lccccccc@{}}
-\toprule
-\thead[l]{Bộ dữ liệu} & \thead{$Q=50$, lộ\\$64$ dự đoán} & \thead{$Q=50$,\\chỉ $p_0$} & \thead{$Q=50$,\\$(p_0, \text{HSIC})^{\mathrm{a}}$} & \thead{$Q=500$,\\$(p_0, \text{HSIC})^{\mathrm{a}}$} & \thead{$Q=500$, grad.\\$\sigma_{\text{out}}{=}0.10^{\mathrm{c}}$} & \thead{$\Delta\text{AUROC}$\\dự đoán} & \thead{Trùng Top-5\\($\sigma_{\text{out}}{=}0.10$)} \\
-\midrule
-MIMIC-IV & $0.7950$ & $0.7805$ & $0.8145$ & $0.9736$ & $0.6298$ & $-0.1626$ & $93.0\%$ \\
-ECG & $0.9998$ & $0.9949$ & $0.8828^{\mathrm{b}}$ & $0.9824^{\mathrm{b}}$ & $0.9857$ & $-0.0324$ & $90.8\%$ \\
-Adult & $0.9928$ & $0.9833$ & $0.9825$ & $0.9968$ & $0.9831$ & $-0.0721$ & $89.2\%$ \\
-HELOC & $0.9981$ & $0.9872$ & $0.9937$ & $0.9992$ & $0.9764$ & $-0.0217$ & $94.2\%$ \\
-\bottomrule
-\end{tabular*}
-\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont $^{\mathrm{a}}$Mô hình thay thế dùng trọng số đặc trưng $\sqrt{\widehat{\mathrm{HSIC}}}$ trên $Q$ truy vấn. $^{\mathrm{b}}$Trích xuất bằng mất mát căn chỉnh biên độ gradient với $\widehat{\mathrm{HSIC}}$. $^{\mathrm{c}}$Thử nghiệm $\sigma_{\text{out}} = 0.10$ đo trên bộ tấn công căn chỉnh gradient (AUROC không nhiễu tại $Q = 500$ lần lượt là $0.7921$, $0.9824$, $0.9876$ và $0.9884$).}
-\end{table*}
+Với trích xuất mô hình khai thác đầy đủ $(p_0, \widehat{\mathrm{HSIC}})$ (bảng chi tiết tại Bảng~\ref{tab:extraction}, Phụ lục~\ref{app:data_ablation}), bổ sung trọng số $\sqrt{\widehat{\mathrm{HSIC}}}$ ở $Q = 50$ nâng AUROC thay thế trên MIMIC-IV ($0.7805 \to 0.8145$) và HELOC ($0.9872 \to 0.9937$); tới $Q = 500$, bộ tấn công gắn trọng số đạt $0.974$--$0.999$ còn bộ căn chỉnh gradient đạt $0.7921$ trên MIMIC-IV và $0.9824$--$0.9884$ trên ba bộ còn lại. Khi bật $\sigma_{\text{out}} = 0.10$ trên bộ căn chỉnh gradient, AUROC trích xuất chỉ giảm rõ trên MIMIC-IV ($0.7921 \to 0.6298$) nhưng kéo AUROC dự đoán lâm sàng giảm mạnh ($-0.1626$), trong khi ba bộ còn lại gần như không đổi ($-0.012$ đến $+0.003$, Top-5 giảm còn $89.2\%$--$94.2\%$). Chưa đo $\sigma_{\text{out}}$ với bộ tấn công gắn trọng số, vốn mạnh hơn trên MIMIC-IV; do đó giới hạn số lượt truy vấn theo định danh vẫn là biện pháp chính còn $\sigma_{\text{out}}$ cần tắt trong ứng dụng lâm sàng.
 
 \subsection{Nghiên cứu cắt bỏ từng thành phần (RQ5)}\label{sec:exp_ablation}
 \paragraph{Vai trò của phạt biên $\mathcal{R}_{\text{bound}}$ và DP-SGD trên bản rõ.}
@@ -1026,7 +963,7 @@ Trên cả ba ca lâm sàng MIMIC-IV, Crypto-HSIC bản mã giữ đúng $5/5$ �
 \section{Thảo luận và hạn chế}\label{sec:discussion}
 
 \subsection{Ý nghĩa và đánh đổi giữa Crypto-HSIC với KernelSHAP-CKKS}
-Các kết quả lý thuyết và thực nghiệm cho thấy có thể thực thi đồng thời suy luận mạng nơ-ron và tính điểm quan trọng đặc trưng ngay trên bản mã CKKS mà không cần giải mã các xác suất nhiễu động. So với biến thể \texttt{KernelSHAP-CKKS} chạy trong cùng khuôn khổ đóng gói gộp tầng đầu, hai phương pháp thể hiện sự đánh đổi rõ rệt: \texttt{KernelSHAP-CKKS} có độ sâu mạch nhỏ hơn ($23$ so với $29$), ít phép xoay hơn, nhanh hơn $1.54\times$--$1.64\times$ khi tối ưu chặt ở $L = 24$ và cung cấp hướng ảnh hưởng có dấu ($\pm$), trong khi Crypto-HSIC với mặt nạ Sobol xáo trộn không giả định mô hình thay thế tuyến tính cộng tính, đạt độ ổn định thứ hạng cao hơn đáng kể trên dữ liệu mã hóa one-hot nhiều chiều (Adult: $0.864$ so với $0.571$--$0.648$) và đạt Comp@5 cao hơn trên HELOC ($+0.0212$, CI $[+0.0136, +0.0290]$). Độ trễ đo được trên bộ xử lý bốn lõi gợi ý tiềm năng ứng dụng cho các quy trình hỗ trợ quyết định không theo thời gian thực (như rà soát hồ sơ hậu kiểm hoặc thẩm định tín dụng theo lô), song vẫn cần kiểm chứng thêm qua khảo sát người dùng thực tế và chưa phù hợp giám sát thời gian thực.
+Các kết quả lý thuyết và thực nghiệm cho thấy có thể thực thi đồng thời suy luận mạng nơ-ron và tính điểm quan trọng đặc trưng ngay trên bản mã CKKS mà không cần giải mã các xác suất nhiễu động. So với biến thể \texttt{KernelSHAP-CKKS} chạy trong cùng khuôn khổ đóng gói gộp tầng đầu, hai phương pháp thể hiện sự đánh đổi rõ rệt: \texttt{KernelSHAP-CKKS} cần ít bước đổi thang hơn ($23$ so với $29$), ít phép xoay hơn, nhanh hơn $1.54\times$--$1.64\times$ khi tối ưu chặt ở $L = 24$ và cung cấp hướng ảnh hưởng có dấu ($\pm$), trong khi Crypto-HSIC với mặt nạ Sobol xáo trộn không giả định mô hình thay thế tuyến tính cộng tính, đạt độ ổn định thứ hạng cao hơn đáng kể trên dữ liệu mã hóa one-hot nhiều chiều (Adult: $0.864$ so với $0.571$--$0.648$) và đạt Comp@5 cao hơn trên HELOC ($+0.0212$, CI $[+0.0136, +0.0290]$). \texttt{Binary-Mask LIME} với cùng mặt nạ Sobol đạt độ ổn định gần bằng Crypto-HSIC (Bảng~\ref{tab:mask_sampling}) và về nguyên tắc có thể thực thi bằng cùng mạch tuyến tính với \texttt{KernelSHAP-CKKS} khi thay ma trận hồi quy. Vì vậy, khi mô hình tuyến tính cục bộ là đủ, các phương pháp hồi quy có lợi thế về chi phí; Crypto-HSIC phù hợp khi cần đo mức phụ thuộc mà không giả định dạng tuyến tính, và cho Comp@5 cao hơn trên HELOC. Đối chứng \texttt{Binary-Mask LIME} trên bản mã là hướng cần bổ sung. Độ trễ đo được trên bộ xử lý bốn lõi gợi ý tiềm năng ứng dụng cho các quy trình hỗ trợ quyết định không theo thời gian thực (như rà soát hồ sơ hậu kiểm hoặc thẩm định tín dụng theo lô), song vẫn cần kiểm chứng thêm qua khảo sát người dùng thực tế và chưa phù hợp giám sát thời gian thực.
 
 Ba loại nhiễu trong hệ thống đảm nhiệm các vai trò tách biệt. Nhiễu DP-SGD ($\sigma_{\text{dp}}$) được cộng trong lúc huấn luyện và đóng băng trong trọng số mô hình; pha suy luận không cộng thêm nhiễu này. Nhiễu giải mã được cấu hình ở \cfg{Flood} và \cfg{Lite} để đo chi phí tính toán, còn ảnh hưởng của nhiễu này lên thứ hạng cần được đo lại trên phiên bản OpenFHE đã sửa lỗi (Mục~\ref{sec:disc_limits}). Nhiễu đầu ra ($\sigma_{\text{out}}$) là cơ chế tùy chọn nhưng làm giảm mạnh AUROC dự đoán lâm sàng ($-0.163$ trên MIMIC-IV ở $\sigma_{\text{out}} = 0.10$), do đó không khuyến nghị bật trong ứng dụng y tế.
 
@@ -1046,7 +983,7 @@ Nghiên cứu còn sáu hạn chế cần nêu rõ:
 %% =============================================================================
 \section{Kết luận}\label{sec:conclusion}
 
-Bài báo trình bày Crypto-HSIC, khung giải thích đặc trưng trên bản mã CKKS cho mạng nơ-ron dữ liệu bảng huấn luyện bằng DP-SGD. Phương pháp kết hợp bốn thành phần: rút gọn HSIC hạng một kèm cầu phương Gauss--Hermite đối xứng và định tâm bản rõ ($4\log_2 m$ phép xoay), gộp mặt nạ vào tầng tuyến tính đầu tiên không tốn thêm độ sâu nhân, lấy mẫu mặt nạ Sobol xáo trộn nhị phân hóa nâng độ ổn định trung bình từ $0.63$ lên $0.93$ (và độ khớp tham chiếu từ $0.73$ lên $0.91$) mà không tăng chi phí bản mã, cùng định lý chặn sai số và điều kiện đủ bảo toàn thứ hạng $h_k - h_l > 2E$ (phủ $16.5\%$ tổng số cặp, trong khi $96.2\%$ cặp ngoài điều kiện vẫn giữ nguyên thứ tự thực tế).
+Bài báo trình bày Crypto-HSIC, khung giải thích đặc trưng trên bản mã CKKS cho mạng nơ-ron dữ liệu bảng huấn luyện bằng DP-SGD. Phương pháp kết hợp bốn thành phần: rút gọn HSIC hạng một kèm cầu phương Gauss--Hermite đối xứng và định tâm bản rõ ($4\log_2 m$ phép xoay), gộp mặt nạ vào tầng tuyến tính đầu tiên không tốn thêm độ sâu nhân, lấy mẫu mặt nạ Sobol xáo trộn nhị phân hóa nâng độ ổn định trung bình từ $0.63$ lên $0.93$ (và độ khớp tham chiếu từ $0.73$ lên $0.91$) mà không tăng chi phí bản mã, cùng định lý chặn sai số và điều kiện đủ bảo toàn thứ hạng $h_k - h_l > 2E$ (trên mạch đa thức bản rõ, phủ $16.5\%$ tổng số cặp và $96.2\%$ cặp ngoài điều kiện vẫn giữ nguyên thứ tự; kiểm tra bằng tổng sai số bản mã trên $n = 50$ truy vấn MIMIC-IV và Adult đạt $0$ cặp đảo trong vùng bảo đảm).
 
 Các thực nghiệm trên bốn bộ dữ liệu thực tế cho thấy Crypto-HSIC đạt độ trung thực che đặc trưng tốt hơn LIME nhiễu Gauss, tương đương về Suff@5 theo kiểm định TOST ($\Delta_{\text{eq}} = 0.010$) và vượt Comp@5 của KernelSHAP trên HELOC, tương thích với quy trình DP từ dữ liệu thô ở $\varepsilon_{\text{total}} = 4.00$ khi cố định siêu tham số, và thực thi ổn định trên bản mã OpenFHE ($48$--$62\text{ s}$/truy vấn cho \cfg{Base}; khoảng $128\text{ s}$ với bậc vòng $N = 2^{17}$ ở cấu hình \cfg{Flood} dùng để đo chi phí tham số), trong khi đối chuẩn \texttt{KernelSHAP-CKKS} trên cùng mạch nhanh hơn $1.54$--$1.64$ lần. Ba hướng nghiên cứu tiếp theo là mở rộng lấy mẫu Sobol sang giải thích tương tác bậc hai có dấu trên bản mã, xây dựng cơ chế hiệu chuẩn nhiễu giải mã theo chặn trường hợp xấu nhất cho mạng có bootstrapping, và phát triển kế toán riêng tư vi phân mức bệnh nhân trên các tập dữ liệu chuỗi sinh lý đa trung tâm.
 
@@ -1312,10 +1249,76 @@ HELOC & $0.0621$ & $0.0597$ & $0.0621$ & $0.0659$ \\
 \end{table*}
 
 \FloatBarrier
+\paragraph{Kết quả chi tiết Global ROAR, tấn công MIA và trích xuất mô hình.}
+Bảng~\ref{tab:roar}, Bảng~\ref{tab:mia_control} và Bảng~\ref{tab:extraction} cung cấp số liệu đầy đủ cho các phần tóm tắt tại Mục~\ref{sec:exp_xai} và Mục~\ref{sec:exp_tradeoff}.
+
+\begin{table*}[h!tb]
+\centering
+\caption{Đánh giá loại bỏ năm đặc trưng toàn cục và huấn luyện lại (Global ROAR, mức giảm AUROC $\uparrow$ qua $5$ hạt giống huấn luyện lại \texttt{MLPClassifier}, ReLU tối đa $35$ vòng lặp; Top-5 chọn trung bình qua $5$ hạt giống mặt nạ trên $500$ mẫu thẩm định, đo trên tập kiểm tra).}\label{tab:roar}
+\fontsize{6.4}{7.7}\selectfont
+\renewcommand{\theadfont}{\bfseries\fontsize{6.1}{7.2}\selectfont}
+\setlength{\tabcolsep}{0.9pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccc@{}}
+\toprule
+\thead[l]{Bộ dữ liệu} & \thead{Crypto-HSIC\\(Sobol)} & \thead{Crypto-HSIC\\(Bernoulli)} & \thead{KernelSHAP} & \thead{Bin.-Mask\\LIME (Sobol)} & \thead{Gaussian\\LIME} & \thead{Loại\\ngẫu nhiên} \\
+\midrule
+MIMIC-IV & $\mathbf{0.0169{\pm}0.0029}$ & $\mathbf{0.0169{\pm}0.0029}$ & $0.0119{\pm}0.0045$ & $0.0119{\pm}0.0045$ & $0.0131{\pm}0.0016$ & $0.0031{\pm}0.0037$ \\
+ECG & $0.0309{\pm}0.0230$ & $0.1120{\pm}0.0501$ & $0.0309{\pm}0.0230$ & $0.0309{\pm}0.0230$ & $\mathbf{0.1352{\pm}0.0519}$ & $0.0180{\pm}0.0468$ \\
+Adult & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $0.0356{\pm}0.0005$ & $\mathbf{0.0393{\pm}0.0006}$ & $0.0125{\pm}0.0119$ \\
+HELOC & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0067{\pm}0.0021$ & $0.0031{\pm}0.0064$ \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\begin{table*}[h!tb]
+\centering
+\caption{AUROC tấn công suy luận thành viên MIA (trung bình $\pm$ độ lệch chuẩn qua $10$ lần lấy mẫu $400/400$, gần $0.50$ là đoán ngẫu nhiên) giữa mô hình không DP và DP-SGD.}\label{tab:mia_control}
+\fontsize{6.6}{7.9}\selectfont
+\renewcommand{\theadfont}{\bfseries\fontsize{6.2}{7.3}\selectfont}
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc@{}}
+\toprule
+\thead[l]{Bộ dữ liệu} & \thead[l]{Chế độ} & \thead{Ngưỡng\\mất mát} & \thead{Mô hình\\tham chiếu} & \thead{Đầu ra\\$(p_0, \widehat{\mathrm{HSIC}})$} & \thead{CI 95\%\\đầu ra} \\
+\midrule
+\multirow{2}{*}{MIMIC-IV} & Không DP & $0.495 \pm 0.020$ & $0.495 \pm 0.026$ & $0.520$ & $[0.509, 0.532]$ \\
+ & DP-SGD & $0.500 \pm 0.023$ & $0.508 \pm 0.017$ & $0.516$ & $[0.499, 0.532]$ \\
+\midrule
+\multirow{2}{*}{ECG$^{\mathrm{a}}$} & Không DP & $0.446 \pm 0.020$ & $0.544 \pm 0.017$ & $0.372$ & $[0.326, 0.418]$ \\
+ & DP-SGD & $0.410 \pm 0.020$ & $0.550 \pm 0.013$ & $0.303$ & $[0.267, 0.340]$ \\
+\midrule
+\multirow{2}{*}{Adult} & Không DP & $0.507 \pm 0.015$ & $0.511 \pm 0.015$ & $0.527$ & $[0.512, 0.543]$ \\
+ & DP-SGD & $0.510 \pm 0.009$ & $0.505 \pm 0.021$ & $0.526$ & $[0.509, 0.542]$ \\
+\midrule
+\multirow{2}{*}{HELOC} & Không DP & $0.520 \pm 0.015$ & $0.529 \pm 0.016$ & $0.489$ & $[0.478, 0.500]$ \\
+ & DP-SGD & $0.507 \pm 0.018$ & $0.492 \pm 0.014$ & $0.486$ & $[0.472, 0.499]$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont $^{\mathrm{a}}$Tập kiểm tra ECG chỉ gồm $6$ bệnh nhân tách biệt; AUROC $< 0.50$ phản ánh dịch chuyển phân phối liên bệnh nhân khiến bộ phân loại tấn công đảo hướng dự đoán.}
+\end{table*}
+
+\begin{table*}[tbp]
+\centering
+\caption{Trích xuất mô hình khai thác đầu ra đầy đủ $(p_0, \widehat{\mathrm{HSIC}})$ (AUROC thay thế theo nhãn mô hình gốc $\downarrow$) và tổn thất tiện ích dự đoán / giải thích khi cộng nhiễu đầu ra $\sigma_{\text{out}} = 0.10$.}\label{tab:extraction}
+\fontsize{6.3}{7.6}\selectfont
+\renewcommand{\theadfont}{\bfseries\fontsize{5.9}{7.0}\selectfont}
+\setlength{\tabcolsep}{0.6pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lcccccccc@{}}
+\toprule
+\thead[l]{Bộ} & \thead{$Q{=}50$,\\lộ $64$} & \thead{$Q{=}50$,\\chỉ $p_0$} & \thead{$Q{=}50$,\\HSIC$^{\mathrm{a}}$} & \thead{$Q{=}500$,\\HSIC$^{\mathrm{a}}$} & \thead{$Q{=}500$,\\grad. ($\sigma{=}0$)$^{\mathrm{b}}$} & \thead{$Q{=}500$,\\grad. ($\sigma{=}.1$)$^{\mathrm{c}}$} & \thead{$\Delta\text{AUROC}$\\dự đoán} & \thead{Top-5\\($\sigma{=}.1$)} \\
+\midrule
+MIMIC & $0.7950$ & $0.7805$ & $0.8145$ & $0.9736$ & $0.7921$ & $0.6298$ & $-0.1626$ & $93.0\%$ \\
+ECG & $0.9998$ & $0.9949$ & $0.8828^{\mathrm{b}}$ & --- & $0.9824$ & $0.9857$ & $-0.0324$ & $90.8\%$ \\
+Adult & $0.9928$ & $0.9833$ & $0.9825$ & $0.9968$ & $0.9876$ & $0.9831$ & $-0.0721$ & $89.2\%$ \\
+HELOC & $0.9981$ & $0.9872$ & $0.9937$ & $0.9992$ & $0.9884$ & $0.9764$ & $-0.0217$ & $94.2\%$ \\
+\bottomrule
+\end{tabular*}
+\par\vspace{3pt}\noindent\parbox{\textwidth}{\fontsize{7.4}{8.8}\selectfont $^{\mathrm{a}}$Mô hình thay thế gắn trọng số đặc trưng $\sqrt{\widehat{\mathrm{HSIC}}}$ trên $Q$ truy vấn. $^{\mathrm{b}}$Bộ tấn công căn chỉnh biên độ gradient với $\widehat{\mathrm{HSIC}}$ (không nhiễu đầu ra, $\sigma_{\text{out}} = 0$). $^{\mathrm{c}}$Thử nghiệm $\sigma_{\text{out}} = 0.10$ đo trên bộ tấn công căn chỉnh gradient (so trực tiếp với cột kề trước); chưa đo $\sigma_{\text{out}}$ với bộ tấn công gắn trọng số $\sqrt{\widehat{\mathrm{HSIC}}}$, vốn mạnh hơn trên MIMIC-IV.}
+\end{table*}
+
+\FloatBarrier
 \end{appendices}
 
 \backmatter
-\clearpage
 
 %% =============================================================================
 %% TUYÊN BỐ TUÂN THỦ (STATEMENTS AND DECLARATIONS — đổi sang tiếng Anh khi nộp)
@@ -1329,7 +1332,7 @@ HELOC & $0.0621$ & $0.0597$ & $0.0621$ & $0.0659$ \\
     \item \textbf{Chấp thuận công bố:} Không áp dụng (không sử dụng hình ảnh hay thông tin định danh cá nhân nào).
     \item \textbf{Tính sẵn sàng của dữ liệu:} MIMIC-IV v2.2 yêu cầu cấp quyền truy cập và ký thỏa thuận dữ liệu trên PhysioNet \cite{johnson2023mimic4_v22}; Leipzig ECG v1.0.0 mở công khai trên PhysioNet \cite{klehs2025leipzig_ecg}; UCI Adult \cite{becker1996adult} và FICO HELOC \cite{fico2018heloc} có thể truy cập trực tiếp từ các kho dữ liệu tương ứng.
     \item \textbf{Tính sẵn sàng của mã nguồn:} Toàn bộ mã nguồn huấn luyện, tiền xử lý (bao gồm mã trích xuất quần thể MIMIC-IV v2.2 và $30$ đặc trưng dạng sóng Leipzig ECG), đối chuẩn OpenFHE và tái lập bảng/hình sẽ được cung cấp tại kho ẩn danh phục vụ phản biện tại \textcolor{red}{[điền liên kết kho mã nguồn ẩn danh trước khi nộp]} và phát hành công khai sau khi bài báo được chấp nhận.
-    \item \textbf{Sử dụng công cụ AI hỗ trợ:} \textcolor{red}{[Cập nhật đúng thực tế sử dụng công cụ AI hỗ trợ và đồng bộ với mục khai báo ở cuối Mục~\ref{sec:exp_setup} trước khi nộp.]}
+    \item \textbf{Sử dụng công cụ AI hỗ trợ:} Xem khai báo chi tiết tại cuối Mục~\ref{sec:exp_setup}.
     \item \textbf{Đóng góp của các tác giả:} \textcolor{red}{[Cập nhật phân công đóng góp thực tế theo chuẩn CRediT và xác nhận tất cả tác giả đã đọc, phê duyệt bản thảo cuối cùng trước khi nộp.]}
 \end{itemize}
 
