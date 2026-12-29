@@ -71,6 +71,12 @@ def run_encrypted_attribution(
     p.SetBatchSize(batch)
     p.SetScalingTechnique(ofhe.ScalingTechnique.FLEXIBLEAUTO)
     if use_flood:
+        # WARNING (OpenFHE v1.5.1): under FLEXIBLEAUTO, a ciphertext ending on EvalMult
+        # retains noiseScaleDeg=2 (pending rescale), causing v1.5.1 PKECKKSRNS::Decrypt
+        # to divide the flooding noise by Delta^2 instead of Delta (crushing it by ~2^59).
+        # Fixed in OpenFHE v1.6.1.1+; on v1.5.1, treat use_flood=True as a parameter-cost
+        # benchmark only, or explicitly call cc.ModReduceInPlace / cc.Compress(ct_out, 1)
+        # before decrypting (with values strictly within (-1, 1) since FirstModSize-ScalingModSize=1).
         p.SetDecryptionNoiseMode(ofhe.DecryptionNoiseMode.NOISE_FLOODING_DECRYPT)
         p.SetExecutionMode(ofhe.ExecutionMode.EXEC_EVALUATION)
         p.SetNoiseEstimate(25.0)

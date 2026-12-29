@@ -57,8 +57,8 @@
 };
 
 \node[qbox=q1teal, text width=5.45cm, minimum height=1.35cm, right=7mm of cli1] (cli2) {%
-    \textbf{(6) Decryption (Optional Noise Flood)}\\
-    Recover $p_0$ and scores $\widehat{\mathrm{HSIC}}$
+    \textbf{(6) Client-Only Decryption}\\
+    Recover $p_0$ and encrypted scores $\tilde{h}$
 };
 
 \begin{pgfonlayer}{background}
@@ -90,7 +90,7 @@
 
 \node[qbox=q1teal, text width=11.65cm, minimum height=1.25cm, below=8.5mm of $(boot.south)!0.5!(srv4.south)$] (srv5) {%
     \textbf{(5) Perturbation Erasure \& Output Packing (Optional Noise $\sigma_{\text{out}}$)}\\
-    Discard $m{-}1$ perturbed outputs; pack $(p_0, \widehat{\mathrm{HSIC}}_{1..d})$ into $\llbracket c_{\text{out}} \rrbracket$
+    Discard $m{-}1$ perturbed outputs; pack $(p_0, \tilde{h}_1, \dots, \tilde{h}_d)$ into $\llbracket c_{\text{out}} \rrbracket$
 };
 
 \begin{pgfonlayer}{background}

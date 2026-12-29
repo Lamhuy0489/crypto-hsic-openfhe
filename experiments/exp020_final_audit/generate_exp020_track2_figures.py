@@ -209,12 +209,13 @@ def make_fig_runtime_comparison():
 
     p1 = k1a["part1_mc2_encrypted_baselines"]
     p2 = k1b["part2_mc7_encrypted_ablation"]
+    full_entry = _stage_summary_from_per_query(p2["abba_full_vs_unfused_n10"]["per_query_full"])
     unfused_entry = _stage_summary_from_per_query(p2["abba_full_vs_unfused_n10"]["per_query_unfused"])
 
     entries = [
         ("KS-CKKS\nL=24",        p1["ks_L24_mimic"]),
         ("KS-CKKS\nL=30",        p1["ks_L30_mimic"]),
-        ("HSIC Base\n($4\\log_2 m$)",  p1["hsic_full_mimic"]),
+        ("HSIC Base\n($4\\log_2 m$)",  full_entry),
         ("HSIC\nUnfused",        unfused_entry),
         ("HSIC\nD=8 QFF",        p2["abl_d8_sym_qff"]),
         ("HSIC Deep\n(4L boot)", k2b["deep_n20"]["mimic"]),

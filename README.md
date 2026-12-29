@@ -12,7 +12,7 @@ Evaluated across four tabular/clinical benchmarks: **MIMIC-IV v2.2** (ICU mortal
 2. **Zero-Extra-Depth Layer-1 BSGS Mask Fusion:** Packs a single encrypted record $x_0$ per query, replicates it to $m \in \{64, \dots, 512\}$ parallel coalitions via $\log_2 m$ rotate-and-add steps, and fuses the coalition masks $S$ and baseline offsets $x_{\text{base}}$ directly into the offline Halevi–Shoup BSGS plaintext diagonals of Layer 1 — saving $1$ multiplicative level ($30 \to 29$), $0.22\text{ GB}$ isolated peak RAM, and $0.11\text{ GB}$ evaluation keys.
 3. **Binarized Scrambled Sobol Variance-Reduction Masks:** Generates $m = 2^r$ scrambled Sobol points binarized at $0.5$ with $s^{(0)}{=}\mathbf{1}, s^{(1)}{=}\mathbf{0}$, preserving exact marginal balance $\|\bar{s}_k\|_1 = m/2$ and zero column collisions for all $m \ge 128$ ($d \le 42$). Across all four datasets ($m{=}512$), pure Sobol raises pairwise rank stability $\rho$ from **$0.633 \to 0.934$** and fidelity against a $2^{15}$-sample reference from **$0.732 \to 0.909$** at zero encrypted overhead.
 4. **Analytical Error Bound, Rank-Preservation Condition & Direct `KernelSHAP-CKKS` Baseline:** Establishes a four-component error bound ($E_{\text{quad}}, E_{\text{act}}, E_{\text{trig}}, E_{\text{CKKS}}$) and sufficient rank-preservation condition $h_k - h_l > 2E$, alongside a same-circuit **`KernelSHAP-CKKS`** baseline ($L{=}24/30$) quantifying the exact speed-vs-assumptions trade-off.
-5. **No-BatchNorm DP-SGD & Explicit Security Scope:** Vectorized per-sample DP-SGD (`torch.func.vmap`, Poisson subsampling, Mironov RDP + Balle conversion at $\delta{=}10^{-5}$) with soft activation bounding $\mathcal{R}_{\text{bound}}$, optional OpenFHE `NOISE_FLOODING_DECRYPT` (`Flood`, $N{=}2^{17}$), and 2-round periodic slot-level bootstrapping (`Deep`, 4 hidden layers, `SPARSE_ENCAPSULATED`).
+5. **No-BatchNorm DP-SGD & Explicit Security Scope:** Vectorized per-sample DP-SGD (`torch.func.vmap`, Poisson subsampling, Mironov RDP + Balle conversion at $\delta{=}10^{-5}$) with soft activation bounding $\mathcal{R}_{\text{bound}}$, optional OpenFHE `NOISE_FLOODING_DECRYPT` parameter-cost benchmark (`Flood`, $N{=}2^{17}$; see caveat below regarding OpenFHE v1.5.1), and 2-round periodic slot-level bootstrapping (`Deep`, 4 hidden layers, `SPARSE_ENCAPSULATED`).
 
 ---
 
@@ -27,7 +27,7 @@ Evaluated across four tabular/clinical benchmarks: **MIMIC-IV v2.2** (ICU mortal
 | **UCI Adult** | $41$ ($64$) | $3.86 / 3.38$ | $0.8936$ ($99.91\%$) | **0.2175** / 0.2162 / 0.2174 / 0.1894 | **0.0528** / 0.0577 / 0.0533 / 0.1144 | $0.452 \to \mathbf{0.864}$ | $0.776$ (Top-5 $97.1\%$) |
 | **FICO HELOC** | $23$ ($32$) | $5.22 / 4.61$ | $0.8028$ ($99.77\%$) | **0.3166** / 0.2954 / 0.3020 / 0.2390 | $0.0676$ / **0.0660** / $0.0676$ / $0.0959$ | $0.722 \to \mathbf{0.955}$ | $0.947$ (Top-5 $93.4\%$) |
 
-*\*ECG holdout $27/6/6$ used for live encrypted models achieves $\varepsilon = 1.96/1.64$ (beat-level DP), AUROC $= 0.9574$ (match $99.76\%$). Plaintext faithfulness averaged over $5$ mask seeds ($n{=}500$; ECG $n{=}39$ patients / $585$ beats). BL = Binary-Mask LIME (Sobol), KS = linear KernelSHAP (no $L_1$ Lasso), G-LIME = Gaussian LIME. Wilcoxon-TOST confirms Suff@5 equivalence between Crypto-HSIC and KernelSHAP within $\Delta_{\text{eq}} \in \{0.005, 0.010\}$ on all 4 datasets.*
+*\*ECG holdout $27/6/6$ used for live encrypted models achieves $\varepsilon = 1.96/1.64$ (beat-level DP), AUROC $= 0.9574$ (match $99.76\%$). Plaintext faithfulness averaged over $5$ mask seeds ($n{=}500$; ECG $n{=}39$ patients / $585$ beats). BL = Binary-Mask LIME (Sobol), KS = linear KernelSHAP (no $L_1$ Lasso), G-LIME = Gaussian LIME. Paired 95\% CIs for Suff@5 difference between Crypto-HSIC and KernelSHAP fall within $\pm 0.005$ on MIMIC-IV, ECG, and HELOC, and within $\pm 0.010$ on UCI Adult (both $t$-TOST and Wilcoxon-TOST $< 5.4 \times 10^{-5}$ at $\Delta_{\text{eq}} = 0.010$ across all 4 datasets).*
 
 ### 2. Live 128-bit CKKS Encrypted Benchmarks (OpenFHE v1.5.1, Stratified 5-Quintile Queries)
 
@@ -37,10 +37,12 @@ Evaluated across four tabular/clinical benchmarks: **MIMIC-IV v2.2** (ICU mortal
 | **`Base`** ($N{=}2^{16}, L{=}30$) | Leipzig ECG | $50$ | $48.28 \pm 0.62\text{ s}$ ($48.28 / 49.23$) | $5.57$ | $.985 \pm .010$ ($.986$) | $96.8\%$ |
 | **`Base`** ($N{=}2^{16}, L{=}30$) | UCI Adult | $50$ | $61.11 \pm 0.51\text{ s}$ ($61.08 / 62.05$) | $7.29$ | $.925 \pm .127$ ($.993$) | $96.8\%$ |
 | **`Base`** ($N{=}2^{16}, L{=}30$) | FICO HELOC | $50$ | $48.52 \pm 0.77\text{ s}$ ($48.35 / 49.89$) | $5.57$ | $.998 \pm .003$ ($.999$) | **$99.6\%$** |
-| **`Flood`** ($N{=}2^{17}$, IND-CPA$^D$) | MIMIC-IV | $20$ | $127.39 \pm 0.86\text{ s}$ ($127.52 / 128.22$) | $15.05$ | $.982 \pm .008$ ($.983$) | $95.0\%$ |
-| **`Flood`** ($N{=}2^{17}$, IND-CPA$^D$) | UCI Adult | $20$ | $127.72 \pm 0.83\text{ s}$ ($127.88 / 128.74$) | $15.04$ | $.989 \pm .018$ ($.996$) | **$99.0\%$** |
+| **`Flood`**\* ($N{=}2^{17}$, cost benchmark) | MIMIC-IV | $20$ | $127.39 \pm 0.86\text{ s}$ ($127.52 / 128.22$) | $15.05$ | $.982 \pm .008$ ($.983$) | $95.0\%$ |
+| **`Flood`**\* ($N{=}2^{17}$, cost benchmark) | UCI Adult | $20$ | $127.72 \pm 0.83\text{ s}$ ($127.88 / 128.74$) | $15.04$ | $.989 \pm .018$ ($.996$) | **$99.0\%$** |
 | **`Deep`** (4L, 2x Bootstrap) | MIMIC-IV | $20$ | $112.33 \pm 0.81\text{ s}$ ($112.38 / 113.41$) | $13.19$ | $.753 \pm .231$ ($.834$) | $82.0\%$ |
 | **`KernelSHAP-CKKS`** ($L{=}24$, same circuit) | All 4 datasets | $20$/ds | $28.64$–$38.93\text{ s}$ (**$1.54\times$–$1.64\times$ faster**) | $4.46$–$5.85$ | $.969$–$.996$ ($.978$–$.997$) | $92.0\%$–$97.0\%$ |
+
+*\*`Flood` (and `Lite`) benchmarks measure computational overhead of `NOISE_FLOODING_DECRYPT` parameters on OpenFHE v1.5.1. Because OpenFHE v1.5.1 has a pending-rescaling bug when decrypting ciphertexts with `noiseScaleDeg=2` (fixed in OpenFHE v1.6.1.1+), `Flood` results do **not** claim key-recovery protection on v1.5.1 and decrypted outputs must remain client-only.*
 
 ---
 

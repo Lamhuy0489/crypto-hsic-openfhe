@@ -478,7 +478,8 @@ def run_worker_task(spec: dict, bundle_dir: Path, meta: dict) -> dict:
         tot_s = t_enc + server_s + t_dec
         rho = float(spearmanr(hsic_exact, hsic_he).statistic)
         t5 = len(set(np.argsort(hsic_exact)[-5:]) & set(np.argsort(hsic_he)[-5:])) / 5.0 * 100.0
-        e_ckks = float(np.max(np.abs(hsic_poly - hsic_he))) if hsic_poly is not None else float(np.max(np.abs(hsic_exact - hsic_he)))
+        total_err = float(np.max(np.abs(hsic_exact - hsic_he)))
+        e_ckks = float(np.max(np.abs(hsic_poly - hsic_he))) if hsic_poly is not None else None
 
         rec = {
             "q": qi, "quintile": qi % 5, "y_true": int(y_eval[qi]),
@@ -487,7 +488,8 @@ def run_worker_task(spec: dict, bundle_dir: Path, meta: dict) -> dict:
             "hsic": round(t_hsic, 3), "pack": round(t_pack, 3), "dec": round(t_dec, 3),
             "p0_exact": round(float(p_exact[0]), 5), "p0_he": round(p0_he, 5),
             "p0_err": round(abs(p0_he - float(p_exact[0])), 6),
-            "e_ckks_max": float(f"{e_ckks:.3e}"),
+            "e_ckks_max": None if e_ckks is None else float(f"{e_ckks:.3e}"),
+            "total_err_max": float(f"{total_err:.3e}"),
             "rho": round(rho, 4), "top5_pct": round(t5, 1),
         }
         per_q.append(rec)

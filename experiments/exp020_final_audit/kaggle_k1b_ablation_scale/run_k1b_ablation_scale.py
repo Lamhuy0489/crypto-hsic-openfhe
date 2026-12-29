@@ -105,19 +105,6 @@ def gen_mask(mask_type: str, d: int, m: int, seed: int = 42) -> np.ndarray:
         S[0, :] = 1.0
         S[1, :] = 0.0
         return S
-    elif mask_type == "sobol":
-        n_pairs = (m - 2) // 2
-        pow2 = 1
-        while pow2 < max(1, n_pairs):
-            pow2 *= 2
-        sampler = qmc.Sobol(d=d, scramble=True, seed=seed)
-        half = (sampler.random(n=pow2)[:n_pairs] >= 0.5).astype(np.float64)
-        S = np.zeros((m, d), dtype=np.float64)
-        S[0, :] = 1.0
-        S[1, :] = 0.0
-        S[2 : 2 + 2 * n_pairs : 2] = half
-        S[3 : 2 + 2 * n_pairs : 2] = 1.0 - half
-        return S
     elif mask_type == "ks_paired":
         rng = np.random.default_rng(seed)
         Z = np.zeros((m, d), dtype=np.float64)
